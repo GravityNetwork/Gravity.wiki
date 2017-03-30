@@ -1,0 +1,212 @@
+
+# Agoric - A resilient, interoperable distributed computing platform.
+
+## Abstract:
+
+This White Paper presents Agoric, a distributed computing architecture that emphasizes both resilience and interoperability.
+
+Bitcoin introduced blockchain technology and cryptocurrency to the world.  It optimized for resiliency, verifiability, and anonymity.
+
+Ethereum built upon that work, adding a turing complete scripting language to the blockchain world.
+
+Both of those models are based on a single computing platform, a “world computer”, run by every node in the network, processing every line of application code run by every application in the system.  This replication is used for fault tolerance (including detecting byzantine node behavior).
+
+That architecture introduces both redundancies and limitations.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the “world computer” architecture typically offers.
+
+The finer grained modularity of the Agoric platform will offer more flexibility to developers and users, and enable the application domain of smart contracts to grow into spaces they cannot today.
+
+For example, a wallet application, implemented in Agoric Script, can run on a private VM, store secrets, and reflect on itself.  In a public network with only public data, you cannot store secrets.
+
+In Agoric, that same wallet application can spawn more VMs, using any network architecture the designer defines.  Some of those VMs might connect to the  Agoric Public network, and some might connect to web2 services (via the HTTP module).  In a world computer scenario, you are limited to a single network architecture.
+
+VMs are modular.  When a VM is instantiated on a host, they load the modules they were configured to load.  If a need arose for modules that enabled an Agoric VM to participate in a different, pre-existing blockchain system, then that module could be written and used.
+
+A parent script called the Agoric Public Contract defines the normal operation of an Agoric VM that participates in the Agoric Public network.  The Agoric Public Contract contains all necessary economic and governance logic for collaboratively bootstrapping, maintaining and evolving Agoric as a public common.  
+The Agoric Public Contract is written for the default language module of the Agoric VM, Secure ECMAScript (SES).  Additional language modules could be written to support other languages.
+
+## General Design Principles:
+
+* Resilience - Mechanisms exist to enable recovery from attacks and faults.
+* Interoperability - VMs can support many contract languages, blockchain protocols.
+* Modularity - VMs modules are pluggable - choose contract languages, protocols, consensus mechanisms, and more - at VM startup.
+* Adaptability - VMs can be upgraded via a consensus mechanism, and most modules can be configured at a high level.  
+* Contract-centric - As much logic as possible can be controlled via smart contract.
+* Rights-centric - Everything is accessed based on access rights, not ownership.
+* Least necessary participation - Not everyone needs to verify each transaction, or participate in every decision, or run every contract.  It is possible in Agoric to make trade-offs between scalability, benefit, and cost at many levels.
+
+
+##Concepts:
+
+**Contract-centricity**
+
+Any software interface can be viewed as a contract.  Software provides an interface, optionally guaranteeing its behavior when used.  When that interface is used, both sides can expect a result based on the information available.
+
+A smart contract is typically well-defined and source-available.  It can usually be copied and changed to meet future needs.
+
+Agoric places what would be considered core functionality in other blockchain systems, into contracts, written in secure ECMAscript.  This makes Agoric easier to understand, modify, and extend than previous blockchains.
+
+In Agoric, contracts can be private - only the parties to a contract need take part in the verification and replication process.
+
+**Shared VMs**
+
+Ethereum is often called the “World Computer”.  Every node in the network participates in the same computations, and shares state.  Duplication of work is required to maintain the state of the system.
+
+Agoric allows for the creation of VMs that are shared only between the parties to a given contract.  In most cases, this is all that is necessary for the successful execution of a contract.  In the simplest cases, only one VM needs to run a contract.
+
+VMs can also be “spawned”, that is: a VM can create child VMs.  This allows for very flexible network architectures.
+
+**Private Networks**
+
+Through VM spawning , private networks of VMs can be constructed and represented on other networks of Agoric VMs by their ultimate parent, forming an “Agency”.
+
+**Agents and Agencies**
+
+Agents are running contracts that have restricted access.  Any running contract that offers a service to a network is an agent.  Agencies are groups of agents that appear as one to some other entity.  It is expected that private networks of Agents will exist as an Agency, offering a single representative interface to other networks (such as the Agoric Public Network).
+
+## Agoric Core
+
+The codebase for the Agoric VM and all of the basic modules required to run the Agoric Public Contract is known as Agoric Core.
+
+The Agoric VM is written in Javascript and runs in any Javascript interpreter (i.e. node).  
+
+Contract languages, persistence backends, and consensus algorithms can be configured as plugins to a VM before launch.  
+
+The networking and crypto modules will be written in C, and configurable via Agoric Scripts.
+
+The VM interprets scripts as per its language module.  SES is the default language layer, in which Agoric Scripts will be written.  Agoric APIs will be available to Agoric Scripts via the language module.
+
+The default consensus module is included with the VM as well.  The implementation is Secure BFT. (Need a bit more about this.)
+
+Like Bitcoin and Ethereum, Agoric provides a mechanism for persisting the state of a VM across the network.  The Agoric Public Net creates a blockchain using the default Agoric Public Blockchain persistence module.  This persistence module is also responsible for failure recovery.
+
+To support in the functionality of the Persistence module, Agoric Core includes a DACID module ( Agoric DACID ) and serialization codecs.
+
+## Extending Agoric Core
+
+Although certain functionality is required to participate in the Agoric Public Net, any VM module can be replaced prior to runtime, allowing developers to build their own blockchain that plays by their rules.
+
+Developers are encouraged to write their own protocol bridges - http will be available at launch.  There is no restriction on external communication with Agoric contracts as with Ethereum and Bitcoin.  A developer could write their own Ethereum or Bitcoin protocol bridge, for instance - or a bridge from their own blockchain to the Agoric Public Net.
+
+## Agoric’s Approach to Replication
+
+## The Agoric Network
+
+Any agoric network starts with one VM.  This node runs the Agoric Contract, which defines much of the blockchain platform functionality.  From there, that first VM can allow new VMs to join the network, or it can spawn new VMs joining them to the network.
+
+Any number of network architectures can be created with these capabilities.
+
+Flexible network capabilities make it possible to create your own topology, consensus algorithm, and failure recovery methods.  These create the opportunity for resiliency.
+
+For some applications, you want speed above all else.  For other applications you may want to sacrifice speed for redundancy, recoverability, and verification.
+
+## Timing & Randomicity on the network
+
+    The goal is to have true randomicity.  VMs need the ability to create truly random salts.  Your signature is unpredictable.  The hash of the previous transaction is unpredictable.  You could create a random salt out of your signature and the hash of the previous transaction.  N of M nodes (verifiers) need to sign a transaction anyway, so we can take a hash of those N signatures plus the transaction to make a truly random salt.  That salt is available to everyone in the network and no one outside the network.
+
+    clock.now() must return the same value on any VMs that interact, regardless of location - this is accomplished by agreeing on the time before each time dependent operation.  If time is too far out of sync, that’s a fault.  You can plug in your own timing module as well.
+
+## Consensus
+
+TBD
+
+The consensus layer is Implemented as a contract, and interpreted by the VM.  The agoric consensus algorithm is not fixed, but can be swapped for the best algorithm for a given purpose.  A traditional Proof of Work algorithm, in which all VMs participating rely on miners and know the state of all transactions can be used when appropriate.  
+
+A Proof of Stake algorithm module will be included by default, which will allow (o.k. I’m bullshitting now) - TBD - more about algorithm trade-offs.
+
+## Verification
+
+A request from a public contract is verified by taking that contracts bytecode at the last known good state, and checking that the request exists in the output of that bytecode - simulating the behaviour of the last known good state of the contract.
+
+
+## The Agoric Public Contract
+
+TBD
+
+The Agoric Public Contract is a framework for building Agoric networks.  The essence of a functioning blockchain is defined in it, including all governance mechanisms.
+
+The Agoric Public Contract can be extended and modified, or used out of the box with the default VM language layer ( Secure ECMAscript - SES ). 
+
+Hosts running the Agoric VMs that run the Agoric Public Contract can participate in the Agoric Public Network.
+
+## The Agoric Economic Model
+
+TBD
+
+We will very briefly (one or two paragraphs) - cover the goals of the economic model - what we incentify - we can say that we are designing the policies that create those incentivizations in another paper.  What capabilities do we gain in creating an economic model with the proposed Agoric platform architecture?  We need to make sure we include the goals.
+
+## Examples:
+
+TBD
+
+Example 1: Creating a tree 
+
+Trust levels - if you want to assess that a node is reputable, you probably want to know who it’s parent is, and who trusts it.  If you don’t trust it at all, you have to take the time to verify everything it says - that can be expensive.
+
+The network topology determines how trust propagates.  A VM might trust a spawned child VM.  That VM might trust it’s own spawned child VM.  A grandchild VM might not trust a grandparent VM.
+
+Three VMs that meet at a clearinghouse might not trust each other at all.
+
+In your javascript vm (i.e. node), you will need to fire up the Agoric VM with the following contract:
+
+// VM spawning example
+targetVMObject = childrenVms.last();
+selfVM = VM.getCurrentVM();
+urlVM = VM.getVmFromUrl (“http:/...”)
+Url = VM.getCurrentVMUrl();
+
+targetVMObject.receiveVM(selfVM);
+
+//
+Var script = “var sibblingVM=null; function receiveVM(vm){ sibblingVM =vm  }; module.exports = receiveVM”
+
+// We create newVM by passing a script defining it’s parameters
+//
+Var newVM = new VM(script);
+
+How to introduce VMS
+
+Script object… function
+------------------------------------
+
+Var newVmCapabilities = VM.vetCapabilities(newVM);
+
+Var targetVM = VM.getTargetVM(targetVMObject);
+
+newVmCapabilities.receiveVM(targetVM);
+
+
+How to graft
+
+// VmA adopts VmB
+// Every block VmB will be checkpointed, hashed, and that hash will be sent to VmA
+// 
+VmA.adopt(VmB)
+
+How to Move
+
+VmZ.abandon(VmB)	
+
+Example 2: A shared wallet
+
+Maybe for our salespeople to get 10 dollars per diem out per day and put all sales proceeds in.
+
+In this example we will write a script with restricted data and share capabilities with other scripts, allowing them to access the restricted data.
+
+Example 3: Interfacing to external services:
+
+Our shared wallet needs to interact with a marketing service on a node on the Agoric Public Net.  
+
+Other possible examples:
+
+Secure Messaging Services:
+Decentralized Version of Let’s Encrypt:
+   
+
+    
+
+
+
+
+
+
+
