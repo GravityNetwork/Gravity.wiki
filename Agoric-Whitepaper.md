@@ -10,11 +10,11 @@ Bitcoin introduced blockchain technology and cryptocurrency to the world.  It op
 
 Ethereum built upon that work, adding a turing complete scripting language to the blockchain world.
 
-Both of those models are based on a single computing platform, a “world computer”, run by every node in the network, processing every line of application code run by every application in the system.  This replication is used for fault tolerance (including detecting byzantine node behavior).
+Both of those models are based on a single computing platform, a “world computer”, run by every node in the network, processing every line of application code run by every application in the system.  This replication has tremendous benefits in terms of transparency and fault tolerance (including detecting byzantine node behavior).
 
-That architecture introduces both redundancies and limitations.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the “world computer” architecture typically offers.
+However, the world computer architecture introduces redundancies and limitations that can be unnecessarily inconvenient in many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the “world computer” architecture typically offers.
 
-The finer grained modularity of the Agoric platform will offer more flexibility to developers and users, and enable the application domain of smart contracts to grow into spaces they cannot today.
+Instead of a World Computer architecture, the Agoric Platform offers a platform for building networks of decentralized computers.  The finer grained modularity of the Agoric platform will offer more flexibility to developers and users, and enable the application domain of smart contracts to grow into spaces they cannot today.
 
 For example, a wallet application, implemented in Agoric Script, can run on a private VM, store secrets, and reflect on itself.  In a public network with only public data, you cannot store secrets.
 
@@ -22,8 +22,11 @@ In Agoric, that same wallet application can spawn more VMs, using any network ar
 
 VMs are modular.  When a VM is instantiated on a host, they load the modules they were configured to load.  If a need arose for modules that enabled an Agoric VM to participate in a different, pre-existing blockchain system, then that module could be written and used.
 
-A parent script called the Agoric Public Contract defines the normal operation of an Agoric VM that participates in the Agoric Public network.  The Agoric Public Contract contains all necessary economic and governance logic for collaboratively bootstrapping, maintaining and evolving Agoric as a public common.  
-The Agoric Public Contract is written for the default language module of the Agoric VM, Secure ECMAScript (SES).  Additional language modules could be written to support other languages.
+A parent script called the Agoric Public Contract defines the normal operation of an Agoric VM that participates in the Agoric Public network.  The Agoric Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining and evolving Agoric as a public common.  
+
+VMs are extensible. The Agoric Public Contract is written for the default language module of the Agoric VM, Secure ECMAScript (SES).  Additional language modules could be written to support other languages.
+
+VMs can be distributed.  When a parent Agoric VM spawns a child VM, that parent can describe a way for other nodes in the network to participate in running the child VM.  The parent VM can define the network topology, consensus mechanism for transactions, and the payment mechanism for nodes who provide value by contributing resources to running the child VM.
 
 ## General Design Principles:
 
@@ -35,7 +38,6 @@ The Agoric Public Contract is written for the default language module of the Ago
 * Rights-centric - Everything is accessed based on access rights, not ownership.
 * Least necessary participation - Not everyone needs to verify each transaction, or participate in every decision, or run every contract.  It is possible in Agoric to make trade-offs between scalability, benefit, and cost at many levels.
 
-
 ##Concepts:
 
 **Contract-centricity**
@@ -44,13 +46,13 @@ Any software interface can be viewed as a contract.  Software provides an interf
 
 A smart contract is typically well-defined and source-available.  It can usually be copied and changed to meet future needs.
 
-Agoric places what would be considered core functionality in other blockchain systems, into contracts, written in secure ECMAscript.  This makes Agoric easier to understand, modify, and extend than previous blockchains.
+Agoric places what would be considered core functionality in other blockchain systems, into contracts, written in secure ECMAscript.  This makes Agoric easier to understand, modify, and extend than previous blockchain systems.
 
 In Agoric, contracts can be private - only the parties to a contract need take part in the verification and replication process.
 
 **Shared VMs**
 
-Ethereum is often called the “World Computer”.  Every node in the network participates in the same computations, and shares state.  Duplication of work is required to maintain the state of the system.
+In the "world computer" model, every node in the network participates in the same computations, and shares state.  Duplication of work is required to maintain the state of the system.
 
 Agoric allows for the creation of VMs that are shared only between the parties to a given contract.  In most cases, this is all that is necessary for the successful execution of a contract.  In the simplest cases, only one VM needs to run a contract.
 
