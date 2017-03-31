@@ -10,15 +10,15 @@ Bitcoin introduced blockchain technology and cryptocurrency to the world.  It op
 
 Ethereum built upon that work, adding a turing complete scripting language to the blockchain world.
 
-Both of those models are based on a single computing platform, a “world computer”, run by every node in the network, processing every line of application code run by every application in the system.  This replication has tremendous benefits in terms of transparency and fault tolerance (including detecting byzantine node behavior).
+Both of those models are based on a single computing platform, a World Computer, run by every node in the network, processing every line of application code run by every application in the system.  This replication has tremendous benefits in terms of transparency and fault tolerance (including detecting byzantine node behavior).
 
-However, the world computer architecture introduces redundancies and limitations that can be inconvenient in many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the “world computer” architecture typically offers.
+However, the World Computer architecture introduces redundancies and limitations that can be inconvenient in many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.
 
 Instead of a World Computer architecture, the Agoric Platform offers a platform for building networks of decentralized computers.  The finer grained modularity of the Agoric platform will offer more flexibility to developers and users, and enable the application domain of smart contracts to grow into spaces they cannot today.
 
 For example, a wallet application, implemented in Agoric Script, can run on a private VM, store secrets (such as a private key), and reflect on itself so that it knows who ran it.  In a public network with only public data, you cannot store secrets.
 
-In Agoric, that same wallet application can spawn more VMs, using any network architecture the designer defines.  Some of those VMs might connect to the  Agoric Public network, and some might connect to web2 services (via the HTTP module).  In a world computer scenario, you are generally limited to a single network architecture.
+In Agoric, that same wallet application can spawn more VMs, using any network architecture the designer defines.  Some of those VMs might connect to the  Agoric Public network, and some might connect to web2 services (via the HTTP module).  In a World Computer scenario, you are generally limited to a single network architecture.
 
 VMs in Agoric are modular.  When a VM is instantiated on a host, it loads the modules they were configured to load.  If a need arose for modules that enabled an Agoric VM to participate in a different, pre-existing blockchain system, then that module could be written and used.
 
@@ -29,6 +29,8 @@ A parent script called the Agoric Public Contract defines the normal operation o
 VMs in Agoric are extensible. The Agoric Public Contract is written for the default language module of the Agoric VM, Secure ECMAScript (SES).  Additional language modules could be written to support other languages.
 
 VMs in Agoric can be distributed.  When a parent Agoric VM spawns a child VM, that parent can describe a way for other nodes in the network to participate in running its child VM.  The parent VM can define the network topology, consensus mechanism for transactions, and the payment mechanism for nodes who provide value by contributing resources by running the child VM.
+
+[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/distribute_vms.png|alt="VM Distribution"]]
 
 ## General Design Principles:
 
@@ -56,7 +58,7 @@ In Agoric, contracts can be private - only the parties to a contract need take p
 
 ### Shared and Distributed VMs
 
-In the "world computer" model, every node in the network participates in the same computations, and shares state.  Duplication of work is required to maintain the state of the system.
+In the World Computer model, every node in the network participates in the same computations, and shares state.  Duplication of work is required to maintain the state of the system.
 
 Agoric allows for the creation of VMs that are shared only between the parties to a given contract.  In most cases, this is all that is necessary for the successful execution of a contract.  In the simplest cases, only one VM needs to run a contract.
 
