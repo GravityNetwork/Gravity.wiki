@@ -14,6 +14,8 @@
 9. [The Agoric Public Contract](#the-agoric-public-contract)
 10. [The Agoric Economic Logic](#the-agoric-economic-logic)
 11. [Examples](#examples)
+12. [References](#references)
+13. [Contact](#contact)
 
 
 ## Introduction:
@@ -236,6 +238,10 @@ TBD - Our shared wallet needs to interact with a marketing service on a node on 
 [Agoric VM API](jorge needs to fill this in)
 
 [Agoric Economic Logic Whitepaper](akseli needs to fill this in)
+
+## Contact
+
+Please contact the [Economic Space Agency](http://ecsa.io) to get involved! :)
 
 
 
