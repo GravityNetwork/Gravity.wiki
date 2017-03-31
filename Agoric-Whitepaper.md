@@ -34,7 +34,7 @@ For example, a wallet application, implemented in Agoric Script, can run on a pr
 
 In Agoric, that same wallet application can spawn more VMs, using any network architecture the designer defines.  Some of those VMs might connect to the  Agoric Public network, and some might connect to web2 services (via the HTTP module).  In a World Computer scenario, you are generally limited to a single network architecture.
 
-VMs in Agoric are modular.  When a VM is instantiated on a host, it loads the modules they were configured to load.  If a need arose for modules that enabled an Agoric VM to participate in a different, pre-existing blockchain system, then that module could be written and used.
+VMs in Agoric are modular.  When a VM is instantiated on a host, it loads the modules it was configured to load.  If the need arose for modules that enabled an Agoric VM to participate in a different, pre-existing blockchain system, then those modules could be written and used.
 
 [[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/vmstack.png|alt="Agoric VM Stack"]]
 
@@ -110,13 +110,13 @@ To support in the functionality of the Persistence module, Agoric Core will incl
 
 Although certain functionality is required to participate in the Agoric Public Net, any VM module can be replaced prior to runtime, allowing developers to build their own network, that plays by their rules.
 
-Developers are encouraged to write their own protocol bridges - http will be available at launch.  There is no restriction on external communication with Agoric contracts as with Ethereum and Bitcoin.  A developer could write their own Ethereum or Bitcoin protocol bridge, for instance - or a bridge from their own blockchain to the Agoric Public Net.
+Developers are encouraged to write their own protocol bridges - http will be available at launch.  Smart Contracts are not restricted from communicating with external systems, as with Ethereum and Bitcoin.  A developer could write their own Ethereum or Bitcoin protocol bridge, for instance - or a bridge from their own blockchain to the Agoric Public Net.
 
 ## The Agoric Network
 
 Any Agoric network starts with one VM.  This node runs the Agoric Contract, which defines much of the blockchain platform functionality.  From there, that first VM can allow new VMs to join the network, or it can spawn new VMs, joining them to the network.
 
-Any number of network architectures can be created with these capabilities.
+Any number of network architectures can be created with these basic capabilities.
 
 Flexible network capabilities make it possible to create your own topology, consensus algorithm, and failure recovery methods.  
 
@@ -146,7 +146,7 @@ A request from a public contract is verified by taking that contracts bytecode a
 
 Sometimes, a VM is distributed so that it can be run in a decentralized manner.  A VM is distributed to those nodes that agree to abide by the terms of distribution - the network, consensus, and payment policies.  The participants in this new network sign their consent, and receive the VM.  Future transactions must be signed and are verified via the consensus mechanism agreed upon.
 
-A VM has a data structure that can be partially or wholly encrypted, allowing for copies to be decrypted partially or wholly, when signed by the number of parties required.  Therefore, when distributed, the VM can be partially unlocked for participants.  The VM data structure is self-referential contains it's history and ownership, which cannot be modified without it's parents signature.
+A VM has a data structure that can be partially or wholly encrypted, allowing for copies to be decrypted partially or wholly, when signed by the number of parties required.  Therefore, when distributed, the VM can be partially unlocked for participants.  The VM data structure is self-referential - it contains it's history and ownership - which cannot be modified without it's parents signature.
 
 ## The Agoric Public Contract
 
@@ -168,7 +168,7 @@ More on the Agoric Economic Logic here: LINK NEEDED
 
 ### Example 1: Creating a tree structured network
 
-TBD
+TBD - NEEDS UPDATE
 
 To build a tree-structured network with two children:
 
@@ -214,9 +214,9 @@ In your javascript vm (i.e. node), you will need to fire up the Agoric VM with t
 
 ### Example 2: A shared wallet
 
-TBD - Maybe for our salespeople to get 10 dollars per diem out per day and put all sales proceeds in.
+TBD - Maybe for our salespeople to get 10 dollars per diem out per day and put all sales proceeds in.  This could be offer mini-DAO functionality. 
 
-In this example we will write a script with restricted data and share capabilities with other scripts, allowing them to access the restricted data.
+In this example we will write a script with restricted data and share capabilities with other scripts, allowing them to access the restricted data. 
 
 ### Example 3: Interfacing to external services:
 
@@ -224,12 +224,23 @@ TBD - Our shared wallet needs to interact with a marketing service on a node on 
 
 ### Other Example Ideas:
 
-  * Need to know reporting - from a shared persistence layer
+  * Need-to-know-basis reporting - from a shared persistence layer
   * Secure Messaging Services
   * Decentralized Version of Let’s Encrypt
   * Token Clearing House 
+
+## References
+
+[Economic Space Agency Website](http://ecsa.io)
+
+[Agoric VM API](jorge needs to fill this in)
+
+[Agoric Economic Logic Whitepaper](akseli needs to fill this in)
+
+
+
+
    
-ping
     
 
 
