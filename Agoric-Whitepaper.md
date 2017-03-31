@@ -22,8 +22,7 @@ In Agoric, that same wallet application can spawn more VMs, using any network ar
 
 VMs in Agoric are modular.  When a VM is instantiated on a host, it loads the modules they were configured to load.  If a need arose for modules that enabled an Agoric VM to participate in a different, pre-existing blockchain system, then that module could be written and used.
 
-[[https://github.com/Mindonaut/Agoric.wiki.git/images/vmstack.png|alt=vmstack]]
-
+[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/vmstack.png|alt="Agoric VM Stack"]]
 
 A parent script called the Agoric Public Contract defines the normal operation of an Agoric VM that participates in the Agoric Public network.  The Agoric Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining and evolving Agoric as a public common.  
 
