@@ -56,15 +56,17 @@ In the "world computer" model, every node in the network participates in the sam
 
 Agoric allows for the creation of VMs that are shared only between the parties to a given contract.  In most cases, this is all that is necessary for the successful execution of a contract.  In the simplest cases, only one VM needs to run a contract.
 
-VMs can also be “spawned”, that is: a VM can create child VMs.  This allows for very flexible network architectures.
+VMs can also be spawned, that is: a VM can create child VMs.  This allows for very flexible network architectures.
 
-**Private Networks**
+VMs can also be distributed, that is: a child VM can be distributed, in whole or in parts, to any number of network nodes, in order that they may participate in the consensus, network, and payment policies the parent defines.
 
-Through VM spawning , private networks of VMs can be constructed and represented on other networks of Agoric VMs by their ultimate parent, forming an “Agency”.
+Through VM spawning, private networks of VMs can be constructed and represented on other networks of Agoric VMs by their ultimate parent, forming an “Agency”.
 
-**Agents and Agencies**
+**Agents, Agencies, and Capabilities**
 
-Agents are running contracts that have restricted access.  Any running contract that offers a service to a network is an agent.  Agencies are groups of agents that appear as one to some other entity.  It is expected that private networks of Agents will exist as an Agency, offering a single representative interface to other networks (such as the Agoric Public Network).
+Agents are running contracts that have restricted access - that is, they offer only some of their "capabilities" to other nodes.  You can think of a capability as access to a portion of an API.  A parent node spawning a child has all capabilities on that child.  Any running contract that offers a service to a network is an agent.  
+
+Agencies are groups of agents that appear as one to some other entity.  It is expected that private networks of Agents will exist as an Agency, offering a single representative interface to other networks (such as the Agoric Public Network).  A staking pool would form an Agency to stake tokens in a Proof of Stake consensus network, for instance.
 
 ## Agoric Core
 
@@ -90,11 +92,9 @@ Although certain functionality is required to participate in the Agoric Public N
 
 Developers are encouraged to write their own protocol bridges - http will be available at launch.  There is no restriction on external communication with Agoric contracts as with Ethereum and Bitcoin.  A developer could write their own Ethereum or Bitcoin protocol bridge, for instance - or a bridge from their own blockchain to the Agoric Public Net.
 
-## Agoric’s Approach to Replication
-
 ## The Agoric Network
 
-Any agoric network starts with one VM.  This node runs the Agoric Contract, which defines much of the blockchain platform functionality.  From there, that first VM can allow new VMs to join the network, or it can spawn new VMs joining them to the network.
+Any agoric network starts with one VM.  This node runs the Agoric Contract, which defines much of the blockchain platform functionality.  From there, that first VM can allow new VMs to join the network, or it can spawn new VMs, joining them to the network.
 
 Any number of network architectures can be created with these capabilities.
 
@@ -110,13 +110,12 @@ For some applications, you want speed above all else.  For other applications yo
 
 ## Consensus
 
-TBD
-
 The consensus layer is Implemented as a contract, and interpreted by the VM.  The agoric consensus algorithm is not fixed, but can be swapped for the best algorithm for a given purpose.  A traditional Proof of Work algorithm, in which all VMs participating rely on miners and know the state of all transactions can be used when appropriate.  
 
-A Proof of Stake algorithm module will be included by default, which will allow (o.k. I’m bullshitting now) - TBD - more about algorithm trade-offs.
+A Proof of Stake algorithm module will be included by default for use on the Agoric Public Network.  The simpler Proof of Authority algorithm will be included as well, as that is the most likely candidate for use in private networks.
 
 ## Verification
+
 
 A request from a public contract is verified by taking that contracts bytecode at the last known good state, and checking that the request exists in the output of that bytecode - simulating the behaviour of the last known good state of the contract.
 
@@ -139,9 +138,7 @@ We will very briefly (one or two paragraphs) - cover the goals of the economic m
 
 ## Examples:
 
-TBD
-
-Example 1: Creating a tree 
+### Example 1: Creating a tree 
 
 Trust levels - if you want to assess that a node is reputable, you probably want to know who it’s parent is, and who trusts it.  If you don’t trust it at all, you have to take the time to verify everything it says - that can be expensive.
 
@@ -189,13 +186,13 @@ How to Move
 
 VmZ.abandon(VmB)	
 
-Example 2: A shared wallet
+### Example 2: A shared wallet
 
 Maybe for our salespeople to get 10 dollars per diem out per day and put all sales proceeds in.
 
 In this example we will write a script with restricted data and share capabilities with other scripts, allowing them to access the restricted data.
 
-Example 3: Interfacing to external services:
+### Example 3: Interfacing to external services:
 
 Our shared wallet needs to interact with a marketing service on a node on the Agoric Public Net.  
 
