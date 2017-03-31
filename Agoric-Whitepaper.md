@@ -12,23 +12,25 @@ Ethereum built upon that work, adding a turing complete scripting language to th
 
 Both of those models are based on a single computing platform, a “world computer”, run by every node in the network, processing every line of application code run by every application in the system.  This replication has tremendous benefits in terms of transparency and fault tolerance (including detecting byzantine node behavior).
 
-However, the world computer architecture introduces redundancies and limitations that can be unnecessarily inconvenient in many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the “world computer” architecture typically offers.
+However, the world computer architecture introduces redundancies and limitations that can be inconvenient in many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the “world computer” architecture typically offers.
 
 Instead of a World Computer architecture, the Agoric Platform offers a platform for building networks of decentralized computers.  The finer grained modularity of the Agoric platform will offer more flexibility to developers and users, and enable the application domain of smart contracts to grow into spaces they cannot today.
 
-For example, a wallet application, implemented in Agoric Script, can run on a private VM, store secrets, and reflect on itself.  In a public network with only public data, you cannot store secrets.
+For example, a wallet application, implemented in Agoric Script, can run on a private VM, store secrets (such as a private key), and reflect on itself so that it knows who ran it.  In a public network with only public data, you cannot store secrets.
 
-In Agoric, that same wallet application can spawn more VMs, using any network architecture the designer defines.  Some of those VMs might connect to the  Agoric Public network, and some might connect to web2 services (via the HTTP module).  In a world computer scenario, you are limited to a single network architecture.
+In Agoric, that same wallet application can spawn more VMs, using any network architecture the designer defines.  Some of those VMs might connect to the  Agoric Public network, and some might connect to web2 services (via the HTTP module).  In a world computer scenario, you are generally limited to a single network architecture.
 
-VMs are modular.  When a VM is instantiated on a host, they load the modules they were configured to load.  If a need arose for modules that enabled an Agoric VM to participate in a different, pre-existing blockchain system, then that module could be written and used.
+VMs in Agoric are modular.  When a VM is instantiated on a host, it loads the modules they were configured to load.  If a need arose for modules that enabled an Agoric VM to participate in a different, pre-existing blockchain system, then that module could be written and used.
 
 A parent script called the Agoric Public Contract defines the normal operation of an Agoric VM that participates in the Agoric Public network.  The Agoric Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining and evolving Agoric as a public common.  
 
-VMs are extensible. The Agoric Public Contract is written for the default language module of the Agoric VM, Secure ECMAScript (SES).  Additional language modules could be written to support other languages.
+VMs in Agoric are extensible. The Agoric Public Contract is written for the default language module of the Agoric VM, Secure ECMAScript (SES).  Additional language modules could be written to support other languages.
 
-VMs can be distributed.  When a parent Agoric VM spawns a child VM, that parent can describe a way for other nodes in the network to participate in running the child VM.  The parent VM can define the network topology, consensus mechanism for transactions, and the payment mechanism for nodes who provide value by contributing resources to running the child VM.
+VMs in Agoric can be distributed.  When a parent Agoric VM spawns a child VM, that parent can describe a way for other nodes in the network to participate in running its child VM.  The parent VM can define the network topology, consensus mechanism for transactions, and the payment mechanism for nodes who provide value by contributing resources by running the child VM.
 
 ## General Design Principles:
+
+There are a number of general design principles that guide the design and development of Agoric.
 
 * Resilience - Mechanisms exist to enable recovery from attacks and faults.
 * Interoperability - VMs can support many contract languages, blockchain protocols.
@@ -46,7 +48,7 @@ Any software interface can be viewed as a contract.  Software provides an interf
 
 A smart contract is typically well-defined and source-available.  It can usually be copied and changed to meet future needs.
 
-Agoric places what would be considered core functionality in other blockchain systems, into contracts, written in secure ECMAscript.  This makes Agoric easier to understand, modify, and extend than previous blockchain systems.
+Agoric places what would be considered core functionality in most other blockchain systems, into contracts, written in secure ECMAscript.  This makes Agoric easier to understand, modify, and extend than previous blockchain systems.
 
 In Agoric, contracts can be private - only the parties to a contract need take part in the verification and replication process.
 
@@ -56,17 +58,17 @@ In the "world computer" model, every node in the network participates in the sam
 
 Agoric allows for the creation of VMs that are shared only between the parties to a given contract.  In most cases, this is all that is necessary for the successful execution of a contract.  In the simplest cases, only one VM needs to run a contract.
 
-VMs can also be spawned, that is: a VM can create child VMs.  This allows for very flexible network architectures.
+VMs can also be spawned, that is: a VM can create child VMs.  Depending on how its parent configured it, any VM can offer communications capabilities to any other nodes in the network.  This allows for very flexible network architectures.
 
-VMs can also be distributed, that is: a child VM can be distributed, in whole or in parts, to any number of network nodes, in order that they may participate in the consensus, network, and payment policies the parent defines.
+VMs can also be distributed, that is: a child VM can be distributed, in whole or in parts, to any number of network nodes, in order that they may participate in the consensus, network, and payment policies the parent defined for that node.
 
 Through VM spawning, private networks of VMs can be constructed and represented on other networks of Agoric VMs by their ultimate parent, forming an “Agency”.
 
 ### Agents, Agencies, and Capabilities
 
-Agents are running contracts that have restricted access - that is, they offer only some of their "capabilities" to other nodes.  You can think of a capability as access to a portion of an API.  A parent node spawning a child has all capabilities on that child.  Any running contract that offers a service to a network is an agent.  
+Agents are running contracts that have restricted access - that is, they offer only some of their "capabilities" to other nodes.  You can think of a capability as access to a portion of an API service.  A parent node spawning a child has all capabilities on that child.  A child node may have the capability to offer services to other nodes.  Any contract, running on a VM, that offers a service to a network, is an agent.  
 
-Agencies are groups of agents that appear as one to some other entity.  It is expected that private networks of Agents will exist as an Agency, offering a single representative interface to other networks (such as the Agoric Public Network).  A staking pool would form an Agency to stake tokens in a Proof of Stake consensus network, for instance.
+Agencies are groups of agents that appear as one to some other entity.  It is expected that private networks of Agents will exist as an Agency, offering a single representative interface to other networks (such as the Agoric Public Network).  A staking pool could form an Agency to stake tokens in a Proof of Stake consensus network, for instance.
 
 ## Agoric Core
 
@@ -76,7 +78,7 @@ The Agoric VM is written in Javascript and runs in any Javascript interpreter (i
 
 Contract languages, persistence backends, and consensus algorithms can be configured as plugins to a VM before launch.  
 
-The networking and crypto modules will be written in C, and configurable via Agoric Scripts.
+The networking and crypto modules will be written in C (most likely), and configurable via Agoric Scripts.
 
 The VM interprets scripts as per its language module.  SES is the default language layer, in which Agoric Scripts will be written.  Agoric APIs will be available to Agoric Scripts via the language module.  Agoric scripts are reflective by default - they can identify their VM, their VMs parent, and their history.
 
@@ -94,7 +96,7 @@ Developers are encouraged to write their own protocol bridges - http will be ava
 
 ## The Agoric Network
 
-Any agoric network starts with one VM.  This node runs the Agoric Contract, which defines much of the blockchain platform functionality.  From there, that first VM can allow new VMs to join the network, or it can spawn new VMs, joining them to the network.
+Any Agoric network starts with one VM.  This node runs the Agoric Contract, which defines much of the blockchain platform functionality.  From there, that first VM can allow new VMs to join the network, or it can spawn new VMs, joining them to the network.
 
 Any number of network architectures can be created with these capabilities.
 
@@ -102,7 +104,7 @@ Flexible network capabilities make it possible to create your own topology, cons
 
 For some applications, you want speed above all else.  For other applications you may want to sacrifice speed for redundancy, recoverability, and verification.
 
-The choice of scripting language, network topology, consensus algorithm, business logic, and persistence layers allow a developer to create predictable outcomes in their network.  In some cases, certain characteristics of a network application can be formally verified, given this level of control.
+The choice of scripting language, network topology, consensus algorithm, business logic, and persistence layers allow developers to create predictable outcomes in their Agoric networks.  In some cases, certain characteristics of a network application can be formally verified, given this level of control.
 
 ## Timing & Randomicity on the network
 
@@ -114,7 +116,7 @@ clock.now() must return the same value on any VMs that interact, regardless of l
 
 ## Consensus
 
-The consensus layer is Implemented as a contract, and interpreted by the VM.  The agoric consensus algorithm is not fixed, but can be swapped for the best algorithm for a given purpose.  A traditional Proof of Work algorithm, in which all VMs participating rely on miners and know the state of all transactions can be used when appropriate.  
+The consensus layer is implemented as a contract, and interpreted by the VM.  The Agoric consensus algorithm is not fixed, but can be swapped for the best algorithm for a given purpose.  A traditional Proof of Work algorithm, in which all VMs participating rely on miners and know the state of all transactions can be used when appropriate.  
 
 A Proof of Stake algorithm module will be included by default for use on the Agoric Public Network.  The simpler Proof of Authority algorithm will be included as well, as that is the most likely candidate for use in private networks.
 
