@@ -2,7 +2,7 @@
 # Agoric
 **A resilient, interoperable, distributed computing platform.**
 
-## Abstract:
+## Introduction:
 
 This White Paper presents Agoric, a distributed computing architecture that emphasizes both resilience and interoperability.
 
@@ -21,6 +21,10 @@ For example, a wallet application, implemented in Agoric Script, can run on a pr
 In Agoric, that same wallet application can spawn more VMs, using any network architecture the designer defines.  Some of those VMs might connect to the  Agoric Public network, and some might connect to web2 services (via the HTTP module).  In a world computer scenario, you are generally limited to a single network architecture.
 
 VMs in Agoric are modular.  When a VM is instantiated on a host, it loads the modules they were configured to load.  If a need arose for modules that enabled an Agoric VM to participate in a different, pre-existing blockchain system, then that module could be written and used.
+
+[[https://github.com/username/repository/blob/master/img/octocat.png|alt=octocat]]
+ Contact a human
+
 
 A parent script called the Agoric Public Contract defines the normal operation of an Agoric VM that participates in the Agoric Public network.  The Agoric Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining and evolving Agoric as a public common.  
 
