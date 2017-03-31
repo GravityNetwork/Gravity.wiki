@@ -38,9 +38,9 @@ VMs can be distributed.  When a parent Agoric VM spawns a child VM, that parent 
 * Rights-centric - Everything is accessed based on access rights, not ownership.
 * Least necessary participation - Not everyone needs to verify each transaction, or participate in every decision, or run every contract.  It is possible in Agoric to make trade-offs between scalability, benefit, and cost at many levels.
 
-##Concepts:
+## Concepts:
 
-**Contract-centricity**
+### Contract-centricity
 
 Any software interface can be viewed as a contract.  Software provides an interface, optionally guaranteeing its behavior when used.  When that interface is used, both sides can expect a result based on the information available.
 
@@ -50,7 +50,7 @@ Agoric places what would be considered core functionality in other blockchain sy
 
 In Agoric, contracts can be private - only the parties to a contract need take part in the verification and replication process.
 
-**Shared VMs**
+### Shared VMs
 
 In the "world computer" model, every node in the network participates in the same computations, and shares state.  Duplication of work is required to maintain the state of the system.
 
@@ -62,7 +62,7 @@ VMs can also be distributed, that is: a child VM can be distributed, in whole or
 
 Through VM spawning, private networks of VMs can be constructed and represented on other networks of Agoric VMs by their ultimate parent, forming an “Agency”.
 
-**Agents, Agencies, and Capabilities**
+### Agents, Agencies, and Capabilities
 
 Agents are running contracts that have restricted access - that is, they offer only some of their "capabilities" to other nodes.  You can think of a capability as access to a portion of an API.  A parent node spawning a child has all capabilities on that child.  Any running contract that offers a service to a network is an agent.  
 
@@ -104,9 +104,9 @@ For some applications, you want speed above all else.  For other applications yo
 
 ## Timing & Randomicity on the network
 
-    The goal is to have true randomicity.  VMs need the ability to create truly random salts.  Your signature is unpredictable.  The hash of the previous transaction is unpredictable.  You could create a random salt out of your signature and the hash of the previous transaction.  N of M nodes (verifiers) need to sign a transaction anyway, so we can take a hash of those N signatures plus the transaction to make a truly random salt.  That salt is available to everyone in the network and no one outside the network.
+The goal is to have true randomicity.  VMs need the ability to create truly random salts.  Your signature is unpredictable.  The hash of the previous transaction is unpredictable.  You could create a random salt out of your signature and the hash of the previous transaction.  N of M nodes (verifiers) need to sign a transaction anyway, so we can take a hash of those N signatures plus the transaction to make a truly random salt.  That salt is available to everyone in the network and no one outside the network.
 
-    clock.now() must return the same value on any VMs that interact, regardless of location - this is accomplished by agreeing on the time before each time dependent operation.  If time is too far out of sync, that’s a fault.  You can plug in your own timing module as well.
+clock.now() must return the same value on any VMs that interact, regardless of location - this is accomplished by agreeing on the time before each time dependent operation.  If time is too far out of sync, that’s a fault.  You can plug in your own timing module as well.
 
 ## Consensus
 
@@ -116,9 +116,7 @@ A Proof of Stake algorithm module will be included by default for use on the Ago
 
 ## Verification
 
-
 A request from a public contract is verified by taking that contracts bytecode at the last known good state, and checking that the request exists in the output of that bytecode - simulating the behaviour of the last known good state of the contract.
-
 
 ## The Agoric Public Contract
 
@@ -148,43 +146,43 @@ Three VMs that meet at a clearinghouse might not trust each other at all.
 
 In your javascript vm (i.e. node), you will need to fire up the Agoric VM with the following contract:
 
-// VM spawning example
-targetVMObject = childrenVms.last();
-selfVM = VM.getCurrentVM();
-urlVM = VM.getVmFromUrl (“http:/...”)
-Url = VM.getCurrentVMUrl();
+    // VM spawning example
+    targetVMObject = childrenVms.last();
+    selfVM = VM.getCurrentVM();
+    urlVM = VM.getVmFromUrl (“http:/...”)
+    Url = VM.getCurrentVMUrl();
 
-targetVMObject.receiveVM(selfVM);
+    targetVMObject.receiveVM(selfVM);
 
-//
-Var script = “var sibblingVM=null; function receiveVM(vm){ sibblingVM =vm  }; module.exports = receiveVM”
+    //
+    var script = “var sibblingVM=null; function receiveVM(vm){ sibblingVM =vm  }; module.exports = receiveVM”
 
-// We create newVM by passing a script defining it’s parameters
-//
-Var newVM = new VM(script);
+    // We create newVM by passing a script defining it’s parameters
+    //
+    var newVM = new VM(script);
 
-How to introduce VMS
+    // How to introduce VMS
 
-Script object… function
-------------------------------------
+    //Script object… function
+    //------------------------------------
 
-Var newVmCapabilities = VM.vetCapabilities(newVM);
+    var newVmCapabilities = VM.vetCapabilities(newVM);
 
-Var targetVM = VM.getTargetVM(targetVMObject);
+    var targetVM = VM.getTargetVM(targetVMObject);
 
-newVmCapabilities.receiveVM(targetVM);
+    newVmCapabilities.receiveVM(targetVM);
 
 
-How to graft
+    // How to graft
 
-// VmA adopts VmB
-// Every block VmB will be checkpointed, hashed, and that hash will be sent to VmA
-// 
-VmA.adopt(VmB)
+    // VmA adopts VmB
+    // Every block VmB will be checkpointed, hashed, and that hash will be sent to VmA
+    // 
+    VmA.adopt(VmB)
 
-How to Move
+    //How to Move
 
-VmZ.abandon(VmB)	
+    VmZ.abandon(VmB)	
 
 ### Example 2: A shared wallet
 
@@ -196,10 +194,11 @@ In this example we will write a script with restricted data and share capabiliti
 
 Our shared wallet needs to interact with a marketing service on a node on the Agoric Public Net.  
 
-Other possible examples:
+### Other Example Ideas:
 
-Secure Messaging Services:
-Decentralized Version of Let’s Encrypt:
+  * Secure Messaging Services
+  * Decentralized Version of Let’s Encrypt
+  * Token Clearing House 
    
 
     
