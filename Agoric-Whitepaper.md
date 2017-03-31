@@ -138,21 +138,19 @@ Agoric VMs that run the Agoric Public Contract can participate in the Agoric Pub
 
 More on the Agoric Public Contract here: LINK NEEDED
 
-## The Agoric Economic Model
+## The Agoric Economic Logic
 
-The Agoric Economic Model defines the incentivization structure for development of the Agoric Public Network.  This is under development and is tied to the development of the Economic Space Agency program.
+The Agoric Economic Logic defines the incentivization structure for development of the Agoric Public Network.  This is under development and is tied to the development of the Economic Space Agency program.
 
-More on the Agoric Economic Model here: 
+More on the Agoric Economic Logic here: LINK NEEDED
 
 ## Examples:
 
-### Example 1: Creating a tree 
+### Example 1: Creating a tree structured network
 
-Trust levels - if you want to assess that a node is reputable, you probably want to know who it’s parent is, and who trusts it.  If you don’t trust it at all, you have to take the time to verify everything it says - that can be expensive.
+TBD
 
-The network topology determines how trust propagates.  A VM might trust a spawned child VM.  That VM might trust it’s own spawned child VM.  A grandchild VM might not trust a grandparent VM.
-
-Three VMs that meet at a clearinghouse might not trust each other at all.
+To build a tree-structured network with two children:
 
 In your javascript vm (i.e. node), you will need to fire up the Agoric VM with the following contract:
 
@@ -196,21 +194,22 @@ In your javascript vm (i.e. node), you will need to fire up the Agoric VM with t
 
 ### Example 2: A shared wallet
 
-Maybe for our salespeople to get 10 dollars per diem out per day and put all sales proceeds in.
+TBD - Maybe for our salespeople to get 10 dollars per diem out per day and put all sales proceeds in.
 
 In this example we will write a script with restricted data and share capabilities with other scripts, allowing them to access the restricted data.
 
 ### Example 3: Interfacing to external services:
 
-Our shared wallet needs to interact with a marketing service on a node on the Agoric Public Net.  
+TBD - Our shared wallet needs to interact with a marketing service on a node on the Agoric Public Net.  
 
 ### Other Example Ideas:
 
+  * Need to know reporting - from a shared persistence layer
   * Secure Messaging Services
   * Decentralized Version of Let’s Encrypt
   * Token Clearing House 
    
-
+ping
     
 
 
