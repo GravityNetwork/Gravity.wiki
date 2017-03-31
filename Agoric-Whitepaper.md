@@ -2,6 +2,20 @@
 # Agoric
 **A resilient, interoperable, distributed computing platform.**
 
+# Table of Contents
+1. [Introduction](#introduction)
+2. [General Design Principles](#general-design-principles)
+3. [Concepts](#concepts)
+4. [Agoric Core](#agoric-core)
+5. [The Agoric Network](#the-agoric-network)
+6. [Timing and Randomicity](#timing-and-randomicity)
+7. [Consensus](#consensus)
+8. [Verification](#verification)
+9. [The Agoric Public Contract](#the-agoric-public-contract)
+10. [The Agoric Economic Logic](#the-agoric-economic-logic)
+11. [Examples](#examples)
+
+
 ## Introduction:
 
 This White Paper presents Agoric, a distributed computing architecture that emphasizes both resilience and interoperability.
@@ -32,7 +46,7 @@ VMs in Agoric can be distributed.  When a parent Agoric VM spawns a child VM, th
 
 [[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/distribute_vms.png|alt="VM Distribution"]]
 
-## General Design Principles:
+## General Design Principles
 
 There are a number of general design principles that guide the design and development of Agoric.
 
@@ -92,7 +106,7 @@ Like Bitcoin and Ethereum, Agoric provides a mechanism for persisting the state 
 
 To support in the functionality of the Persistence module, Agoric Core will include a DACID module ( Agoric DACID ) and serialization codecs.
 
-## Extending Agoric Core
+### Extending Agoric Core
 
 Although certain functionality is required to participate in the Agoric Public Net, any VM module can be replaced prior to runtime, allowing developers to build their own network, that plays by their rules.
 
@@ -110,7 +124,7 @@ For some applications, you want speed above all else.  For other applications yo
 
 The choice of scripting language, network topology, consensus algorithm, business logic, and persistence layers allow developers to create predictable outcomes in their Agoric networks.  In some cases, certain characteristics of a network application can be formally verified, given this level of control.
 
-## Timing & Randomicity on the network
+## Timing and Randomicity
 
 The goal is to have true randomicity on the network.  VMs need the ability to create truly random salts.  
 
@@ -150,7 +164,7 @@ The Agoric Economic Logic defines the incentivization structure for development 
 
 More on the Agoric Economic Logic here: LINK NEEDED
 
-## Examples:
+## Examples
 
 ### Example 1: Creating a tree structured network
 
