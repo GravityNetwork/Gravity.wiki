@@ -1,5 +1,6 @@
 
-# Agoric - A resilient, interoperable distributed computing platform.
+# Agoric
+**A resilient, interoperable distributed computing platform.**
 
 ## Abstract:
 
