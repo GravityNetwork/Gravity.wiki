@@ -26,7 +26,7 @@ Join the [developers list](http://agoric.info/lists/?p=subscribe) to get in touc
 
 Learn from our educational site: [Agoric.info](http://agoric.info)
 
-Check out the [ECSA whitepaper](https://docs.google.com/document/d/1kBav3Ndb7O0SvpMehDQ2I98-3J9Q2G9xS6HOmmPxEZ0/edit?ts=58ae2f8f#heading=h.jr9b783n9bux)
+Check out the [ECSA whitepaper](https://ecsa_team.gitbooks.io/ecsa-whitepaper-1st-draft-internal-only/content/4-description-of-ecsa-platform.html)
 
 Get in touch via [slack](https://ecsa-team.slack.com)
 
