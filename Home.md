@@ -18,7 +18,7 @@ Read the [whitepaper](https://github.com/Mindonaut/Agoric/wiki/Agoric-Whitepaper
 
 Get the [code](https://github.com/Mindonaut/Agoric)
 
-Check out the [tech specs](https://www.gitbook.com/book/agoric/agoric-spec-and-documentation/details)
+Check out the [tech](https://www.gitbook.com/book/agoric/agoric-spec-and-documentation/details) [specs](https://quip.com/lntQAAb1OPlh) - Somewhat out of date as of this writing - these are changing like everything else as we go.
 
 Join the [developers list](http://agoric.info/lists/?p=subscribe) to get in touch!
 
