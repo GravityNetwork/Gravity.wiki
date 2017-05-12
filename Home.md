@@ -4,7 +4,7 @@ This community maintained wiki covers Agoric, a distributed computing architectu
  
 Agoric is a sub-project of the [Economic Space Agency](https://ecsa.io).
 
-Users signed in with GitHub can edit and add pages using the [browser](https://help.github.com/articles/editing-wiki-pages-via-the-online-interface) or [locally](https://help.github.com/articles/adding-and-editing-wiki-pages-locally).
+Users signed in with GitHub can edit and add pages using their [web browser](https://help.github.com/articles/editing-wiki-pages-via-the-online-interface) or by [editing locally using git and their favorite editor](https://help.github.com/articles/adding-and-editing-wiki-pages-locally).
 
 # Status
 
