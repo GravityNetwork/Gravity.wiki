@@ -10,7 +10,7 @@ Users signed in with GitHub can edit and add pages using their [web browser](htt
 
 Agoric is pretty new, but we are already coding and designing something special.  It's a great time to get involved at the ground floor, to rethink blockchain-based applications and computing platforms, and to code-up some fundamental architecture.
 
-Consider all the documentation and code to be alpha.
+Consider all the documentation and code to be alpha or pre-alpha.
 
 # Getting Started
 
