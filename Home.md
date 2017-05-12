@@ -1,6 +1,6 @@
 **Welcome** to the Agoric wiki!
 
-This community maintained wiki covers Agoric, a distributed computing architecture that emphasizes both resilience and interoperability.  Agoric is being built by people who want to create next-generation blockchain applications that they could not build with other blockchain platforms.  It's a lot of fun.
+This community maintained wiki covers Agoric, a distributed computing architecture that emphasizes both resilience and interoperability.  Agoric is being built to create next-generation blockchain applications such as those envisioned by [ECSA](http://ecsa.io).  It's a lot of fun.
  
 Agoric is a sub-project of the [Economic Space Agency](https://ecsa.io).
 
