@@ -30,3 +30,4 @@ Check out the [ECSA whitepaper](https://docs.google.com/document/d/1kBav3Ndb7O0S
 
 Get in touch via [slack](https://ecsa-team.slack.com)
 
+Happy coding! :)
