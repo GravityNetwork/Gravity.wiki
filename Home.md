@@ -28,6 +28,8 @@ Learn from our educational site: [Agoric.info](http://agoric.info)
 
 Check out the [ECSA whitepaper](https://ecsa_team.gitbooks.io/ecsa-whitepaper-1st-draft-internal-only/content/4-description-of-ecsa-platform.html)
 
-[Agoric Economic Logic](https://docs.google.com/document/d/1ppzljEJz3jZEHhF2afxPj7e-2AtfacqKlcO5rbgoCeA/edit)lack](https://ecsa-team.slack.com) - a work in progress discussing the economic incentivization systems of ECSA and Agoric
+[Agoric Economic Logic](https://docs.google.com/document/d/1ppzljEJz3jZEHhF2afxPj7e-2AtfacqKlcO5rbgoCeA/edit) - where we are discussing the economic incentivization systems of ECSA and Agoric.
+
+[ECSA slack](https://ecsa-team.slack.com)
 
 Happy coding! :)
