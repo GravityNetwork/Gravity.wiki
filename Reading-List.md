@@ -37,3 +37,7 @@ https://en.wikipedia.org/wiki/Confused_deputy_problem
 
 http://wiki.c2.com/?CapabilitySecurityModel
 
+## Math
+
+https://en.wikipedia.org/wiki/Lambda_calculus
+
