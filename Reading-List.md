@@ -5,7 +5,11 @@ By way of background, I'm following the object capabilities rabit-hole all the w
 
 "The object reference graph becomes the access graph." - http://wiki.c2.com/?ObjectCapabilityModel
 
-Capability myths demolished:
+Capability myths demolished 1:
+
+https://blog.acolyer.org/2016/02/16/capability-myths-demolished/
+
+Capability myths demolished 2:
 
 http://www.erights.org/elib/capability/duals/myths.html
 
@@ -18,3 +22,13 @@ http://www.erights.org/elib/capability/ode/index.html
 Write-Ahead Logging:
 
 https://en.wikipedia.org/wiki/Write-ahead_logging
+
+Shadow Paging:
+
+https://en.wikipedia.org/wiki/Shadow_paging
+
+## Security
+
+https://en.wikipedia.org/wiki/Confused_deputy_problem
+
+
