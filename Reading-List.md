@@ -17,6 +17,10 @@ An Ode to the Granovetter diagram:
 
 http://www.erights.org/elib/capability/ode/index.html
 
+Capability Oriented Programming:
+
+http://wiki.c2.com/?CapabilityOrientedProgramming
+
 ## ACID Stuff:
 
 Write-Ahead Logging:
@@ -31,4 +35,5 @@ https://en.wikipedia.org/wiki/Shadow_paging
 
 https://en.wikipedia.org/wiki/Confused_deputy_problem
 
+http://wiki.c2.com/?CapabilitySecurityModel
 
