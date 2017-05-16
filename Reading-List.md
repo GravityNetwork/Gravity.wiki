@@ -3,6 +3,14 @@ By way of background, I'm following the object capabilities rabit-hole all the w
 
 ## Object-Capability Model
 
+What are capabilities:
+
+http://habitatchronicles.com/2017/05/what-are-capabilities/
+
+E in a walnut:
+
+http://www.skyhunter.com/marcs/ewalnut.html
+
 "The object reference graph becomes the access graph." - http://wiki.c2.com/?ObjectCapabilityModel
 
 Capability myths demolished 1:
