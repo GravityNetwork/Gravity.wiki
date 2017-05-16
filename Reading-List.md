@@ -1,0 +1,20 @@
+
+By way of background, I'm following the object capabilities rabit-hole all the way down.
+
+## Object-Capability Model
+
+"The object reference graph becomes the access graph." - http://wiki.c2.com/?ObjectCapabilityModel
+
+Capability myths demolished:
+
+http://www.erights.org/elib/capability/duals/myths.html
+
+An Ode to the Granovetter diagram:
+
+http://www.erights.org/elib/capability/ode/index.html
+
+## ACID Stuff:
+
+Write-Ahead Logging:
+
+https://en.wikipedia.org/wiki/Write-ahead_logging
