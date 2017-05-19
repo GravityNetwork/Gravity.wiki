@@ -53,3 +53,12 @@ https://en.wikipedia.org/wiki/Lambda_calculus
 
 https://www.youtube.com/watch?v=eis11j_iGMs
 
+## Capabilities V. ACL diagrams
+
+Breach in an ACL oriented system:
+
+[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/capabilties_example1.png|alt="Capabilities Breach Example 1"]]
+
+Breach in a Capabilities Oriented system:
+
+[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/acl_example1.png|alt="ACL Breach Example 1"]]
