@@ -24,11 +24,13 @@ This White Paper presents Agoric, a distributed computing architecture that emph
 
 Bitcoin introduced blockchain technology and cryptocurrency to the world.  It optimized for resiliency, verifiability, and anonymity.
 
-Ethereum built upon that work, adding a turing complete scripting language.
+Ethereum built upon the consensus-based decentralized architecture of Bitcoin, adding a turing complete scripting language to build smart contracts with.
 
-Both of those models are based on a single computing platform, a "World Computer", run by every node in the network, processing every line of application code run by every application in the system.  This replication has tremendous benefits in terms of transparency and fault tolerance (including detecting byzantine node behavior).
+Both of those models are fundamentally based on a single computing platform, a "World Computer", run by every node in the network, processing every line of application code run by every application in the system.  This replication has tremendous benefits in terms of transparency and fault tolerance (including detecting byzantine node behavior).
 
 However, the World Computer architecture introduces redundancies and limitations that can be inconvenient in many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.
+
+The architectures of Bitcoin and Ethereum are, at this point, challenged to scale to meet the needs of those participating in their networks.  
 
 Instead of a World Computer implementation, Agoric offers a platform for building networks of decentralized computers.  The finer grained modularity of the Agoric platform will offer more flexibility to developers and users, and will enable the application domain of smart contracts to grow into spaces it cannot today.
 
