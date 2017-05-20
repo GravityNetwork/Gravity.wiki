@@ -1,18 +1,18 @@
 
-# Agoric
+# Gravity
 **A resilient, interoperable, distributed computing platform.**
 
 # Table of Contents
 1. [Introduction](#introduction)
 2. [General Design Principles](#general-design-principles)
 3. [Concepts](#concepts)
-4. [Agoric Core](#agoric-core)
-5. [The Agoric Network](#the-agoric-network)
+4. [Gravity Core](#Gravity-core)
+5. [The Gravity Network](#the-Gravity-network)
 6. [Timing and Randomicity](#timing-and-randomicity)
 7. [Consensus](#consensus)
 8. [Verification](#verification)
-9. [The Agoric Public Contract](#the-agoric-public-contract)
-10. [The Agoric Economic Logic](#the-agoric-economic-logic)
+9. [The Gravity Public Contract](#the-Gravity-public-contract)
+10. [The Gravity Economic Logic](#the-Gravity-economic-logic)
 11. [Examples](#examples)
 12. [References](#references)
 13. [Contact](#contact)
@@ -20,7 +20,7 @@
 
 ## Introduction:
 
-This White Paper presents Agoric, a distributed computing architecture that emphasizes both resilience and interoperability.
+This White Paper presents Gravity, a distributed computing architecture that emphasizes both resilience and interoperability.
 
 Bitcoin introduced blockchain technology and cryptocurrency to the world.  It optimized for resiliency, verifiability, and anonymity.
 
@@ -30,30 +30,30 @@ Both of those models are fundamentally based on a single computing platform, a "
 
 However, the World Computer architecture introduces redundancies and limitations that can be inconvenient in many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.
 
-The architectures of Bitcoin and Ethereum are, at this point, challenged to scale to meet the needs of those participating in their networks.  
+The runaway success of Bitcoin and Ethereum has also exposed opportunities to benefit from a more modular architecture.  The architectures of Bitcoin and Ethereum are, at this point, challenged to scale to meet the needs of those participating in their networks.  Network upgrades have been challenging.
 
-Instead of a World Computer implementation, Agoric offers a platform for building networks of decentralized computers.  The finer grained modularity of the Agoric platform will offer more flexibility to developers and users, and will enable the application domain of smart contracts to grow into spaces it cannot today.
+Instead of a World Computer implementation, Gravity offers a platform for building networks of decentralized computers - a World Fabric architecture.  The finer grained modularity of the Gravity platform will offer more flexibility to developers and users, and will enable the application domain of smart contracts to grow into spaces it cannot today.
 
-For example, a wallet application, implemented in Agoric Script, can run on a private VM, store secrets (such as a private key), and reflect on itself so that it knows who ran it.  In a public network with only public data, you cannot store unencrypted secrets.
+For example, a wallet application, implemented in Gravity Script, can run on a private VM, store secrets (such as a private key), and reflect on itself so that it knows who ran it.  In a public network with only public data, you cannot store unencrypted secrets.
 
-In Agoric, that same wallet application can spawn more VMs, using any network architecture the designer defines.  Some of those VMs might connect to the  Agoric Public network, and some might remain private and connect to web2 services (via an HTTP module).  In a World Computer scenario, you are generally limited to a single network architecture.
+In Gravity, that same wallet application can spawn more VMs, using any network architecture the designer defines.  Some of those VMs might connect to the  Gravity Public network, and some might remain private and connect to web2 services (via an HTTP module).  In a World Computer scenario, you are generally limited to a single network architecture.
 
-A script called the Agoric Public Contract defines the normal operation of an Agoric VM that participates in the Agoric Public Network.  The Agoric Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Agoric as a public common. 
+A script called the Gravity Public Contract defines the normal operation of an Gravity VM that participates in the Gravity Public Network.  The Gravity Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Gravity as a public common. 
 
-VMs in Agoric are modular.  When a VM is instantiated on a host, it loads the modules it was configured to load.  If the need arose for modules that enabled an Agoric VM to participate in a different, pre-existing blockchain system, then those modules could be written and used.
+VMs in Gravity are modular.  When a VM is instantiated on a host, it loads the modules it was configured to load.  If the need arose for modules that enabled an Gravity VM to participate in a different, pre-existing blockchain system, then those modules could be written and used.
 
-[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/vmstack.png|alt="Agoric VM Stack"]]
+[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/vmstack.png|alt="Gravity VM Stack"]]
 
-VMs in Agoric are extensible. The Agoric Public Contract is written for the default language module of the Agoric VM, Secure ECMAScript (SES).  Additional language modules could be written to support other languages.
+VMs in Gravity are extensible. The Gravity Public Contract is written for the default language module of the Gravity VM, Secure ECMAScript (SES).  Additional language modules could be written to support other languages.
 
-VMs in Agoric can be distributed.  When a parent Agoric VM spawns a child VM, that parent can describe a way for other nodes in the network to participate in running its child VM.  The parent VM can define the network topology, consensus mechanism for transactions, and the payment mechanism for nodes who provide value by contributing resources by running the child VM.
+VMs in Gravity can be distributed.  When a parent Gravity VM spawns a child VM, that parent can describe a way for other nodes in the network to participate in running its child VM.  The parent VM can define the network topology, consensus mechanism for transactions, and the payment mechanism for nodes who provide value by contributing resources by running the child VM.
 
 [[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/distribute_vms.png|alt="VM Distribution"]]
 
 
 ## General Design Principles
 
-There are a number of general design principles that guide the design and development of Agoric.
+There are a number of general design principles that guide the design and development of Gravity.
 
 * Resilience - Mechanisms exist to enable recovery from attacks and faults.
 * Interoperability - VMs can support many contract languages, blockchain protocols.
@@ -61,7 +61,7 @@ There are a number of general design principles that guide the design and develo
 * Adaptability - VMs can be upgraded via a consensus mechanism, and most modules can be configured at a high level.  
 * Contract-centric - As much logic as possible can be controlled via smart contract.
 * Rights-centric - Everything is accessed based on access rights, not ownership.
-* Least necessary participation - Not everyone needs to verify each transaction, or participate in every decision, or run every contract.  It is possible in Agoric to make trade-offs between scalability, benefit, and cost at many levels.
+* Least necessary participation - Not everyone needs to verify each transaction, or participate in every decision, or run every contract.  It is possible in Gravity to make trade-offs between scalability, benefit, and cost at many levels.
 
 ## Concepts:
 
@@ -71,55 +71,64 @@ Any software interface can be viewed as a contract.  Software provides an interf
 
 A smart contract is typically well-defined and source-available.  It can usually be copied and changed to meet future needs.
 
-Agoric places what would be considered core functionality in most other blockchain systems, into contracts, written in secure ECMAscript.  This makes Agoric easier to understand, modify, and extend than previous blockchain systems.
+Gravity places what would be considered core functionality in most other blockchain systems, into contracts, written in secure ECMAscript.  This makes Gravity easier to understand, modify, and extend than previous blockchain systems.
 
-In Agoric, contracts can be private - only the parties to a contract need take part in the verification and replication process.
+In Gravity, contracts can be private - only the parties to a contract need take part in the verification and replication process.
 
-### Shared and Distributed VMs
+### Shared, Spawned, and Distributed VMs
 
 In the World Computer model, every node in the network participates in the same computations, and shares state.  Duplication of work is required to maintain the state of the system.
 
-Agoric allows for the creation of VMs that are shared only between the parties to a given contract.  In most cases, this is all that is necessary for the successful execution of a contract.  In the simplest cases, only one VM needs to run a contract.
+Gravity allows for the creation of VMs that are shared only between the parties to a given contract.  In most cases, this is all that is necessary for the successful execution of a contract.  In the simplest cases, only one VM needs to run a contract.
 
 VMs can also be spawned, that is: a VM can create child VMs.  Depending on how its parent configured it, any VM can offer communications capabilities to any other nodes in its network(s).  This allows for very flexible network architectures.
 
 VMs can also be distributed, that is: a child VM can be distributed, in whole or in parts, to any number of network nodes, in order that they may participate in the consensus, network, and payment policies the parent defined for that node.
 
-Through VM spawning, private networks of VMs can be constructed and represented on other networks of Agoric VMs by their ultimate parent, forming an “Agency”.
+Through VM spawning, private networks of VMs can be constructed and represented on other networks of Gravity VMs by their ultimate parent, forming an “Agency”.
 
 ### Agents, Agencies, and Capabilities
 
 Agents are running contracts that have restricted access - that is, they offer only some of their "capabilities" to other nodes.  You can think of a capability as access to a portion of an API service.  A parent node spawning a child has all capabilities on that child.  A child node may have the capability to offer services to other nodes.  Any contract, running on a VM, that offers a service to a network, is an agent.  
 
-Agencies are groups of agents that appear as one to some other entity.  It is expected that private networks of Agents will exist as an Agency, offering a single representative interface to other networks (such as the Agoric Public Network).  A staking pool could form an Agency to stake tokens in a Proof of Stake consensus network, for instance.
+Agencies are groups of agents that appear as one to some other entity.  It is expected that private networks of Agents will exist as an Agency, offering a single representative interface to other networks (such as the Gravity Public Network).  A staking pool could form an Agency to stake tokens in a Proof of Stake consensus network, for instance.
 
-## Agoric Core
+Understanding a capabilities-oriented architecture is important to understanding the design decisions behind Gravity.  The Gravity Fabric is a capabilities fabric, which requires explicit capabilities to be granted for all resource access between any objects running on the fabric.
 
-The codebase for the Agoric VM and all of the basic modules required to run the Agoric Public Contract is known as Agoric Core.
+[TODO - expand]
 
-The Agoric VM is written in Javascript and runs in any Javascript interpreter (i.e. node).  
+### Revoker Pattern
+
+[TODO - add an explanation and a diagram, include key access and key revocation]
+
+
+## Gravity Core
+
+The codebase for the Gravity VM and all of the basic modules required to run the Gravity Public Contract is known as Gravity Core.
+
+The Gravity VM is written in Javascript and runs in any Javascript interpreter (i.e. node).  
 
 Contract languages, persistence backends, and consensus algorithms can be configured as plugins to a VM before launch.  
 
-The networking and crypto modules will be written in C (most likely), and configurable via Agoric Scripts.
+The networking and crypto modules will be written in C (most likely), and configurable via Gravity Scripts.
 
-The VM interprets scripts as per its language module.  SES is the default language layer, in which Agoric Scripts will be written.  Agoric APIs will be available to Agoric Scripts via the language module.  Agoric scripts are reflective by default - they can identify their VM, their VMs parent, and their history.
+The VM interprets scripts as per its language module.  SES is the default language layer, in which Gravity Scripts will be written.  Gravity APIs will be available to Gravity Scripts via the language module.  Gravity scripts are reflective by default - they can identify their VM, their VMs parent, and their history.
 
 The default consensus module is included with the VM as well.  The proposed default consensus model for the Public Network is Proof of Stake via Secure BFT.
 
-Like Bitcoin and Ethereum, Agoric provides a mechanism for persisting the state of a VM across the network.  The Agoric Public Net creates a blockchain using the default Agoric Public Blockchain persistence module.  This persistence module is also responsible for failure recovery.
+Like Bitcoin and Ethereum, Gravity provides a mechanism for persisting the state of a VM across the network.  The Gravity Public Net creates a blockchain using the default Gravity Public Blockchain persistence module.  This persistence module is also responsible for failure recovery.
 
-To support in the functionality of the Persistence module, Agoric Core will include a DACID module ( Agoric DACID ) and serialization codecs.
+To support in the functionality of the Persistence module, Gravity Core will include a DACID module ( Gravity DACID ) and serialization codecs.
 
-### Extending Agoric Core
+### Extending Gravity Core
 
-Although certain functionality is required to participate in the Agoric Public Net, any VM module can be replaced prior to runtime, allowing developers to build their own network that plays by their rules.
+Although certain functionality is required to participate in the Gravity Public Net, any VM module can be replaced prior to runtime, allowing developers to build their own network that plays by their rules.
 
-Developers are encouraged to write their own protocol bridges - http will be available at launch.  Smart Contracts are not restricted from communicating with external systems, as with Ethereum and Bitcoin.  A developer could write their own Ethereum or Bitcoin protocol bridge, for instance - or a bridge from their own blockchain to the Agoric Public Net.
+Developers are encouraged to write their own protocol bridges - http will be available at launch.  Smart Contracts are not restricted from communicating with external systems, as with Ethereum and Bitcoin.  A developer could write their own Ethereum or Bitcoin protocol bridge, for instance - or a bridge from their own blockchain to the Gravity Public Net.
 
-## The Agoric Network
+## The Gravity Network
 
-Any Agoric network starts with one VM.  This node may run the Agoric Public Contract, which defines much of the blockchain platform functionality.  From there, that first VM can allow new VMs to join the network, or it can spawn new VMs, joining them to the network.
+Any Gravity network starts with one VM.  This node may run the Gravity Public Contract, which defines much of the blockchain platform functionality.  From there, that first VM can allow new VMs to join the network, or it can spawn new VMs, joining them to the network.
 
 Any number of network architectures can be created with these basic capabilities.
 
@@ -127,11 +136,19 @@ Flexible network capabilities make it possible to create your own topology, cons
 
 For some applications, you want speed above all else.  For other applications you may want to sacrifice speed for redundancy, recoverability, and verification.
 
-The choice of scripting language, network topology, consensus algorithm, business logic, and persistence layers allow developers to create predictable outcomes in their Agoric networks.  In some cases, certain characteristics of a network application can be formally verified, given this level of control.
+The choice of scripting language, network topology, consensus algorithm, business logic, and persistence layers allow developers to create predictable outcomes in their Gravity networks.  In some cases, certain characteristics of a network application can be formally verified, given this level of control.
+
+### Gravity Host Fabric
+
+Rather than run Gravity VMs on bare hardware, we will build Gravity Host Fabric to run them.  The Host Fabric abstracts away the base operating system, allocates resources, and implements a capabilities-oriented infrastructure.
+
+[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/host_fabric.png|alt="Host Fabric"]]
+
+[TODO - might need further explanation of how resources are allocated, etc. ]
 
 ## Timing and Randomicity
 
-It is desired to have true randomicity and reliable timing on Agoric networks.  VMs need the ability to create truly random salts.  Timing consensus is required for transactions.
+It is desired to have true randomicity and reliable timing on Gravity networks.  VMs need the ability to create truly random salts.  Timing consensus is required for transactions.
 
 Your signature is unpredictable.  The hash of the previous transaction is unpredictable.  You could create a random salt out of your signature and the hash of the previous transaction.  N of M nodes (verifiers) need to sign a transaction anyway, so we can take a hash of those N signatures plus the transaction to make a truly random salt.  That salt is available to everyone in the network and no one outside the network.
 
@@ -139,9 +156,9 @@ clock.now() must return the same value on any VMs that interact, regardless of l
 
 ## Consensus
 
-The consensus layer is implemented as a contract, and interpreted by the VM.  The Agoric consensus algorithm is not fixed, but can be swapped for the best algorithm for a given purpose.  A "traditional" Proof of Work algorithm, in which all VMs participating rely on miners and know the state of all transactions, can be used when appropriate.  
+The consensus layer is implemented as a contract, and interpreted by the VM.  The Gravity consensus algorithm is not fixed, but can be swapped for the best algorithm for a given purpose.  A "traditional" Proof of Work algorithm, in which all VMs participating rely on miners and know the state of all transactions, can be used when appropriate.  
 
-A Proof of Stake algorithm module will be included by default for use on the Agoric Public Network.  A simpler Proof of Authority algorithm will be included as well, as that is the most likely candidate for use in private networks.
+A Proof of Stake algorithm module will be included by default for use on the Gravity Public Network.  A simpler Proof of Authority algorithm will be included as well, as that is the most likely candidate for use in private networks.
 
 ## Verification
 
@@ -153,31 +170,31 @@ Sometimes, a VM is distributed so that it can be run in a decentralized manner. 
 
 A VM has a data structure that can be partially or wholly encrypted, allowing for copies to be decrypted partially or wholly, when signed by the number of parties required.  Therefore, when distributed, the VM can be partially unlocked for participants.  The VM data structure is self-referential - it contains it's history and ownership - which cannot be modified without it's parents signature.
 
-## The Agoric Public Contract
+## The Gravity Public Contract
 
-The Agoric Public Contract is a framework for building Agoric networks.  The essence of a functioning blockchain is defined in it, including all governance mechanisms.
+The Gravity Public Contract is a framework for building Gravity networks.  The essence of a functioning blockchain is defined in it, including all governance mechanisms.
 
-The Agoric Public Contract can be extended and modified, or used out of the box with the default VM language layer.
+The Gravity Public Contract can be extended and modified, or used out of the box with the default VM language layer.
 
-Agoric VMs that run the Agoric Public Contract can participate in the Agoric Public Network.
+Gravity VMs that run the Gravity Public Contract can participate in the Gravity Public Network.
 
-More on the Agoric Public Contract here: LINK NEEDED
+TODO More on the Gravity Public Contract here: LINK NEEDED
 
-## The Agoric Economic Logic
+## The Gravity Economic Logic
 
-The Agoric Economic Logic defines the incentivization structure for development of the Agoric Public Network.  This is under development and is tied to the development of the Economic Space Agency program.
+The Gravity Economic Logic defines the incentivization structure for development of the Gravity Public Network.  This is under development and is tied to the development of the Economic Space Agency program.
 
-More on the Agoric Economic Logic here: LINK NEEDED
+TODO - More on the Gravity Economic Logic here: LINK NEEDED
 
 ## Examples
 
 ### Example 1: Creating a tree structured network
 
-TBD - NEEDS UPDATE
+TODO - NEEDS UPDATE
 
 To build a tree-structured network with two children:
 
-In your javascript vm (i.e. node), you will need to fire up the Agoric VM with the following contract:
+In your javascript vm (i.e. node), you will need to fire up the Gravity VM with the following contract:
 
     // VM spawning example
     targetVMObject = childrenVms.last();
@@ -219,15 +236,17 @@ In your javascript vm (i.e. node), you will need to fire up the Agoric VM with t
 
 ### Example 2: A shared wallet
 
-TBD - Maybe for our salespeople to get 10 dollars per diem out per day and put all sales proceeds in.  This could be offer mini-DAO functionality. 
+TODO - Maybe for our salespeople to get 10 dollars per diem out per day and put all sales proceeds in.  This could be offer mini-DAO functionality. 
 
 In this example we will write a script with restricted data and share capabilities with other scripts, allowing them to access the restricted data. 
 
 ### Example 3: Interfacing to external services:
 
-TBD - Our shared wallet needs to interact with a marketing service on a node on the Agoric Public Net.  
+TODO - Our shared wallet needs to interact with a marketing service on a node on the Gravity Public Net.  
 
 ### Other Example Ideas:
+
+TODO - we should pick the best of these and implement it
 
   * Need-to-know-basis reporting - from a shared persistence layer
   * Secure Messaging Services
@@ -236,9 +255,11 @@ TBD - Our shared wallet needs to interact with a marketing service on a node on 
 
 ## References
 
+TODO - we need more references for the claims and history
+
 [Economic Space Agency Website](http://ecsa.io)
 
-[Agoric VM API](https://quip.com/lntQAAb1OPlh)
+[Gravity VM API](https://quip.com/lntQAAb1OPlh)
 
 [Capability-based Security Model](https://blog.acolyer.org/2016/02/16/capability-myths-demolished/)
 
