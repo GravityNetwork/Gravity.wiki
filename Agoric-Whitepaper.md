@@ -23,11 +23,11 @@
 
 This White Paper presents Gravity, a distributed computing architecture that emphasizes both resilience and interoperability.
 
-Bitcoin introduced blockchain technology and cryptocurrency to the world.  It optimized for resiliency, verifiability, and anonymity.
+Bitcoin introduced blockchain technology and cryptocurrency to the world.  It created a decentralized network of trust, optimized for resiliency, verifiability, and anonymity.
 
-Ethereum built upon the consensus-based decentralized architecture of Bitcoin, adding a turing complete scripting language to build smart contracts with.
+Ethereum built upon the consensus-based decentralized architecture of Bitcoin, adding a turing complete scripting language with which to build applications.
 
-Both of those models are fundamentally based on a single computing platform, a "World Computer", run by every node in the network, processing every line of application code run by every application in the system.  This replication has tremendous benefits in terms of transparency and fault tolerance (including detecting byzantine node behavior).
+Both of those models are fundamentally based on the same computing platform, a "World Computer", run by every node in the network, processing every line of application code run by every application in the system.  This replication has tremendous benefits in terms of transparency and fault tolerance (including detecting byzantine node behavior).
 
 However, the World Computer architecture introduces redundancies and limitations that can be inconvenient in many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.
 
@@ -37,9 +37,9 @@ Instead of a World Computer implementation, Gravity offers a platform for buildi
 
 For example, a wallet application, implemented in Gravity Script, can run on a private VM, store secrets (such as a private key), and reflect on itself so that it knows who ran it.  In a public network with only public data, you cannot store unencrypted secrets.
 
-In Gravity, that same wallet application can spawn more VMs, using any network architecture the designer defines.  Some of those VMs might connect to the  Gravity Public network, and some might remain private and connect to web2 services (via an HTTP module).  In a World Computer scenario, you are generally limited to a single network architecture.
+In Gravity, that same wallet application can spawn more VMs, using any network architecture the designer defines.  Some of those VMs might connect to the Gravity Public network, and some might remain private and connect to web2 services (via an HTTP module).  In a World Computer scenario, you are generally limited to a single network architecture.
 
-A script called the Gravity Public Contract defines the normal operation of an Gravity VM that participates in the Gravity Public Network.  The Gravity Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Gravity as a public common. 
+A script called the Gravity Public Contract defines the normal operation of a Gravity VM that participates in the Gravity Public Network.  The Gravity Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Gravity as a public common. 
 
 VMs in Gravity are modular.  When a VM is instantiated on a host, it loads the modules it was configured to load.  If the need arose for modules that enabled an Gravity VM to participate in a different, pre-existing blockchain system, then those modules could be written and used.
 
