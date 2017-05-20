@@ -6,13 +6,14 @@
 1. [Introduction](#introduction)
 2. [General Design Principles](#general-design-principles)
 3. [Concepts](#concepts)
-4. [Gravity Core](#Gravity-core)
-5. [The Gravity Network](#the-Gravity-network)
+4. [Gravity Core](#gravity-core)
+5. [The Gravity Network](#the-gravity-network)
+6. [Gravity Host Fabric](#gravity-host-fabric)
 6. [Timing and Randomicity](#timing-and-randomicity)
 7. [Consensus](#consensus)
 8. [Verification](#verification)
-9. [The Gravity Public Contract](#the-Gravity-public-contract)
-10. [The Gravity Economic Logic](#the-Gravity-economic-logic)
+9. [The Gravity Public Contract](#the-gravity-public-contract)
+10. [The Gravity Economic Logic](#the-gravity-economic-logic)
 11. [Examples](#examples)
 12. [References](#references)
 13. [Contact](#contact)
@@ -95,12 +96,11 @@ Agencies are groups of agents that appear as one to some other entity.  It is ex
 
 Understanding a capabilities-oriented architecture is important to understanding the design decisions behind Gravity.  The Gravity Fabric is a capabilities fabric, which requires explicit capabilities to be granted for all resource access between any objects running on the fabric.
 
-[TODO - expand]
+TODO - expand
 
 ### Revoker Pattern
 
-[TODO - add an explanation and a diagram, include key access and key revocation]
-
+TODO - add an explanation and a diagram, include key access and key revocation
 
 ## Gravity Core
 
@@ -140,11 +140,15 @@ The choice of scripting language, network topology, consensus algorithm, busines
 
 ### Gravity Host Fabric
 
-Rather than run Gravity VMs on bare hardware, we will build Gravity Host Fabric to run them.  The Host Fabric abstracts away the base operating system, allocates resources, and implements a capabilities-oriented infrastructure.
+Rather than run Gravity VMs on bare hardware, we will build Gravity Host Fabric to run them.  The Host Fabric abstracts away the base operating system, allocates resources, and implements a capabilities-oriented infrastructure in which Gravity VMs may run.
 
 [[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/host_fabric.png|alt="Host Fabric"]]
 
+As has become a pattern, by decomposing the Gravity Fabric from the Gravity VM, we separate concerns, allow migrations to take place, and ease upgrades.
+
 [TODO - might need further explanation of how resources are allocated, etc. ]
+
+[TODO - we could use a better explanation of the upgrade path for the fabric and the vms]
 
 ## Timing and Randomicity
 
