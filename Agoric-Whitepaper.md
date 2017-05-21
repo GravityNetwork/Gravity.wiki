@@ -19,9 +19,15 @@
 13. [Contact](#contact)
 
 
+## Status
+
+As of this writing, this paper provides a design overview without diving deeply into technical detail and corner cases.
+
+We are looking for feedback that will challenge us to explain design decisions as specifically as possible.
+
 ## Introduction:
 
-This White Paper presents Gravity, a distributed computing architecture that emphasizes both resilience and interoperability.
+This White Paper presents Gravity, a distributed computing architechture that emphasizes both resilience and interoperability.
 
 Bitcoin introduced blockchain technology and cryptocurrency to the world.  It created a decentralized network of trust, optimized for resiliency, verifiability, and anonymity.
 
@@ -31,7 +37,7 @@ Both of those models are fundamentally based on the same computing platform, a "
 
 However, the World Computer architecture introduces redundancies and limitations that can be inconvenient in many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.
 
-The runaway success of Bitcoin and Ethereum has also exposed opportunities to benefit from a more modular architecture.  The architectures of Bitcoin and Ethereum are, at this point, challenged to scale to meet the needs of those participating in their networks.  Network upgrades have been challenging.
+The runaway success of Bitcoin and Ethereum has also exposed opportunities to benefit from a more modular architecture.  Both networks are feeling growing pains when scaling, and upgrading the networks to overcome this and other issues has often been painful.
 
 Instead of a World Computer implementation, Gravity offers a platform for building networks of decentralized computers - a World Fabric architecture.  The finer grained modularity of the Gravity platform will offer more flexibility to developers and users, and will enable the application domain of smart contracts to grow into spaces it cannot today.
 
