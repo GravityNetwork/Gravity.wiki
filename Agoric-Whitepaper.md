@@ -113,29 +113,37 @@ Through VM spawning, private networks of VMs can be constructed and represented 
 
 ### Agents, Agencies, and Capabilities
 
-Agents are running contracts that have restricted access - that is, they offer only some of their "capabilities" to other nodes.  You can think of a capability as access to a portion of an API service.  A parent node spawning a child has all capabilities on that child.  A child node may have the capability to offer services to other nodes.  Any contract, running on a VM, that offers a service to a network, is an agent.  
+Understanding a capabilities-oriented architecture is important to understanding the design decisions behind Gravity.  The Gravity Host Fabric is a capabilities fabric, which requires explicit capabilities to be granted for all resource access between any objects running on the fabric.
+
+You can think of a capability as access to a portion of an API service.  A parent node spawning a child has all capabilities on that child.  A child node may have the capability to offer services to other nodes.  
+
+Any contract, running on a VM, that offers a service to a network, is an agent.  Agents, therefore, are simply contracts that offer some capability through the Gravity Host Fabric.  
 
 Agencies are groups of agents that appear as one to some other entity.  It is expected that private networks of Agents will exist as an Agency, offering a single representative interface to other networks (such as the Gravity Public Network).  A staking pool could form an Agency to stake tokens in a Proof of Stake consensus network, for instance.
 
-Understanding a capabilities-oriented architecture is important to understanding the design decisions behind Gravity.  The Gravity Fabric is a capabilities fabric, which requires explicit capabilities to be granted for all resource access between any objects running on the fabric.
+### Revoker Pattern and Strong Typing
 
-TODO - expand
+It is expected that many capabilities in the Gravity Host Fabric will be granted through a revoker.  The revoker pattern grants a capability from one process to another through a revoker.  The revoker can later be shut down to remove that capability.
 
-### Revoker Pattern
+[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/revoker.png|alt="Capability Revocation"]]
 
-TODO - add an explanation and a diagram, include key access and key revocation
+Capabilities cannot be treated as data, and will be typed. (need more discussion of typing).
 
 ## Gravity Core
 
 The codebase for the Gravity VM and all of the basic modules required to run the Gravity Public Contract is known as Gravity Core.
 
-The Gravity VM is written in Javascript and runs in any Javascript interpreter (i.e. node).  
+The Gravity VM is written in Javascript and runs on the Gravity Host Fabric.  
 
 Contract languages, persistence backends, and consensus algorithms can be configured as plugins to a VM before launch.  
 
 The networking and crypto modules will be written in C (most likely), and configurable via Gravity Scripts.
 
-The VM interprets scripts as per its language module.  SES is the default language layer, in which Gravity Scripts will be written.  Gravity APIs will be available to Gravity Scripts via the language module.  Gravity scripts are reflective by default - they can identify their VM, their VMs parent, and their history.
+The VM interprets scripts as per its language module.  SES is the default language layer, in which Gravity Scripts will be written.  Gravity APIs will be available to Gravity Scripts via the language module.  
+
+It is expected (need more detail Jorge) that additional languages other than SES will be transpiled into SES via their own language module.
+
+Gravity scripts are reflective by default - they can identify their VM, their VMs parent, and their history.
 
 The default consensus module is included with the VM as well.  The proposed default consensus model for the Public Network is Proof of Stake via Secure BFT.
 
