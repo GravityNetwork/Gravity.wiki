@@ -153,8 +153,6 @@ To support in the functionality of the Persistence module, Gravity Core will inc
 
 Gravity scripts are reflective by default - they can identify their VM, their VMs parent, and their history. 
 
-[TODO - need a whole section on gravity script, or a link to another paper]
-
 ### Extending Gravity Core
 
 Although certain functionality is required to participate in the Gravity Public Net, any VM module can be replaced prior to runtime, allowing developers to build their own network that plays by their rules.
@@ -177,8 +175,6 @@ The choice of scripting language, network topology, consensus algorithm, busines
 
 The ability to create private networks with capabilities on the Gravity Public Network offers additional firewalling for private data that is anticipated to be useful.  
 
-[TODO need a diagram here]
-
 ### Gravity Host Fabric
 
 Rather than run Gravity VMs on bare hardware, we will build Gravity Host Fabric to run them.  The Host Fabric abstracts away the base operating system, allocates resources, and implements a capabilities-oriented infrastructure in which Gravity VMs may run.
@@ -186,10 +182,6 @@ Rather than run Gravity VMs on bare hardware, we will build Gravity Host Fabric 
 [[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/host_fabric.png|alt="Host Fabric"]]
 
 As has become a pattern, by decomposing the Gravity Fabric from the Gravity VM, we separate concerns, allow migrations to take place, and ease upgrades.
-
-[TODO - might need further explanation of how resources are allocated, etc. ]
-
-[TODO - we could use a better explanation of the upgrade path for the fabric and the vms]
 
 ## Timing and Randomicity
 
@@ -223,13 +215,13 @@ The Gravity Public Contract can be extended and modified, or used out of the box
 
 Gravity VMs that run the Gravity Public Contract can participate in the Gravity Public Network.
 
-TODO More on the Gravity Public Contract here: LINK NEEDED
+More on the Gravity Public Contract here: LINK NEEDED
 
 ## The Gravity Economic Logic
 
 The Gravity Economic Logic defines the incentivization structure for development of the Gravity Public Network.  This is under development and is tied to the development of the Economic Space Agency program.
 
-TODO - More on the Gravity Economic Logic here: LINK NEEDED
+More on the Gravity Economic Logic here: LINK NEEDED
 
 ## Examples
 
