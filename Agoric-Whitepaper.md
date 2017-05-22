@@ -27,7 +27,9 @@ We are looking for feedback that will challenge us to explain design decisions a
 
 ## Introduction:
 
-This White Paper presents Gravity, a distributed computing architechture that emphasizes both resilience and interoperability.
+This White Paper presents Gravity, a distributed computing architechture for blockchains that emphasizes both resilience and interoperability.
+
+### History of the World Computer
 
 Bitcoin introduced blockchain technology and cryptocurrency to the world.  It created a decentralized network of trust, optimized for resiliency, verifiability, and anonymity.
 
@@ -35,15 +37,23 @@ Ethereum built upon the consensus-based decentralized architecture of Bitcoin, a
 
 Both of those models are fundamentally based on the same computing platform, a "World Computer", run by every node in the network, processing every line of application code run by every application in the system.  This replication has tremendous benefits in terms of transparency and fault tolerance (including detecting byzantine node behavior).
 
-However, the World Computer architecture introduces redundancies and limitations that can be inconvenient in many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.
+However, the World Computer architecture introduces redundancies and limitations that can be inconvenient in many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.  Smart contract authors often go to great lengths to deal with transaction characteristics such as high cost, low consensus speed, and two way pegging to other blockchains or private systems. 
 
 The runaway success of Bitcoin and Ethereum has also exposed opportunities to benefit from a more modular architecture.  Both networks are feeling growing pains when scaling, and upgrading the networks to overcome this and other issues has often been painful.
 
-Instead of a World Computer implementation, Gravity offers a platform for building networks of decentralized computers - a World Fabric architecture.  The finer grained modularity of the Gravity platform will offer more flexibility to developers and users, and will enable the application domain of smart contracts to grow into spaces it cannot today.
+### World Computer - meet World Fabric
 
-For example, a wallet application, implemented in Gravity Script, can run on a private VM, store secrets (such as a private key), and reflect on itself so that it knows who ran it.  In a public network with only public data, you cannot store unencrypted secrets.
+Instead of a World Computer implementation, Gravity offers a platform for building networks of decentralized computers - a World Fabric architecture.  A World Fabric, as we will describe, is a modular, capabilities-oriented architecture for running virtual machines and building networks.
 
-In Gravity, that same wallet application can spawn more VMs, using any network architecture the designer defines.  Some of those VMs might connect to the Gravity Public network, and some might remain private and connect to web2 services (via an HTTP module).  In a World Computer scenario, you are generally limited to a single network architecture.
+The fine-grained modularity of the Gravity platform will offer more flexibility to developers and users than existing blockchains, and will enable the application domain of smart contracts to grow into spaces it cannot today.
+
+The capabilities-oriented architecture of the Gravity platform will allow developers to reason about security in a more sensible way than with ACL-like user and account-based systems. 
+
+Lets take an example.  A wallet application, implemented in Gravity Script, can run on a private VM, store secrets (such as a private key), and reflect on itself so that it knows who ran it.  In a public network with only public data, you cannot store unencrypted secrets.
+
+When the wallet application wants to access any resource, it must first be granted a capability. When running on the Gravity Host Fabric on your computer, you can tell the Gravity Host Fabric that your wallet application should open your wallet, granting it that capability.  You don't tell the Gravity Host Fabric that it has any other capability, such as assuming an account identity or a user identity. 
+
+You can also tell the Gravity Host Fabric that that same wallet application can spawn more VMs, using any network architecture you define.  Some of those VMs might connect to the Gravity Public network, and some might remain private and connect to web2 services (via an HTTP module).  In a World Computer scenario, you are generally limited to a single network architecture.
 
 A script called the Gravity Public Contract defines the normal operation of a Gravity VM that participates in the Gravity Public Network.  The Gravity Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Gravity as a public common. 
 
