@@ -49,13 +49,21 @@ The fine-grained modularity of the Gravity platform will offer more flexibility 
 
 The capabilities-oriented architecture of the Gravity platform will allow developers to reason about security in a more sensible way than with ACL-like user and account-based systems. 
 
-Lets take an example.  A wallet application, implemented in Gravity Script, can run on a private VM, store secrets (such as a private key), and reflect on itself so that it knows who ran it.  In a public network with only public data, you cannot store unencrypted secrets.
+Lets take an example to illustrate a few differences between the World Computer and the World Fabric architectures.  
 
-When the wallet application wants to access any resource, it must first be granted a capability. When running on the Gravity Host Fabric on your computer, you can tell the Gravity Host Fabric that your wallet application should open your wallet, granting it that capability.  You don't tell the Gravity Host Fabric that it has any other capability, such as assuming an account identity or a user identity. 
+A wallet application, implemented in Gravity Script, can run on a private VM, store secrets (such as a private key), and reflect on itself so that it knows who ran it.  In a public network with only public data, you cannot store unencrypted secrets.
+
+When the wallet application wants to access any resource, it must first be granted a capability. When running on the Gravity Host Fabric on your computer, you can tell the Gravity Host Fabric that your wallet application should open your wallet, granting it that capability.  Notably, you *don't* tell the Gravity Host Fabric that your wallet application may assume an account identity or a user identity.
 
 You can also tell the Gravity Host Fabric that that same wallet application can spawn more VMs, using any network architecture you define.  Some of those VMs might connect to the Gravity Public network, and some might remain private and connect to web2 services (via an HTTP module).  In a World Computer scenario, you are generally limited to a single network architecture.
 
+Continuing with this example, to send money to a vendor from your wallet, you probably want to communicate with that vendor over a public network. 
+
 A script called the Gravity Public Contract defines the normal operation of a Gravity VM that participates in the Gravity Public Network.  The Gravity Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Gravity as a public common. 
+
+To send money to the vendor, therefore, you would need to authorize your wallet to create a transaction through the Gravity Host Fabric that sends money to the vendor.  You wallet would then exercise that capability.  Finally (and possibly in the same step), you would authorize your wallet to communicate that transaction to the Gravity Public Network througbh a VM that is running the Gravity Public Contract.  Money sent.
+
+A few notes about Gravity VMs before we conclude:
 
 VMs in Gravity are modular.  When a VM is instantiated on a host, it loads the modules it was configured to load.  If the need arose for modules that enabled an Gravity VM to participate in a different, pre-existing blockchain system, then those modules could be written and used.
 
@@ -66,7 +74,6 @@ VMs in Gravity are extensible. The Gravity Public Contract is written for the de
 VMs in Gravity can be distributed.  When a parent Gravity VM spawns a child VM, that parent can describe a way for other nodes in the network to participate in running its child VM.  The parent VM can define the network topology, consensus mechanism for transactions, and the payment mechanism for nodes who provide value by contributing resources by running the child VM.
 
 [[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/distribute_vms.png|alt="VM Distribution"]]
-
 
 ## General Design Principles
 
