@@ -21,13 +21,13 @@
 
 ## Status
 
-As of this writing, this paper provides a design overview without diving deeply into technical detail and corner cases.
+As of this writing, this paper provides a design overview without diving deeply into technical detail.
 
 We are looking for feedback that will challenge us to explain design decisions as specifically as possible.
 
 ## Introduction:
 
-This White Paper presents Gravity, a distributed computing architechture for blockchains that emphasizes both resilience and interoperability.
+This White Paper presents Gravity, a distributed computing architecture for blockchains that emphasizes both resilience and interoperability.
 
 ### History of the World Computer
 
@@ -47,7 +47,7 @@ Instead of a World Computer implementation, Gravity offers a platform for buildi
 
 The fine-grained modularity of the Gravity platform will offer more flexibility to developers and users than existing blockchains, and will enable the application domain of smart contracts to grow into spaces it cannot today.
 
-The capabilities-oriented architecture of the Gravity platform will encourage developers to reason very explicityly about authority, rather than accounts, identity, or other less tractable security concepts. 
+The capabilities-oriented architecture of the Gravity platform will encourage developers to reason explicitly about authority, rather than accounts, identity, or other less tractable security concepts. 
 
 Lets take an example to illustrate a few differences between the World Computer and the World Fabric architectures.  
 
@@ -61,7 +61,7 @@ Continuing with this example, to send money to a vendor from your wallet, you pr
 
 A script called the Gravity Public Contract defines the normal operation of a Gravity VM that participates in the Gravity Public Network.  The Gravity Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Gravity as a public common. 
 
-To send money to the vendor, therefore, you would need to authorize your wallet to create a transaction through the Gravity Host Fabric that sends money to the vendor.  You wallet would then exercise that capability.  Finally (and possibly in the same step), you would authorize your wallet to communicate that transaction to the Gravity Public Network througbh a VM that is running the Gravity Public Contract.  Money sent.
+To send money to the vendor, therefore, you would need to authorize your wallet to create a transaction through the Gravity Host Fabric that sends money to the vendor.  You wallet would then exercise that capability.  Finally (and possibly in the same step), you would authorize your wallet to communicate that transaction to the Gravity Public Network through a VM that is running the Gravity Public Contract.  Money sent.
 
 A few notes about Gravity VMs before we conclude:
 
@@ -84,7 +84,7 @@ There are a number of general design principles that guide the design and develo
 * Modularity - VMs modules are pluggable - choose contract languages, protocols, consensus mechanisms, and more - at VM startup.
 * Adaptability - VMs can be upgraded via a consensus mechanism, and most modules can be configured at a high level.  
 * Contract-centric - As much logic as possible can be controlled via smart contract.
-* Rights-centric - Everything is accessed based on access rights, not ownership.
+* Rights-centric - Security is based on on access rights through a capability-oriented fabric.
 * Least necessary participation - Not everyone needs to verify each transaction, or participate in every decision, or run every contract.  It is possible in Gravity to make trade-offs between scalability, benefit, and cost at many levels.
 
 ## Concepts:
@@ -127,7 +127,7 @@ It is expected that many capabilities in the Gravity Host Fabric will be granted
 
 [[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/revoker.png|alt="Capability Revocation"]]
 
-A more in depth treatment of revocation will address partial revocation, or attenuation of capabilities, in a later version of this document
+A more in depth treatment of revocation will address partial revocation, or attenuation of capabilities, in a later version of this document.
 
 Capabilities cannot be treated as data, and will be typed.
 
