@@ -47,7 +47,7 @@ Instead of a World Computer implementation, Gravity offers a platform for buildi
 
 The fine-grained modularity of the Gravity platform will offer more flexibility to developers and users than existing blockchains, and will enable the application domain of smart contracts to grow into spaces it cannot today.
 
-The capabilities-oriented architecture of the Gravity platform will allow developers to reason about security in a more sensible way than with ACL-like user and account-based systems. 
+The capabilities-oriented architecture of the Gravity platform will encourage developers to reason very explicityly about authority, rather than accounts, identity, or other less tractable security concepts. 
 
 Lets take an example to illustrate a few differences between the World Computer and the World Fabric architectures.  
 
@@ -127,7 +127,9 @@ It is expected that many capabilities in the Gravity Host Fabric will be granted
 
 [[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/revoker.png|alt="Capability Revocation"]]
 
-Capabilities cannot be treated as data, and will be typed. (need more discussion of typing).
+A more in depth treatment of revocation will address partial revocation, or attenuation of capabilities, in a later version of this document
+
+Capabilities cannot be treated as data, and will be typed.
 
 ## Gravity Core
 
@@ -141,15 +143,17 @@ The networking and crypto modules will be written in C (most likely), and config
 
 The VM interprets scripts as per its language module.  SES is the default language layer, in which Gravity Scripts will be written.  Gravity APIs will be available to Gravity Scripts via the language module.  
 
-It is expected (need more detail Jorge) that additional languages other than SES will be transpiled into SES via their own language module.
-
-Gravity scripts are reflective by default - they can identify their VM, their VMs parent, and their history.
+It is expected that additional languages other than SES will be transpiled into SES via their own language module.
 
 The default consensus module is included with the VM as well.  The proposed default consensus model for the Public Network is Proof of Stake via Secure BFT.
 
 Like Bitcoin and Ethereum, Gravity provides a mechanism for persisting the state of a VM across the network.  The Gravity Public Net creates a blockchain using the default Gravity Public Blockchain persistence module.  This persistence module is also responsible for failure recovery.
 
 To support in the functionality of the Persistence module, Gravity Core will include a DACID module ( Gravity DACID ) and serialization codecs.
+
+Gravity scripts are reflective by default - they can identify their VM, their VMs parent, and their history. 
+
+[TODO - need a whole section on gravity script, or a link to another paper]
 
 ### Extending Gravity Core
 
@@ -168,6 +172,12 @@ Flexible network capabilities make it possible to create your own topology, cons
 For some applications, you want speed above all else.  For other applications you may want to sacrifice speed for redundancy, recoverability, and verification.
 
 The choice of scripting language, network topology, consensus algorithm, business logic, and persistence layers allow developers to create predictable outcomes in their Gravity networks.  In some cases, certain characteristics of a network application can be formally verified, given this level of control.
+
+### Privacy in Gravity Networks
+
+The ability to create private networks with capabilities on the Gravity Public Network offers additional firewalling for private data that is anticipated to be useful.  
+
+[TODO need a diagram here]
 
 ### Gravity Host Fabric
 
@@ -296,14 +306,20 @@ TODO - we need more references for the claims and history
 
 [Gravity VM API](https://quip.com/lntQAAb1OPlh)
 
-[Capability-based Security Model](https://blog.acolyer.org/2016/02/16/capability-myths-demolished/)
+#### Capabilities
+
+[What are Capabilities?](http://habitatchronicles.com/2017/05/what-are-capabilities/)
+
+[Capability Myths Demolished](https://blog.acolyer.org/2016/02/16/capability-myths-demolished/)
+
+[Robust Composition - Towards a Unified Approach to Access Control and Concurrency Control
+](http://www.erights.org/talks/thesis/markm-thesis.pdf)
+
+#### History
 
 [Ethereum Frontier Guide](https://ethereum.gitbooks.io/frontier-guide/content/ethereum.html)
 
 [Bitcoin Whitepaper](https://bitcoin.org/bitcoin.pdf)
-
-[Robust Composition - Towards a Unified Approach to Access Control and Concurrency Control
-](http://www.erights.org/talks/thesis/markm-thesis.pdf)
 
 [Smart Contracts - oof. - szabos host went down - need to find original but for now this](http://www.erights.org/smart-contracts/index.html)
 
