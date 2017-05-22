@@ -23,7 +23,7 @@
 
 As of this writing, this paper provides a design overview without diving deeply into technical detail.
 
-We are looking for feedback that will challenge us to explain design decisions as specifically as possible.
+We are looking for feedback that will challenge us to explain design decisions as specifically as possible.  You can view or report [issues here](https://github.com/Mindonaut/Agoric/issues).
 
 ## Introduction:
 
