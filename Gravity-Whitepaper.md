@@ -23,7 +23,7 @@
 
 As of this writing, this paper provides a design overview without diving deeply into technical detail.
 
-We are looking for feedback that will challenge us to explain design decisions as specifically as possible.  You can view or report [issues here](https://github.com/Mindonaut/Agoric/issues).
+We are looking for feedback that will challenge us to explain design decisions more specifically.  You can view or report [issues here](https://github.com/Mindonaut/Agoric/issues).
 
 ## Introduction:
 
@@ -31,13 +31,9 @@ This White Paper presents Gravity, a distributed computing architecture for bloc
 
 ### History of the World Computer
 
-Bitcoin introduced blockchain technology and cryptocurrency to the world.  It created a decentralized network of trust, optimized for resiliency, verifiability, and anonymity.
+Bitcoin introduced blockchain technology and cryptocurrency to the world.  It created a decentralized network of trust, optimized for resiliency, verifiability, and anonymity.  Ethereum then built upon the consensus-based decentralized architecture of Bitcoin, adding a Turing complete scripting language with which to build applications.  Both of those models are fundamentally based on the same computing platform, a "World Computer", run by every node on the network, processing every line of application code run by every application in the system.  This replication has tremendous benefits in terms of transparency and fault tolerance.
 
-Ethereum built upon the consensus-based decentralized architecture of Bitcoin, adding a turing complete scripting language with which to build applications.
-
-Both of those models are fundamentally based on the same computing platform, a "World Computer", run by every node in the network, processing every line of application code run by every application in the system.  This replication has tremendous benefits in terms of transparency and fault tolerance (including detecting byzantine node behavior).
-
-However, the World Computer architecture introduces redundancies and limitations that can be inconvenient in many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.  Smart contract authors often go to great lengths to deal with transaction characteristics such as high cost, low consensus speed, and two way pegging to other blockchains or private systems. 
+However, the World Computer architecture introduces redundancies and limitations that can be inconvenient and inefficient for many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.  Smart contract authors often go to great lengths to deal with transaction characteristics such as high cost, low consensus speed, and two way pegging to other blockchains or private systems.
 
 The runaway success of Bitcoin and Ethereum has also exposed opportunities to benefit from a more modular architecture.  Both networks are feeling growing pains when scaling, and upgrading the networks to overcome this and other issues has often been painful.
 
@@ -45,23 +41,15 @@ The runaway success of Bitcoin and Ethereum has also exposed opportunities to be
 
 Instead of a World Computer implementation, Gravity offers a platform for building networks of decentralized computers - a World Fabric architecture.  A World Fabric, as we will describe, is a modular, capabilities-oriented architecture for running virtual machines and building networks.
 
-The fine-grained modularity of the Gravity platform will offer more flexibility to developers and users than existing blockchains, and will enable the application domain of smart contracts to grow into spaces it cannot today.
+The fine-grained modularity of the Gravity platform will offer more flexibility to developers and users than existing blockchains, and will enable the application domain of smart contracts to grow into spaces it cannot today.  The capabilities-oriented architecture of the Gravity platform will encourage developers to reason explicitly about authority, rather than accounts, identity, or other less tractable security concepts.
 
-The capabilities-oriented architecture of the Gravity platform will encourage developers to reason explicitly about authority, rather than accounts, identity, or other less tractable security concepts. 
+Lets take an example to illustrate a few differences between the World Computer and the World Fabric architectures.
 
-Lets take an example to illustrate a few differences between the World Computer and the World Fabric architectures.  
+A wallet application, implemented in Gravity Script, can run on a private VM, store secrets (such as a private key), and reflect on itself so that it knows who ran it.  In a public network with only public data, you cannot store unencrypted secrets.  When the wallet application wants to access any resource, it must first be granted a capability. When running on the Gravity Host Fabric on your computer, you can tell the Gravity Host Fabric that your wallet application should open your wallet, granting it that capability.  Notably, you *don't* tell the Gravity Host Fabric that your wallet application may assume an account identity or a user identity.
 
-A wallet application, implemented in Gravity Script, can run on a private VM, store secrets (such as a private key), and reflect on itself so that it knows who ran it.  In a public network with only public data, you cannot store unencrypted secrets.
+You can also tell the Gravity Host Fabric that that same wallet application can spawn more VMs, using any network architecture available.  Some of those VMs might connect to the Gravity Public network, and some might remain private and connect to web services (via an HTTP module).  In a World Computer scenario, you are generally limited to a single network architecture.
 
-When the wallet application wants to access any resource, it must first be granted a capability. When running on the Gravity Host Fabric on your computer, you can tell the Gravity Host Fabric that your wallet application should open your wallet, granting it that capability.  Notably, you *don't* tell the Gravity Host Fabric that your wallet application may assume an account identity or a user identity.
-
-You can also tell the Gravity Host Fabric that that same wallet application can spawn more VMs, using any network architecture you define.  Some of those VMs might connect to the Gravity Public network, and some might remain private and connect to web2 services (via an HTTP module).  In a World Computer scenario, you are generally limited to a single network architecture.
-
-Continuing with this example, to send money to a vendor from your wallet, you probably want to communicate with that vendor over a public network. 
-
-A script called the Gravity Public Contract defines the normal operation of a Gravity VM that participates in the Gravity Public Network.  The Gravity Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Gravity as a public common. 
-
-To send money to the vendor, therefore, you would need to authorize your wallet to create a transaction through the Gravity Host Fabric that sends money to the vendor.  You wallet would then exercise that capability.  Finally (and possibly in the same step), you would authorize your wallet to communicate that transaction to the Gravity Public Network through a VM that is running the Gravity Public Contract.  Money sent.
+Continuing with this example, to send money to a vendor from your wallet, will most likely communicate with that vendor over a public network.  A script called the Gravity Public Contract defines the normal operation of a Gravity VM that participates in the Gravity Public Network.  The Gravity Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Gravity as a public common.  To send money to the vendor, you would authorize your wallet to create a transaction through the Gravity Host Fabric that sends money to the vendor.  Your wallet would then exercise that capability.  Finally (and possibly in the same step), you would authorize your wallet to communicate that transaction to the Gravity Public Network through a VM that is running the Gravity Public Contract.  Money sent.
 
 A few notes about Gravity VMs before we conclude:
 
@@ -81,43 +69,37 @@ There are a number of general design principles that guide the design and develo
 
 * Resilience - Mechanisms exist to enable recovery from attacks and faults.
 * Interoperability - VMs can support many contract languages, blockchain protocols.
-* Modularity - VMs modules are pluggable - choose contract languages, protocols, consensus mechanisms, and more - at VM startup.
-* Adaptability - VMs can be upgraded via a consensus mechanism, and most modules can be configured at a high level.  
+* Modularity - VM modules are pluggable - choose contract languages, protocols, consensus mechanisms, and more.
+* Adaptability - VMs can be upgraded via a consensus mechanism, and most modules can be configured at a high level.
 * Contract-centric - As much logic as possible can be controlled via smart contract.
-* Rights-centric - Security is based on on access rights through a capability-oriented fabric.
+* Rights-centric - Security is based on access rights through a capability-oriented fabric.
 * Least necessary participation - Not everyone needs to verify each transaction, or participate in every decision, or run every contract.  It is possible in Gravity to make trade-offs between scalability, benefit, and cost at many levels.
 
 ## Concepts:
 
 ### Contract-centricity
 
-Any software interface can be viewed as a contract.  Software provides an interface, optionally guaranteeing its behavior when used.  When that interface is used, both sides can expect a result based on the information available.
+Any software interface can be viewed as a contract.  Software provides an interface, optionally guaranteeing its behavior when used.  When that interface is used, both sides can expect a result based on the information available.  A smart contract is typically well-defined and source-available.  It can usually be copied and changed to meet future needs.
 
-A smart contract is typically well-defined and source-available.  It can usually be copied and changed to meet future needs.
-
-Gravity places what would be considered core functionality in most other blockchain systems, into contracts, written in secure ECMAscript.  This makes Gravity easier to understand, modify, and extend than previous blockchain systems.
+Gravity places what would be considered core functionality in most other blockchain systems into contracts, written in secure ECMAscript.  This makes Gravity easier to understand, modify, and extend than previous blockchain systems.
 
 In Gravity, contracts can be private - only the parties to a contract need take part in the verification and replication process.
 
 ### Shared, Spawned, and Distributed VMs
 
-In the World Computer model, every node in the network participates in the same computations, and shares state.  Duplication of work is required to maintain the state of the system.
+In the World Computer model, every node in the network participates in the same computations, and shares state.  Duplication of work is required to maintain the state of the system.  Gravity allows for the creation of VMs that are shared only between the parties to a given contract.  In most cases, this is all that is necessary for the successful execution of a contract.  In the simplest cases, only one VM needs to run a contract.
 
-Gravity allows for the creation of VMs that are shared only between the parties to a given contract.  In most cases, this is all that is necessary for the successful execution of a contract.  In the simplest cases, only one VM needs to run a contract.
-
-VMs can also be spawned, that is: a VM can create child VMs.  Depending on how its parent configured it, any VM can offer communications capabilities to any other nodes in its network(s).  This allows for very flexible network architectures.
-
-VMs can also be distributed, that is: a child VM can be distributed, in whole or in parts, to any number of network nodes, in order that they may participate in the consensus, network, and payment policies the parent defined for that node.
+VMs can also be spawned, that is: a VM can create child VMs.  Depending on how its parent configured it, any VM can offer communications capabilities to any other nodes in its network(s).  This allows for very flexible network architectures.  VMs can also be distributed, that is: a child VM can be distributed, in whole or in parts, to any number of network nodes, in order that they may participate in the consensus, network, and payment policies the parent defined for that node.
 
 Through VM spawning, private networks of VMs can be constructed and represented on other networks of Gravity VMs by their ultimate parent, forming an “Agency”.
 
 ### Agents, Agencies, and Capabilities
 
-Understanding a capabilities-oriented architecture is important to understanding the design decisions behind Gravity.  The Gravity Host Fabric is a capabilities fabric, which requires explicit capabilities to be granted for all resource access between any objects running on the fabric.
+Understanding a capabilities-oriented architecture is important for understanding the design decisions behind Gravity.  The Gravity Host Fabric is a capabilities fabric, which requires explicit capabilities to be granted for all resource access between any objects running on the fabric.
 
-You can think of a capability as access to a portion of an API service.  A parent node spawning a child has all capabilities on that child.  A child node may have the capability to offer services to other nodes.  
+You can think of a capability as access to a portion of an API service.  A parent node spawning a child has all capabilities on that child.  A child node may have the capability to offer services to other nodes.
 
-Any contract, running on a VM, that offers a service to a network, is an agent.  Agents, therefore, are simply contracts that offer some capability through the Gravity Host Fabric.  
+Any contract, running on a VM, that offers a service to a network, is an agent.  Agents, therefore, are simply contracts that offer some capability through the Gravity Host Fabric.
 
 Agencies are groups of agents that appear as one to some other entity.  It is expected that private networks of Agents will exist as an Agency, offering a single representative interface to other networks (such as the Gravity Public Network).  A staking pool could form an Agency to stake tokens in a Proof of Stake consensus network, for instance.
 
@@ -135,13 +117,13 @@ Capabilities cannot be treated as data, and will be typed.
 
 The codebase for the Gravity VM and all of the basic modules required to run the Gravity Public Contract is known as Gravity Core.
 
-The Gravity VM is written in Javascript and runs on the Gravity Host Fabric.  
+The Gravity VM is written in Javascript and runs on the Gravity Host Fabric.
 
-Contract languages, persistence backends, and consensus algorithms can be configured as plugins to a VM before launch.  
+Contract languages, persistence backends, and consensus algorithms can be configured as plugins to a VM before launch.
 
 The networking and crypto modules will be written in C (most likely), and configurable via Gravity Scripts.
 
-The VM interprets scripts as per its language module.  SES is the default language layer, in which Gravity Scripts will be written.  Gravity APIs will be available to Gravity Scripts via the language module.  
+The VM interprets scripts as per its language module.  SES is the default language layer, in which Gravity Scripts will be written.  Gravity APIs will be available to Gravity Scripts via the language module.
 
 It is expected that additional languages other than SES will be transpiled into SES via their own language module.
 
@@ -151,7 +133,7 @@ Like Bitcoin and Ethereum, Gravity provides a mechanism for persisting the state
 
 To support in the functionality of the Persistence module, Gravity Core will include a DACID module ( Gravity DACID ) and serialization codecs.
 
-Gravity scripts are reflective by default - they can identify their VM, their VMs parent, and their history. 
+Gravity scripts are reflective by default - they can identify their VM, their VMs parent, and their history.
 
 ### Extending Gravity Core
 
@@ -165,7 +147,7 @@ Any Gravity network starts with one VM.  This node may run the Gravity Public Co
 
 Any number of network architectures can be created with these basic capabilities.
 
-Flexible network capabilities make it possible to create your own topology, consensus algorithm, and failure recovery methods.  
+Flexible network capabilities make it possible to create your own topology, consensus algorithm, and failure recovery methods.
 
 For some applications, you want speed above all else.  For other applications you may want to sacrifice speed for redundancy, recoverability, and verification.
 
@@ -173,7 +155,7 @@ The choice of scripting language, network topology, consensus algorithm, busines
 
 ### Privacy in Gravity Networks
 
-The ability to create private networks with capabilities on the Gravity Public Network offers additional firewalling for private data that is anticipated to be useful.  
+The ability to create private networks with capabilities on the Gravity Public Network offers additional firewalling for private data that is anticipated to be useful.
 
 ### Gravity Host Fabric
 
@@ -193,7 +175,7 @@ clock.now() must return the same value on any VMs that interact, regardless of l
 
 ## Consensus
 
-The consensus layer is implemented as a contract, and interpreted by the VM.  The Gravity consensus algorithm is not fixed, but can be swapped for the best algorithm for a given purpose.  A "traditional" Proof of Work algorithm, in which all VMs participating rely on miners and know the state of all transactions, can be used when appropriate.  
+The consensus layer is implemented as a contract, and interpreted by the VM.  The Gravity consensus algorithm is not fixed, but can be swapped for the best algorithm for a given purpose.  A "traditional" Proof of Work algorithm, in which all VMs participating rely on miners and know the state of all transactions, can be used when appropriate.
 
 A Proof of Stake algorithm module will be included by default for use on the Gravity Public Network.  A simpler Proof of Authority algorithm will be included as well, as that is the most likely candidate for use in private networks.
 
@@ -264,22 +246,22 @@ In your javascript vm (i.e. node), you will need to fire up the Gravity VM with 
 
     // VmA adopts VmB
     // Every block VmB will be checkpointed, hashed, and that hash will be sent to VmA
-    // 
+    //
     VmA.adopt(VmB)
 
     //How to Move
 
-    VmZ.abandon(VmB)	
+    VmZ.abandon(VmB)
 
 ### Example 2: A shared wallet
 
-TODO - Maybe for our salespeople to get 10 dollars per diem out per day and put all sales proceeds in.  This could be offer mini-DAO functionality. 
+TODO - Maybe for our salespeople to get 10 dollars per diem out per day and put all sales proceeds in.  This could be offer mini-DAO functionality.
 
-In this example we will write a script with restricted data and share capabilities with other scripts, allowing them to access the restricted data. 
+In this example we will write a script with restricted data and share capabilities with other scripts, allowing them to access the restricted data.
 
 ### Example 3: Interfacing to external services:
 
-TODO - Our shared wallet needs to interact with a marketing service on a node on the Gravity Public Net.  
+TODO - Our shared wallet needs to interact with a marketing service on a node on the Gravity Public Net.
 
 ### Other Example Ideas:
 
@@ -288,7 +270,7 @@ TODO - we should pick the best of these and implement it
   * Need-to-know-basis reporting - from a shared persistence layer
   * Secure Messaging Services
   * Decentralized Version of Let’s Encrypt
-  * Token Clearing House 
+  * Token Clearing House
 
 ## References
 
@@ -322,8 +304,8 @@ Please contact the [Economic Space Agency](http://ecsa.io) to get involved! :)
 
 
 
-   
-    
+
+
 
 
 
