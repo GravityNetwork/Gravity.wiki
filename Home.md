@@ -1,8 +1,10 @@
-**Welcome** to the Agoric wiki!
+**Welcome** to the Gravity wiki!
 
-This community maintained wiki covers Agoric, a distributed computing architecture that emphasizes both resilience and interoperability.  Agoric is being built to create next-generation blockchain applications such as those envisioned by [ECSA](http://ecsa.io).  It's a lot of fun.
+We are in the middle of a name change (Agoric is now Gravity) so please pardon that - we'll change all instances of Agoric to Gravity ASAP.
+
+This community maintained wiki covers Gravity, a distributed computing architecture that emphasizes both resilience and interoperability.  Gravity is being built to create next-generation blockchain applications such as those envisioned by [ECSA](http://ecsa.io).  It's a lot of fun.
  
-Agoric is a sub-project of the [Economic Space Agency](https://ecsa.io).
+Gravity is a sub-project of the [Economic Space Agency](https://ecsa.io).
 
 Users signed in with GitHub can edit and add pages using their [web browser](https://help.github.com/articles/editing-wiki-pages-via-the-online-interface) or by [editing locally using git and their favorite editor](https://help.github.com/articles/adding-and-editing-wiki-pages-locally).
 
