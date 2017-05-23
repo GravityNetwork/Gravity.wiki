@@ -14,7 +14,7 @@ Consider all the documentation and code to be alpha or pre-alpha.
 
 # Getting Started
 
-Read the [whitepaper](https://github.com/Mindonaut/Agoric/wiki/Agoric-Whitepaper)
+Read the [whitepaper](https://github.com/Mindonaut/Agoric/wiki/Gravity-Whitepaper)
 
 Get the [code](https://github.com/Mindonaut/Agoric)
 
