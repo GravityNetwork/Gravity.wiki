@@ -1,0 +1,1 @@
+Hi There!  We moved the Agoric Whitepaper as we renamed it the [Gravity Whitepaper](https://github.com/Mindonaut/Agoric/wiki/Gravity-Whitepaper)
