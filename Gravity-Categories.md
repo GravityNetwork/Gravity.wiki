@@ -27,7 +27,7 @@
 
 ### Distribution Module
 
-### Persistent Module
+### [[Persistence Module|Gravity-Persistence-Module]]
 
 ### Safe Module
 * Confinement
