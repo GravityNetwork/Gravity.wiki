@@ -25,7 +25,7 @@
 
 ### Object Handler Architecture
 
-### [[D-ACID|Gravity-DACID]]
+### [[D-ACID|Gravity-D-ACID]]
 
 
 
