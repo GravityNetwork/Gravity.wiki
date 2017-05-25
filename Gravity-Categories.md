@@ -23,13 +23,13 @@
 * Distributed VM. Any VM is a trust boundary
 * VMs running inside replicated VM can trust each other
 
-### Object Handler Architecture
 
-### [[D-ACID|Gravity-D-ACID]]
 
 
 
 ## Modules
+
+### Object Handler Architecture
 
 ### [[Transaction Module|Gravity-Transaction-Module]]
 
@@ -52,9 +52,12 @@
 
 ## Apps
 
+### [[D-ACID|Gravity-D-ACID]]
+
+
 ### Gravity Library
 
-### Distributed Exchange Module
+### [[Distributed Exchange|Gravity-Distributed-Exchange]]
 
 
 ### Gravity Market Contract
