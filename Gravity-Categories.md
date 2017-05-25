@@ -6,7 +6,7 @@
 * Collection of all VMs talking to each other
 * Computing fabric
 
-### Lockchain
+### Logchain
 * Emulating verifiable etc. aspects of blockchain
 
 ### Serialization
@@ -20,6 +20,8 @@
 * VMs running inside replicated VM can trust each other
 
 ### Object Handler Architecture
+
+### D-ACID
 
 ## Modules
 
