@@ -6,8 +6,12 @@
 * Collection of all VMs talking to each other
 * Computing fabric
 
-### Logchain
+### Distributed Verifiable Data Structures
+* Logchain
 * Emulating verifiable etc. aspects of blockchain
+
+### Distributed Consensus
+* Consensus is not of a shared state, it is a linked set of distinct state changes.
 
 ### Serialization
 * KV Store & Metadata
