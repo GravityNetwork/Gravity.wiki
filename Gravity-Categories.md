@@ -25,6 +25,10 @@
 
 ### Object Handler Architecture
 
+### [[D-ACID|Gravity-DACID]]
+
+
+
 ## Modules
 
 ### [[Transaction Module|Gravity-Transaction-Module]]
@@ -45,8 +49,6 @@
 
 ### Concurrent Module
 * Hides asynchronicity
-
-### [[D-ACID|Gravity-DACID]]
 
 ## Apps
 
