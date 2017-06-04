@@ -15,8 +15,11 @@ Of particular interest are the `1 of N` and `M of N` schemes. Here are the main 
 
 ## One signer
 This is the default use of signatures. Any signature scheme should be
-able to do this efficiently as its most basic case. For now there is
-no further consideration.
+able to do this efficiently as its most basic case. Please
+see
+[here](https://en.wikipedia.org/wiki/Public-key_cryptography#Examples)
+for a list of public-key cryptographic systems, any of which can be
+used for a single signer use case.
 
 ## 1 of N signatures
 This is where one person signs, with the authority of a group of N
