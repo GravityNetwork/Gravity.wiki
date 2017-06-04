@@ -43,6 +43,7 @@ By way of background, I'm following the object capabilities rabit-hole all the w
 * Zero-knowledge proofs
   * [Non-interactive zero-knowledge proof](https://en.wikipedia.org/wiki/Non-interactive_zero-knowledge_proof) (a.k.a., zk-SNARK)
   * Zcash Blog: Explaining SNARKs Part: [I](https://z.cash/blog/snark-explain.html), [II](https://z.cash/blog/snark-explain2.html), [III](https://z.cash/blog/snark-explain3.html), [IV](https://z.cash/blog/snark-explain4.html), [V](https://z.cash/blog/snark-explain5.html), [VI](https://z.cash/blog/snark-explain6.html)
+* Multisig: see [[Signature Options]]
 
 
 ## Capabilities V. ACL diagrams
