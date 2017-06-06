@@ -18,13 +18,6 @@
 12. [References](#references)
 13. [Contact](#contact)
 
-
-## Status
-
-As of this writing, this paper provides a design overview without diving deeply into technical detail.
-
-We are looking for feedback that will challenge us to explain design decisions more specifically.  You can view or report [issues here](https://github.com/Mindonaut/Agoric/issues).
-
 ## Introduction:
 
 This White Paper presents Gravity, a distributed computing architecture for blockchains that emphasizes both resilience and interoperability.
@@ -103,25 +96,11 @@ Any contract, running on a VM, that offers a service to a network, is an agent. 
 
 Agencies are groups of agents that appear as one to some other entity.  It is expected that private networks of Agents will exist as an Agency, offering a single representative interface to other networks (such as the Gravity Public Network).  A staking pool could form an Agency to stake tokens in a Proof of Stake consensus network, for instance.
 
-### Revoker Pattern and Strong Typing
-
-It is expected that many capabilities in the Gravity Host Fabric will be granted through a revoker.  The revoker pattern grants a capability from one process to another through a revoker.  The revoker can later be shut down to remove that capability.
-
-[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/revoker.png|alt="Capability Revocation"]]
-
-A more in depth treatment of revocation will address partial revocation, or attenuation of capabilities, in a later version of this document.
-
-Capabilities cannot be treated as data, and will be typed.
-
 ## Gravity Core
 
 The codebase for the Gravity VM and all of the basic modules required to run the Gravity Public Contract is known as Gravity Core.
 
-The Gravity VM is written in Javascript and runs on the Gravity Host Fabric.
-
 Contract languages, persistence backends, and consensus algorithms can be configured as plugins to a VM before launch.
-
-The networking and crypto modules will be written in C (most likely), and configurable via Gravity Scripts.
 
 The VM interprets scripts as per its language module.  SES is the default language layer, in which Gravity Scripts will be written.  Gravity APIs will be available to Gravity Scripts via the language module.
 
@@ -205,72 +184,9 @@ The Gravity Economic Logic defines the incentivization structure for development
 
 More on the Gravity Economic Logic here: LINK NEEDED
 
+
 ## Examples
 
-### Example 1: Creating a tree structured network
-
-TODO - NEEDS UPDATE
-
-To build a tree-structured network with two children:
-
-In your javascript vm (i.e. node), you will need to fire up the Gravity VM with the following contract:
-
-    // VM spawning example
-    targetVMObject = childrenVms.last();
-    selfVM = VM.getCurrentVM();
-    urlVM = VM.getVmFromUrl (“http:/...”)
-    Url = VM.getCurrentVMUrl();
-
-    targetVMObject.receiveVM(selfVM);
-
-    //
-    var script = “var sibblingVM=null; function receiveVM(vm){ sibblingVM =vm  }; module.exports = receiveVM”
-
-    // We create newVM by passing a script defining it’s parameters
-    //
-    var newVM = new VM(script);
-
-    // How to introduce VMS
-
-    //Script object… function
-    //------------------------------------
-
-    var newVmCapabilities = VM.vetCapabilities(newVM);
-
-    var targetVM = VM.getTargetVM(targetVMObject);
-
-    newVmCapabilities.receiveVM(targetVM);
-
-
-    // How to graft
-
-    // VmA adopts VmB
-    // Every block VmB will be checkpointed, hashed, and that hash will be sent to VmA
-    //
-    VmA.adopt(VmB)
-
-    //How to Move
-
-    VmZ.abandon(VmB)
-
-### Example 2: A shared wallet
-
-TODO - Maybe for our salespeople to get 10 dollars per diem out per day and put all sales proceeds in.  This could be offer mini-DAO functionality.
-
-In this example we will write a script with restricted data and share capabilities with other scripts, allowing them to access the restricted data.
-
-### Example 3: Interfacing to external services:
-
-TODO - Our shared wallet needs to interact with a marketing service on a node on the Gravity Public Net.
-
-### Other Example Ideas:
-
-TODO - we should pick the best of these and implement it
-
-  * Need-to-know-basis reporting - from a shared persistence layer
-  * Secure Messaging Services
-  * Decentralized Version of Let’s Encrypt
-  * Token Clearing House
 
 ## References
 
