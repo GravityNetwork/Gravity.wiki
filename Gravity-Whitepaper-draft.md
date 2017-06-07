@@ -70,17 +70,22 @@ VMs in Gravity can be distributed.  When a parent Gravity VM spawns a child VM, 
 
 ## State
 
+### Privacy
+A VM has a data structure that can be partially or wholly encrypted, allowing for copies to be decrypted partially or wholly, when signed by the number of parties required.  Therefore, when distributed, the VM can be partially unlocked for participants.  The VM data structure is self-referential - it contains its history and ownership - which cannot be modified without its parent's signature.
+
 ## Protocol
 
-Any software interface can be viewed as a contract.  Software provides and communicates an interface, optionally guaranteeing its behavior when used.  When that interface is used, both sides can expect a result based on the information available.  A smart contract is typically well-defined and source-available.  It can usually be copied and changed to meet future needs.
+Any software interface can be viewed as a contract.  Software provides and communicates an interface, optionally guaranteeing its behavior when used.  When that interface is used, both sides can expect a result based on the information available.  A smart contract is typically well-defined and source-available.  It can usually be forked and changed to meet future needs.
 
-When a local VM receives a capability from a remote interface, it creates an instance of an object with all the properties and methods given by the remote interface.  Properties themselves are read-only; mutating state is done through object accessors. For a remote object, the accessor is programmed as if it were a synchronous function call, but in the background it is asynchronously triggering a state transition in the remote Agent or Agency, and waiting for the distributed transaction to be committed before proceeding with the rest of the contract.
+When a local VM receives a capability from a remote interface, it creates an object instance with all the properties and methods given by the remote interface.  Properties themselves are read-only; mutating state is done through object accessors. For a remote object the accessor is called as if it were a synchronous function, but in the background it is asynchronously triggering a state transition in the remote agent, and waiting for the distributed transaction to be committed before proceeding with the rest of the contract execution.
 
 Gravity places what would be considered core functionality in most other blockchain systems into contracts.  This makes Gravity easier to understand, modify, and extend than previous blockchain systems.
 
 ### Distribution Contracts
 
-A contract may be distributed across a network of nodes.  The contract may be fully replicated across nodes or, for instance, the data in the contract may be sharded across participating nodes to optimize for storage of larger amounts of data. For full verifiability, the entire state and history of a contract may be replicated by a network of participating agents. The history is Merkle hash secured to ensure it is consistent and unforgeable.  
+Sometimes, a VM is distributed so that it can be run in a decentralized manner.  A VM is distributed to those nodes that agree to abide by the terms of distribution - the network, consensus, and payment policies.  The participants in this new network sign their consent, and receive the VM.  Future transactions must be signed and are verified via the consensus mechanism agreed upon.
+
+The contract may be fully replicated across nodes or, for instance, the data in the contract may be sharded across participating nodes for optimized storage and retrieval of larger amounts of data. For full verifiability, the entire state and history of a contract may be replicated by a network of participating agents. The history is Merkle hash secured to ensure it is consistent and unforgeable.  
 
 #### Replication Contract
 
@@ -94,15 +99,13 @@ A Proof of Stake algorithm module will be included by default for use on the Gra
 
 In Gravity, contracts can be private - only the parties to a contract need take part in the verification and replication process.
 
-## Verification
+### Verification Contracts
 
-A request from a public contract is verified by taking that contracts bytecode at the last known good state, and checking that the request exists in the output of that bytecode - simulating the behaviour of the last known good state of the contract.
+Verification of a function call that triggers a state transition in a contract can be accomplished by spawning a VM at the last known good state, running the function on the local VM, and comparing the resulting state to the original.  Execution of contract code must be deterministic to allow for external verification in this manner.
 
-### Verification in Distributed Execution
+#### Dispute Resolution
+A distributed contract may implement a dispute resolution clause.  Any node can claim a dispute, and the contract will trigger a third-party verifier that has capabilities according to the contract.  The verifier determines which is the corrupted node and initiate a corruption recovery procedure to synchronize the state. In the case of a blockchain-like data structure and replication contract, this would be the longest chain rule.
 
-Sometimes, a VM is distributed so that it can be run in a decentralized manner.  A VM is distributed to those nodes that agree to abide by the terms of distribution - the network, consensus, and payment policies.  The participants in this new network sign their consent, and receive the VM.  Future transactions must be signed and are verified via the consensus mechanism agreed upon.
-
-A VM has a data structure that can be partially or wholly encrypted, allowing for copies to be decrypted partially or wholly, when signed by the number of parties required.  Therefore, when distributed, the VM can be partially unlocked for participants.  The VM data structure is self-referential - it contains its history and ownership - which cannot be modified without its parent's signature.
 
 ### Agents, Agencies, and Capabilities
 
@@ -113,6 +116,12 @@ You can think of a capability as access to a portion of an API service.  A paren
 Any contract, running on a VM, that offers a service to a network, is an agent.  Agents, therefore, are simply contracts that offer some capability through the Gravity Host Fabric.
 
 Agencies are groups of agents that appear as one to some other entity.  It is expected that private networks of Agents will exist as an Agency, offering a single representative interface to other networks (such as the Gravity Public Network).  A staking pool could form an Agency to stake tokens in a Proof of Stake consensus network, for instance.
+
+---------------
+Reflection
+Security, schnorr signatures.
+Remote objects
+Async objects
 
 ## Concepts:
 
