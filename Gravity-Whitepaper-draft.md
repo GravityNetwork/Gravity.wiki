@@ -28,25 +28,27 @@ Bitcoin introduced blockchain technology and cryptocurrency to the world.  It cr
 
 However, the World Computer architecture introduces redundancies and limitations that can be inconvenient and inefficient for many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.  Smart contract authors often go to great lengths to deal with transaction characteristics such as high cost, low consensus speed, and two way pegging to other blockchains or private systems.
 
-The runaway success of Bitcoin and Ethereum has also exposed opportunities to benefit from a more modular architecture.  Both networks are feeling growing pains when scaling, and upgrading the networks to overcome this and other issues has often been painful.
+## Computation
 
 ### World Computer - meet World Computing Fabric
 
-Instead of a World Computer implementation, Gravity offers a platform for building networks of decentralized computers - a World Computing Fabric architecture.  A World Computing Fabric, as we will describe, is a modular, object capability-oriented architecture for building resilient, verifiable networks of virtual machines.
+Instead of a World Computer implementation, Gravity offers a platform for building interoperating networks of decentralized computers - a World Computing Fabric architecture.  A World Computing Fabric, as we will describe, is a modular, object capability-oriented architecture for building resilient, verifiable networks of virtual machines.
 
 The modularity of the Gravity platform will offer more flexibility to developers and users than existing blockchain based platforms, and will enable the application domain of smart contracts to grow into spaces it cannot today.  The fine-grained capabilities-oriented architecture of the Gravity platform will encourage developers to reason explicitly about authority, rather than accounts, identity, or other less tractable security concepts.
 
 Lets take an example to illustrate a few differences between the World Computer and the World Computing Fabric architectures.
 
-In a public decentralized crypto-ledger contract implementing a currency, we may understand the wallets as private agents that are part of the network. Implementing this wallet in a public platform, would be impossible due to the inability to store unencrypted secrets, such as the private keys required to interact with public ledger contract.  
-However, implemented in Gravity script, a wallet application, can run on a private VM, and store secrets (such as a private key), and keep an unforgeable, verifiable record of its transactions, and event be replicated to a certain degree to retain high availability properties. For the wallet application to gain access (and authority) to the public ledger resources, it must first be granted a capability. To participate in the network, the wallet may open an empty account (i.e. a purse) on this ledger, and receive a capability allowing it to receive and send tokens. Notably, you *don't* tell the Gravity Host Fabric that your wallet application may assume an account identity or a user identity.
+In a public decentralized crypto-ledger contract implementing a currency, we may understand the wallets as private agents that are part of the network. Implementing this wallet in a public platform, would be impossible due to the inability to store unencrypted secrets, such as the private keys required to interact with public ledger contract.  So we see users either running a client locally with the private key, or trusting a centralized web application to manage private keys on their behalf.
+
+However, implemented in Gravity script, a wallet application, can run on a private VM, and store secrets (such as a private key), and keep an unforgeable, verifiable record of its transactions, and even be replicated to a certain degree to retain high availability properties. For the wallet application to gain access (and authority) to the public ledger resources, it must first be granted a capability. To participate in the network, the wallet may open an empty account (i.e. a purse) on this ledger, and receive a capability allowing it to receive and send tokens. Notably, you *don't* tell the Gravity Host Fabric that your wallet application may assume an account identity or a user identity.
 
 In this private agents to public contract network, the creation and distribution of the wallets may also be part of a fully verifiable lifecycle. 
-Continuing with this example, to send money to a vendor from your wallet, will most likely communicate with that vendor over a public network.  A script called the Gravity Public Contract defines the normal operation of a Gravity VM that participates in the Gravity Public Network.  The Gravity Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Gravity as a public common.  To send money to the vendor, you would authorize your wallet to create a transaction through the Gravity Host Fabric that sends money to the vendor.  Your wallet would then exercise that capability.  Finally (and possibly in the same step), you would authorize your wallet to communicate that transaction to the Gravity Public Network through a VM that is running the Gravity Public Contract.  Money sent.
 
-A few notes about Gravity VMs before we conclude:
+Continuing with this example, to send money to a vendor from your wallet, will most likely communicate with that vendor over a public network.  A script called the Gravity Public Contract defines the operation of a Gravity VM that participates in the Gravity Public Network.  The Gravity Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Gravity as a public common.  To send money to the vendor, you would authorize your wallet to create and transmit a transaction to the Gravity Public Network through a VM that is running the Gravity Public Contract.  
 
-VMs in Gravity are modular.  When a VM is instantiated on a host, it loads the modules it was configured to load.  If the need arose for modules that enabled an Gravity VM to participate in a different, pre-existing blockchain system, then those modules could be written and used.
+### Gravity VMs
+
+VMs in Gravity are modular.  When a VM is instantiated on a host, it loads the modules it was configured to load.  If the need arises for modules that enable a Gravity VM to participate in a different, pre-existing blockchain system, then those modules could be written and used.
 
 [[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/vmstack.png|alt="Gravity VM Stack"]]
 
