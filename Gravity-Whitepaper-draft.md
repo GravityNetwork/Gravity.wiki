@@ -28,6 +28,18 @@ Bitcoin introduced blockchain technology and cryptocurrency to the world.  It cr
 
 However, the World Computer architecture introduces redundancies and limitations that can be inconvenient and inefficient for many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.  Smart contract authors often go to great lengths to deal with transaction characteristics such as high cost, low consensus speed, and two way pegging to other blockchains or private systems.
 
+## Design Principles
+
+There are a number of design principles that guide the design and development of Gravity.
+
+* Resilience - Mechanisms exist to enable recovery from attacks and faults.
+* Interoperability - VMs can support many contract languages, blockchain protocols.
+* Modularity - VM modules are pluggable - choose contract languages, protocols, consensus mechanisms, and more.
+* Adaptability - VMs can be upgraded via a consensus mechanism, and most modules can be configured at a high level.
+* Contract-centric - As much logic as possible can be controlled via smart contract.
+* Rights-centric - Security is based on access rights through a capability-oriented fabric.
+* Least necessary participation - Not everyone needs to verify each transaction, or participate in every decision, or run every contract.  It is possible in Gravity to make trade-offs between scalability, benefit, and cost at many levels.
+
 ## Computation
 
 ### World Computer - meet World Computing Fabric
@@ -48,37 +60,25 @@ Continuing with this example, to send money to a vendor from your wallet, will m
 
 ### Gravity VMs
 
-VMs in Gravity are modular.  When a VM is instantiated on a host, it loads the modules it was configured to load.  If the need arises for modules that enable a Gravity VM to participate in a different, pre-existing blockchain system, then those modules could be written and used.
+VMs in Gravity are modular.  When a VM is instantiated on a host, it loads the modules it was configured to load.  If the need arises for modules that enable a Gravity VM to participate in a different, pre-existing blockchain system, then that module could be written and used.  The host running the VM would install the module, injecting a specific capability to interact outside the VM.
 
 [[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/vmstack.png|alt="Gravity VM Stack"]]
 
-VMs in Gravity are extensible. The Gravity Public Contract is written for the default language module of the Gravity VM, Secure ECMAScript (SES).  Additional language modules could be written to support other languages.
-
-VMs in Gravity can be distributed.  When a parent Gravity VM spawns a child VM, that parent can describe a way for other nodes in the network to participate in running its child VM.  The parent VM can define the network topology, consensus mechanism for transactions, and the payment mechanism for nodes who provide value by contributing resources by running the child VM.
+VMs in Gravity can be distributed.  When a parent Gravity VM spawns a child VM, that parent can specify a way for other nodes in the network to participate in running its child VM (a "distribution contract").  The parent VM can define the network topology, consensus mechanism for transactions, and the payment mechanism for nodes who provide value by contributing resources by running the child VM.
 
 [[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/distribute_vms.png|alt="VM Distribution"]]
 
-## General Design Principles
+## State
 
-There are a number of general design principles that guide the design and development of Gravity.
-
-* Resilience - Mechanisms exist to enable recovery from attacks and faults.
-* Interoperability - VMs can support many contract languages, blockchain protocols.
-* Modularity - VM modules are pluggable - choose contract languages, protocols, consensus mechanisms, and more.
-* Adaptability - VMs can be upgraded via a consensus mechanism, and most modules can be configured at a high level.
-* Contract-centric - As much logic as possible can be controlled via smart contract.
-* Rights-centric - Security is based on access rights through a capability-oriented fabric.
-* Least necessary participation - Not everyone needs to verify each transaction, or participate in every decision, or run every contract.  It is possible in Gravity to make trade-offs between scalability, benefit, and cost at many levels.
-
-## Concepts:
-
-### Contract-centricity
+## Protocol
 
 Any software interface can be viewed as a contract.  Software provides an interface, optionally guaranteeing its behavior when used.  When that interface is used, both sides can expect a result based on the information available.  A smart contract is typically well-defined and source-available.  It can usually be copied and changed to meet future needs.
 
-Gravity places what would be considered core functionality in most other blockchain systems into contracts, written in secure ECMAscript.  This makes Gravity easier to understand, modify, and extend than previous blockchain systems.
+Gravity places what would be considered core functionality in most other blockchain systems into contracts.  This makes Gravity easier to understand, modify, and extend than previous blockchain systems.
 
 In Gravity, contracts can be private - only the parties to a contract need take part in the verification and replication process.
+
+## Concepts:
 
 ### Shared, Spawned, and Distributed VMs
 
@@ -92,7 +92,7 @@ Through VM spawning, private networks of VMs can be constructed and represented 
 
 Understanding a capabilities-oriented architecture is important for understanding the design decisions behind Gravity.  The Gravity Host Fabric is a capabilities fabric, which requires explicit capabilities to be granted for all resource access between any objects running on the fabric.
 
-You can think of a capability as access to a portion of an API service.  A parent node spawning a child has all capabilities on that child.  A child node may have the capability to offer services to other nodes.
+You can think of a capability as access to a portion of an API service.  A parent node spawning a child has all capabilities on that child.  A child node may transmit any of its capabilities to other nodes.
 
 Any contract, running on a VM, that offers a service to a network, is an agent.  Agents, therefore, are simply contracts that offer some capability through the Gravity Host Fabric.
 
@@ -100,21 +100,13 @@ Agencies are groups of agents that appear as one to some other entity.  It is ex
 
 ## Gravity Core
 
-The codebase for the Gravity VM and all of the basic modules required to run the Gravity Public Contract is known as Gravity Core.
-
 Contract languages, persistence backends, and consensus algorithms can be configured as plugins to a VM before launch.
-
-The VM interprets scripts as per its language module.  SES is the default language layer, in which Gravity Scripts will be written.  Gravity APIs will be available to Gravity Scripts via the language module.
-
-It is expected that additional languages other than SES will be transpiled into SES via their own language module.
 
 The default consensus module is included with the VM as well.  The proposed default consensus model for the Public Network is Proof of Stake via Secure BFT.
 
 Like Bitcoin and Ethereum, Gravity provides a mechanism for persisting the state of a VM across the network.  The Gravity Public Net creates a blockchain using the default Gravity Public Blockchain persistence module.  This persistence module is also responsible for failure recovery.
 
 To support in the functionality of the Persistence module, Gravity Core will include a DACID module ( Gravity DACID ) and serialization codecs.
-
-Gravity scripts are reflective by default - they can identify their VM, their VMs parent, and their history.
 
 ### Extending Gravity Core
 
@@ -132,7 +124,7 @@ Flexible network capabilities make it possible to create your own topology, cons
 
 For some applications, you want speed above all else.  For other applications you may want to sacrifice speed for redundancy, recoverability, and verification.
 
-The choice of scripting language, network topology, consensus algorithm, business logic, and persistence layers allow developers to create predictable outcomes in their Gravity networks.  In some cases, certain characteristics of a network application can be formally verified, given this level of control.
+The choice of network topology, consensus algorithm, business logic, and persistence layers allow developers to create predictable outcomes in their Gravity networks.  In some cases, certain characteristics of a network application can be formally verified, given this level of control.
 
 ### Privacy in Gravity Networks
 
@@ -143,16 +135,6 @@ The ability to create private networks with capabilities on the Gravity Public N
 Rather than run Gravity VMs on bare hardware, we will build Gravity Host Fabric to run them.  The Host Fabric abstracts away the base operating system, allocates resources, and implements a capabilities-oriented infrastructure in which Gravity VMs may run.
 
 [[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/host_fabric.png|alt="Host Fabric"]]
-
-As has become a pattern, by decomposing the Gravity Fabric from the Gravity VM, we separate concerns, allow migrations to take place, and ease upgrades.
-
-## Timing and Randomicity
-
-It is desired to have true randomicity and reliable timing on Gravity networks.  VMs need the ability to create truly random salts.  Timing consensus is required for transactions.
-
-Your signature is unpredictable.  The hash of the previous transaction is unpredictable.  You could create a random salt out of your signature and the hash of the previous transaction.  N of M nodes (verifiers) need to sign a transaction anyway, so we can take a hash of those N signatures plus the transaction to make a truly random salt.  That salt is available to everyone in the network and no one outside the network.
-
-clock.now() must return the same value on any VMs that interact, regardless of location - this is accomplished by agreeing on the time before each time dependent operation.  If time is too far out of sync, that’s a fault.  You can plug in your own timing module as well.
 
 ## Consensus
 
@@ -168,7 +150,7 @@ A request from a public contract is verified by taking that contracts bytecode a
 
 Sometimes, a VM is distributed so that it can be run in a decentralized manner.  A VM is distributed to those nodes that agree to abide by the terms of distribution - the network, consensus, and payment policies.  The participants in this new network sign their consent, and receive the VM.  Future transactions must be signed and are verified via the consensus mechanism agreed upon.
 
-A VM has a data structure that can be partially or wholly encrypted, allowing for copies to be decrypted partially or wholly, when signed by the number of parties required.  Therefore, when distributed, the VM can be partially unlocked for participants.  The VM data structure is self-referential - it contains it's history and ownership - which cannot be modified without it's parents signature.
+A VM has a data structure that can be partially or wholly encrypted, allowing for copies to be decrypted partially or wholly, when signed by the number of parties required.  Therefore, when distributed, the VM can be partially unlocked for participants.  The VM data structure is self-referential - it contains its history and ownership - which cannot be modified without its parent's signature.
 
 ## The Gravity Public Contract
 
