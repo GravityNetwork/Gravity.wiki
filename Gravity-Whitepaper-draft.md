@@ -74,11 +74,35 @@ VMs in Gravity can be distributed.  When a parent Gravity VM spawns a child VM, 
 
 Any software interface can be viewed as a contract.  Software provides and communicates an interface, optionally guaranteeing its behavior when used.  When that interface is used, both sides can expect a result based on the information available.  A smart contract is typically well-defined and source-available.  It can usually be copied and changed to meet future needs.
 
-When a local VM receives a capability from a remote interface, it hydrates a "remote object" with all the properties given by the remote interface.  Properties themselves are read-only; mutating state is done through object accessors. For a remote object, the accessor is programmed as if it were a synchronous function call, but in the background it is asynchronously triggering a state transition in the remote Agent or Agency, and waiting for the network transaction to be committed before proceeding with the rest of the contract.
+When a local VM receives a capability from a remote interface, it creates an instance of an object with all the properties and methods given by the remote interface.  Properties themselves are read-only; mutating state is done through object accessors. For a remote object, the accessor is programmed as if it were a synchronous function call, but in the background it is asynchronously triggering a state transition in the remote Agent or Agency, and waiting for the distributed transaction to be committed before proceeding with the rest of the contract.
 
 Gravity places what would be considered core functionality in most other blockchain systems into contracts.  This makes Gravity easier to understand, modify, and extend than previous blockchain systems.
 
+### Distribution Contracts
+
+A contract may be distributed across a network of nodes.  The contract may be fully replicated across nodes or, for instance, the data in the contract may be sharded across participating nodes to optimize for storage of larger amounts of data. For full verifiability, the entire state and history of a contract may be replicated by a network of participating agents. The history is Merkle hash secured to ensure it is consistent and unforgeable.  
+
+#### Replication Contract
+
+One of the simplest and most useful distribution contract is the replication contract.  Consistency between agents is achieved by using transactions, in this case D-ACID style transactions with a 2-phase commit.  Any level of rollback is possible since the entire history of the contract is available on each node, although practically it is limited to uncommitted transactions.
+
+### Consensus Contracts
+
+The consensus layer is implemented as a contract, and interpreted by the VM.  A consensus contract defines the method for achieving consistent state transitions. The Gravity consensus algorithm is not fixed, but can be swapped for the best algorithm for a given purpose.  It can be optimized for an environment with imperfect connectivity and possibly buggy or adversarial nodes, a controlled environment of trusted nodes, or anywhere within this spectrum. A "traditional" Proof of Work algorithm, in which all VMs participating rely on miners and know the state of all transactions, can be used when appropriate.
+
+A Proof of Stake algorithm module will be included by default for use on the Gravity Public Network.  A Proof of Authority algorithm will be included as well, as that is simpler and more efficient for use in private networks.
+
 In Gravity, contracts can be private - only the parties to a contract need take part in the verification and replication process.
+
+## Verification
+
+A request from a public contract is verified by taking that contracts bytecode at the last known good state, and checking that the request exists in the output of that bytecode - simulating the behaviour of the last known good state of the contract.
+
+### Verification in Distributed Execution
+
+Sometimes, a VM is distributed so that it can be run in a decentralized manner.  A VM is distributed to those nodes that agree to abide by the terms of distribution - the network, consensus, and payment policies.  The participants in this new network sign their consent, and receive the VM.  Future transactions must be signed and are verified via the consensus mechanism agreed upon.
+
+A VM has a data structure that can be partially or wholly encrypted, allowing for copies to be decrypted partially or wholly, when signed by the number of parties required.  Therefore, when distributed, the VM can be partially unlocked for participants.  The VM data structure is self-referential - it contains its history and ownership - which cannot be modified without its parent's signature.
 
 ### Agents, Agencies, and Capabilities
 
@@ -138,21 +162,6 @@ Rather than run Gravity VMs on bare hardware, we will build Gravity Host Fabric 
 
 [[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/host_fabric.png|alt="Host Fabric"]]
 
-## Consensus
-
-The consensus layer is implemented as a contract, and interpreted by the VM.  The Gravity consensus algorithm is not fixed, but can be swapped for the best algorithm for a given purpose.  A "traditional" Proof of Work algorithm, in which all VMs participating rely on miners and know the state of all transactions, can be used when appropriate.
-
-A Proof of Stake algorithm module will be included by default for use on the Gravity Public Network.  A simpler Proof of Authority algorithm will be included as well, as that is the most likely candidate for use in private networks.
-
-## Verification
-
-A request from a public contract is verified by taking that contracts bytecode at the last known good state, and checking that the request exists in the output of that bytecode - simulating the behaviour of the last known good state of the contract.
-
-#### Verification in Distributed Execution
-
-Sometimes, a VM is distributed so that it can be run in a decentralized manner.  A VM is distributed to those nodes that agree to abide by the terms of distribution - the network, consensus, and payment policies.  The participants in this new network sign their consent, and receive the VM.  Future transactions must be signed and are verified via the consensus mechanism agreed upon.
-
-A VM has a data structure that can be partially or wholly encrypted, allowing for copies to be decrypted partially or wholly, when signed by the number of parties required.  Therefore, when distributed, the VM can be partially unlocked for participants.  The VM data structure is self-referential - it contains its history and ownership - which cannot be modified without its parent's signature.
 
 ## The Gravity Public Contract
 
