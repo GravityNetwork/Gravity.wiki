@@ -118,13 +118,11 @@ Any contract, running on a VM, that offers a service to a network, is an agent. 
 
 Agencies are groups of agents that appear as one to some other entity.  It is expected that private networks of Agents will exist as an Agency, offering a single representative interface to other networks (such as the Gravity Public Network).  A staking pool could form an Agency to stake tokens in a Proof of Stake consensus network, for instance.
 
----------------
-Reflection
-Security, schnorr signatures.
-Remote objects
-Async objects
+### Remote Access Objects
 
-## Concepts:
+When accessing a capability through the computational fabric, the local contract accesses the current state of the remote contract and the set of possible API calls as typed, serialized data.  This information is deserialized in the local VM as a simple object.  To make an API call with this object, the programmer calls the appropriate method on this object, which appears as a normal, synchronous function call. It is actually asynchronously sending a message with the capability bearer token to the API.  This can trigger a state transition, which will initiate a transaction that resolves according to the D-ACID semantics. If the programmer requires specific knowledge of the remote contract's network location, access to the actual cryptographic capability token, or any other implementation details behind the abstraction, a set of reflection methods is provided on the object.
+
+## Concepts
 
 ### Shared, Spawned, and Distributed VMs
 
