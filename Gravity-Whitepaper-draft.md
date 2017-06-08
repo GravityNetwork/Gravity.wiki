@@ -22,11 +22,6 @@
 
 This White Paper presents Gravity, a distributed computing architecture for blockchains that emphasizes both resilience and interoperability.
 
-### History of the World Computer
-
-Bitcoin introduced blockchain technology and cryptocurrency to the world.  It created a decentralized network of trust, optimized for resiliency, verifiability, and anonymity.  Ethereum then built upon the consensus-based decentralized architecture of Bitcoin, adding a Turing complete scripting language with which to build applications.  Both of those models are fundamentally based on the same computing platform, a "World Computer", run by every node on the network, processing every line of application code run by every application in the system.  This replication has tremendous benefits in terms of transparency and fault tolerance.
-
-However, the World Computer architecture introduces redundancies and limitations that can be inconvenient and inefficient for many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.  Smart contract authors often go to great lengths to deal with transaction characteristics such as high cost, low consensus speed, and two way pegging to other blockchains or private systems.
 
 ## Design Principles
 
@@ -42,6 +37,12 @@ There are a number of design principles that guide the design and development of
 
 ## Computation
 
+### History of the World Computer
+
+Bitcoin introduced blockchain technology and cryptocurrency to the world.  It created a decentralized network of trust, optimized for resiliency, verifiability, and anonymity.  Ethereum then built upon the consensus-based decentralized architecture of Bitcoin, adding a Turing complete scripting language with which to build applications.  Both of those models are fundamentally based on the same computing platform, a "World Computer", run by every node on the network, processing every line of application code run by every application in the system.  This replication has tremendous benefits in terms of transparency and fault tolerance.
+
+However, the World Computer architecture introduces redundancies and limitations that can be inconvenient and inefficient for many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.  Smart contract authors often go to great lengths to deal with transaction characteristics such as high cost, low consensus speed, and two way pegging to other blockchains or private systems.
+
 ### World Computer - meet World Computing Fabric
 
 Instead of a World Computer implementation, Gravity offers a platform for building interoperating networks of decentralized computers - a World Computing Fabric architecture.  A World Computing Fabric, as we will describe, is a modular, object capability-oriented architecture for building resilient, verifiable networks of virtual machines.
@@ -54,9 +55,9 @@ In a public decentralized crypto-ledger contract implementing a currency, we may
 
 However, implemented in Gravity script, a wallet application, can run on a private VM, and store secrets (such as a private key), and keep an unforgeable, verifiable record of its transactions, and even be replicated to a certain degree to retain high availability properties. For the wallet application to gain access (and authority) to the public ledger resources, it must first be granted a capability. To participate in the network, the wallet may open an empty account (i.e. a purse) on this ledger, and receive a capability allowing it to receive and send tokens. Notably, you *don't* tell the Gravity Host Fabric that your wallet application may assume an account identity or a user identity.
 
-In this private agents to public contract network, the creation and distribution of the wallets may also be part of a fully verifiable lifecycle. 
+In this private agents to public contract network, the creation and distribution of the wallets may also be part of a fully verifiable lifecycle.
 
-Continuing with this example, to send money to a vendor from your wallet, will most likely communicate with that vendor over a public network.  A script called the Gravity Public Contract defines the operation of a Gravity VM that participates in the Gravity Public Network.  The Gravity Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Gravity as a public common.  To send money to the vendor, you would authorize your wallet to create and transmit a transaction to the Gravity Public Network through a VM that is running the Gravity Public Contract.  
+Continuing with this example, to send money to a vendor from your wallet, will most likely communicate with that vendor over a public network.  A script called the Gravity Public Contract defines the operation of a Gravity VM that participates in the Gravity Public Network.  The Gravity Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Gravity as a public common.  To send money to the vendor, you would authorize your wallet to create and transmit a transaction to the Gravity Public Network through a VM that is running the Gravity Public Contract.
 
 ### Gravity VMs
 
@@ -85,7 +86,7 @@ Gravity places what would be considered core functionality in most other blockch
 
 Sometimes, a VM is distributed so that it can be run in a decentralized manner.  A VM is distributed to those nodes that agree to abide by the terms of distribution - the network, consensus, and payment policies.  The participants in this new network sign their consent, and receive the VM.  Future transactions must be signed and are verified via the consensus mechanism agreed upon.
 
-The contract may be fully replicated across nodes or, for instance, the data in the contract may be sharded across participating nodes for optimized storage and retrieval of larger amounts of data. For full verifiability, the entire state and history of a contract may be replicated by a network of participating agents. The history is Merkle hash secured to ensure it is consistent and unforgeable.  
+The contract may be fully replicated across nodes or, for instance, the data in the contract may be sharded across participating nodes for optimized storage and retrieval of larger amounts of data. For full verifiability, the entire state and history of a contract may be replicated by a network of participating agents. The history is Merkle hash secured to ensure it is consistent and unforgeable.
 
 #### Replication Contract
 
