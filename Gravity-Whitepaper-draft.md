@@ -61,7 +61,7 @@ Continuing with this example, to send money to a vendor from your wallet, will m
 
 ### Gravity VMs
 
-VMs in Gravity are modular.  When a VM is instantiated on a host, it loads the modules it was configured to load.  If the need arises for modules that enable a Gravity VM to participate in a different, pre-existing blockchain system, then that module could be written and used.  The host running the VM would install the module, injecting a specific capability to interact outside the VM.
+VMs in Gravity are modular.  When a VM is instantiated on a host, it loads modules according to its configuration.  If the need arises for modules that enable a Gravity VM to participate in a different, pre-existing blockchain system, then that module could be written and used.  The host running the VM would install the module, injecting a specific capability to interact outside the VM.
 
 [[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/vmstack.png|alt="Gravity VM Stack"]]
 
@@ -70,6 +70,11 @@ VMs in Gravity can be distributed.  When a parent Gravity VM spawns a child VM, 
 [[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/distribute_vms.png|alt="VM Distribution"]]
 
 ## State
+
+
+
+
+
 
 ### Privacy
 A VM has a data structure that can be partially or wholly encrypted, allowing for copies to be decrypted partially or wholly, when signed by the number of parties required.  Therefore, when distributed, the VM can be partially unlocked for participants.  The VM data structure is self-referential - it contains its history and ownership - which cannot be modified without its parent's signature.
