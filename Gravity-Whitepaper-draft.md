@@ -117,13 +117,12 @@ This process implies a protocol, where the remote VM, at the end of the transact
 
 
 ### Privacy
+
 A VM has a data structure that can be partially or wholly encrypted, allowing for copies to be decrypted partially or wholly, when signed by the number of parties required.  Therefore, when distributed, the VM can be partially unlocked for participants.  The VM data structure is self-referential - it contains its history and ownership - which cannot be modified without its parent's signature.
 
 ## Protocol
 
 Any software interface can be viewed as a contract.  Software provides and communicates an interface, optionally guaranteeing its behavior when used.  When that interface is used, both sides can expect a result based on the information available.  A smart contract is typically well-defined and source-available.  It can usually be forked and changed to meet future needs.
-
-When a local VM receives a capability from a remote interface, it creates an object instance with all the properties and methods given by the remote interface.  Properties themselves are read-only; mutating state is done through object accessors. For a remote object the accessor is called as if it were a synchronous function, but in the background it is asynchronously triggering a state transition in the remote agent, and waiting for the distributed transaction to be committed before proceeding with the rest of the contract execution.
 
 Gravity places what would be considered core functionality in most other blockchain systems into contracts.  This makes Gravity easier to understand, modify, and extend than previous blockchain systems.
 
@@ -150,8 +149,8 @@ In Gravity, contracts can be private - only the parties to a contract need take 
 Verification of a function call that triggers a state transition in a contract can be accomplished by spawning a VM at the last known good state, running the function on the local VM, and comparing the resulting state to the original.  Execution of contract code must be deterministic to allow for external verification in this manner.
 
 #### Dispute Resolution
-A distributed contract may implement a dispute resolution clause.  Any node can claim a dispute, and the contract will trigger a third-party verifier that has capabilities according to the contract.  The verifier determines which is the corrupted node and initiate a corruption recovery procedure to synchronize the state. In the case of a blockchain-like data structure and replication contract, this would be the longest chain rule.
 
+A distributed contract may implement a dispute resolution clause.  Any node can claim a dispute, and the contract will trigger a third-party verifier that has capabilities according to the contract.  The verifier determines which is the corrupted node and initiate a corruption recovery procedure to synchronize the state. In the case of a blockchain-like data structure and replication contract, this would be the longest chain rule.
 
 ### Agents, Agencies, and Capabilities
 
@@ -162,6 +161,10 @@ You can think of a capability as access to a portion of an API service.  A paren
 Any contract, running on a VM, that offers a service to a network, is an agent.  Agents, therefore, are simply contracts that offer some capability through the Gravity Host Fabric.
 
 Agencies are groups of agents that appear as one to some other entity.  It is expected that private networks of Agents will exist as an Agency, offering a single representative interface to other networks (such as the Gravity Public Network).  A staking pool could form an Agency to stake tokens in a Proof of Stake consensus network, for instance.
+
+### Protocol Communication
+
+Protocols in Gravity are transmittable. The ability to communicate all of the information necessary to interact with a remote contract API automatically in a well-defined format is key.  What this allows in distributed systems programming is similar to the innovation of interchangeable parts in the industrial revolution.  Anyone who has hand-crafted a set of service objects to interface with a particular company’s public API may well appreciate this metaphor.  With this coordination mechanism, the built-in transmittable authorization of object capabilities and the ability to transmit API types and specifications, not only is the manual work of interoperation eliminated, but we are able to create higher-order abstractions that make interoperating with multiple remote heterogeneous contracts nearly as straightforward as programming to a local library.
 
 ### Remote Access Objects
 
@@ -259,11 +262,11 @@ TODO - we need more references for the claims and history
 
 [Bitcoin Whitepaper](https://bitcoin.org/bitcoin.pdf)
 
-[Smart Contracts - oof. - szabos host went down - need to find original but for now this](http://www.erights.org/smart-contracts/index.html)
+[Smart Contracts](http://www.erights.org/smart-contracts/index.html)
 
 ## Contact
 
-Please contact the [Economic Space Agency](http://ecsa.io) to get involved! :)
+Please contact the [Economic Space Agency](http://ecsa.io) to get involved.
 
 
 
