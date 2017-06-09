@@ -1,5 +1,4 @@
 
-# Gravity
 **A resilient, interoperable, distributed computing platform.**
 
 # Table of Contents
