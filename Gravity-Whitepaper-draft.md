@@ -100,7 +100,7 @@ Object Encryption: Allows only the desired parties to be able to access the cont
 
 The blockchain data structure can be described as an append-only linked list, where each element of the list consists of a batch of transaction records and an unforgeable reference to the previous element.
 
-[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/ACID-1.png|alt="ACID: Blockchain"]]
+[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/ACID-1.svg|alt="ACID: Blockchain"]]
 
 With these primitives we can easily make a verifiably immutable (unforgeable) transaction log. Each new transaction object holds a reference to the previous transaction object in an linked list.
 
