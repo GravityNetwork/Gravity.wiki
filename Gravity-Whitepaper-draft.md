@@ -4,21 +4,18 @@
 
 # Table of Contents
 1. [Introduction](#introduction)
-2. [General Design Principles](#general-design-principles)
-3. [Concepts](#concepts)
-4. [Gravity Core](#gravity-core)
-5. [The Gravity Network](#the-gravity-network)
-6. [Gravity Host Fabric](#gravity-host-fabric)
-6. [Timing and Randomicity](#timing-and-randomicity)
-7. [Consensus](#consensus)
-8. [Verification](#verification)
+2. [Design Principles](#design-principles)
+3. [Computation](#computation)
+4. [State](#state)
+5. [Protocol](#protocol)
+6. [Concepts](#concepts)
+7. [Gravity Core](#gravity-core)
+8. [The Gravity Network](#the-gravity-network)
 9. [The Gravity Public Contract](#the-gravity-public-contract)
-10. [The Gravity Economic Logic](#the-gravity-economic-logic)
-11. [Examples](#examples)
-12. [References](#references)
-13. [Contact](#contact)
+11. [References](#references)
+12. [Contact](#contact)
 
-## Introduction:
+## Introduction
 
 This White Paper presents Gravity, a distributed computing architecture for blockchains that emphasizes both resilience and interoperability.
 
@@ -158,7 +155,7 @@ Any contract, running on a VM, that offers a service to a network, is an agent. 
 
 Agencies are groups of agents that appear as one to some other entity.  It is expected that private networks of Agents will exist as an Agency, offering a single representative interface to other networks (such as the Gravity Public Network).  A staking pool could form an Agency to stake tokens in a Proof of Stake consensus network, for instance.
 
-## Smart Contracts and Beyond: Smart Protocols
+### Smart Contracts and Beyond: Smart Protocols
 
 Protocols in Gravity are transmittable. The ability to communicate all of the information necessary to interact with a remote contract API automatically in a well-defined format is key.  What this allows in distributed systems programming is similar to the innovation of interchangeable parts in the industrial revolution.  Anyone who has hand-crafted a set of service objects to interface with a particular company’s public API may well appreciate this metaphor.  With this coordination mechanism, the built-in transmittable authorization of object capabilities and the ability to transmit API types and specifications, not only is the manual work of interoperation eliminated, but we are able to create higher-order abstractions that make interoperating with multiple remote heterogeneous contracts nearly as straightforward as programming to a local library.
 
@@ -222,17 +219,6 @@ The Gravity Public Contract is a framework for building Gravity networks.  The e
 The Gravity Public Contract can be extended and modified, or used out of the box with the default VM language layer.
 
 Gravity VMs that run the Gravity Public Contract can participate in the Gravity Public Network.
-
-More on the Gravity Public Contract here: LINK NEEDED
-
-## The Gravity Economic Logic
-
-The Gravity Economic Logic defines the incentivization structure for development of the Gravity Public Network.  This is under development and is tied to the development of the Economic Space Agency program.
-
-More on the Gravity Economic Logic here: LINK NEEDED
-
-
-## Examples
 
 
 ## References
