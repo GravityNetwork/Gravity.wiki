@@ -46,6 +46,6 @@ group of N people. This is the obvious generalization of `1 of N`
 schemes.
 
 
-## Further reading
+## Further reading and other links
 * [Group Signature Schemes and Payment Systems Based on the Discrete Logarithm Problem](ftp://ftp.inf.ethz.ch/pub/crypto/publications/Cameni98.pdf) (Schnorr signatures and many others)
-*
+* [signature-json](https://github.com/refola/signature-json) where I'm trying to make signature choice determination scriptable...
