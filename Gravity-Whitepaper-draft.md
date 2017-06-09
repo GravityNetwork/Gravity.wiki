@@ -100,15 +100,17 @@ Object Encryption: Allows only the desired parties to be able to access the cont
 
 The blockchain data structure can be described as an append-only linked list, where each element of the list consists of a batch of transaction records and an unforgeable reference to the previous element.
 
+[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/ACID-1.png|alt="ACID: Blockchain"]]
+
 With these primitives we can easily make a verifiably immutable (unforgeable) transaction log. Each new transaction object holds a reference to the previous transaction object in an linked list.
 
-
+[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/ACID-2.png|alt="ACID: Transaction Log"]]
 
 This technique can be expanded to verify a distributed transaction set. A distributed transaction occurs when, initiated by the triggering transaction, a VM exercises an object capability to a remote VM with a distinct state, starting a new remote transaction. The triggering transaction is dependent on this second transaction's success for its own successful commit, and vice-versa.
 
 The initiating transaction will contain the hash of all dependent transaction objects.  The VM hosting one of the dependent transactions will reference the globally unique ID of the triggering transaction object, and include the hash of all dependent transaction objects, and so on down the graph of all transactions that are triggered.  This data structure allows us to trace and audit all the state changes across a distributed transaction.
 
-
+[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/ACID-3.png|alt="ACID: Distributed Transaction"]]
 
 
 ### Privacy
