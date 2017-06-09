@@ -72,47 +72,42 @@ VMs in Gravity can be distributed.  When a parent Gravity VM spawns a child VM, 
 ## State
 
 
-### ACID transactions.
-Gravity utilizes a transactional concurrency control model, leveraging on software transactional memory, that extends that of cooperating event loops inherent on asynchronous, event driven architectures. This allows the abstraction of object locality, where both remote and local objects are treated equally, relieving the developer from the inherent risks of asynchronous and distributed application development such a race conditions. This is how ACID properties are enabled on a VM.
+### ACID Transactions
 
-Atomicity: Gravity groups under one transaction the state changes involving certain asynchronous operations, such as interactions with asynchronous objects, enabling transactional atomicity. This is particularly useful when
-Consistency:It is provided by the underlying VM guarantees that all transactions correctly and deterministically.
-Isolation: To avoid locking between transactions Software transactional memory is utilized. By keeping track of the objects that a transaction has read from and written to, the transaction manager can allow multiple transactions involving asynchronous operations to be executed concurrently.
+We leverage the concept of software transactional memory to create a non-locking, concurrent transactional model.  This allows both remote and local objects to be treated equally, relieving the developer from many of the risks and difficulties of asynchronous and distributed application development, such as race conditions.
+
+Atomicity: Contract execution often involves mutually dependent state changes across several remote contracts.  If any transaction is committed, all transactions must be committed.  Gravity groups all state changes of a contract’s execution under one distributed transaction, enabling transactional atomicity.
+
+Consistency: The underlying VM guarantees that all transactions complete correctly and deterministically.
+
+Isolation: The transaction manager uses Software Transactional Memory to allow multiple concurrent transactions.  It keeps track of the objects that a transaction is reading from and writing to, and intelligently locks only when necessary, coordinating which transactions can proceed concurrently and which ones need to wait for another transaction to finish.
+
 Durability: When a transaction completes, the transaction manager notifies the orthogonal persistence module (required to store object capabilities across VM restarts) to commit the new state of the VM to permanent storage.
 
-By default, If a transaction fails to complete as whole, it will rollback, automatically returning the VM back to the pre-transaction state, relieving the developer from doing it manually. The VM’s transaction API, gives the developer control over what to do when an error occurs.
+By default, if a transaction fails to complete as a whole, it will rollback, automatically returning the network of contracts back to the pre-transaction state.
 
-The transaction object
-The transaction object encodes the delta between two states of a VM. It is useful for both real time verification, and auditing processes, but also to revert, or synchronize two or more VMs to the same state. Within a transaction we keep track of the objects that were read, and the objects that were written, providing the STM subsystem the information it needs in order to coordinate which transactions can proceed concurrently and which ones need to wait for another transaction to finish.
 
-The transaction objects, may be stored as part of a VM state, making the VM auditable, or can be send over the wire to enable VM replication. See replication contracts.
+### Cryptographic Built-ins
 
-### Blockchains and beyond: Distributed, verifiable data structures.
+Gravity includes several cryptographic operations, where objects may be hashed, signed, or encrypted. This is persisted by adding the outputs of the cryptographic operation to the metadata of the object. These operations are:
 
-Truly unleashing the power behind Blockchains.
-Gravity adds low level cryptographic primitives to the language, where objects may be hashed, signed, or encrypted. This is done by appending the additional metadata to the object required for each cryptographic operation. These operations are:
+Object Signing: Allows us to verify the author of an object.
+Object Hashing: Makes objects verifiably immutable -- unforgeable.
+Object Reference Blinding: Allows verification of an object’s identity, without revealing its contents.
+Object Encryption: Allows only the desired parties to be able to access the contents of an object.
 
-Object signing: Allows us to verify the author of an object.
-Object hashing: Makes objects verifiably immutable - unforgeable.
-Object Reference blinding: Allows verification of an object’s identity, without revealing their contents.
-Object encryption: Allows only the desired parties to be able to access the contents of an object.
+### Blockchains and Beyond: Distributed Verifiable Data Structures
 
-When this operations are combined with remote and mobile objects, a world of exciting possibilities opens up.
+The blockchain data structure can be described as an append-only linked list, where each element of the list consists of a batch of transaction records and an unforgeable reference to the previous element.
 
-Blockchain as an unforgeable linked list.
-Under this paradigm, a blockchain data structure, can be described as linked list, where each element of the list is a batch of transactions records, and each batch element holds an unforgeable reference to the previous batch. Such a data structure can be implemented in an object oriented language, where the metadata of each object on this list, marks it as immutable and makes such operation verifiable by including a hash generated from the object’s (serialized) representation.
+With these primitives we can easily make a verifiably immutable (unforgeable) transaction log. Each new transaction object holds a reference to the previous transaction object in an linked list.
 
-[add graphic here]
 
-A verifiably immutable VM transaction log.
-With these primitives we can easily make a verifiably immutable (unforgeable) transaction log. We may associate each new transactions as a linked list, where each new transaction object holds a reference to the previous transaction object, and then is made immutable. The low level cryptographic primitives allow for both the creation and verification of the unforgeability of each transaction object.
 
-[add graphic here]
+This technique can be expanded to verify a distributed transaction set. A distributed transaction occurs when, initiated by the triggering transaction, a VM exercises an object capability to a remote VM with a distinct state, starting a new remote transaction. The triggering transaction is dependent on this second transaction's success for its own successful commit, and vice-versa.
 
-An exciting possibility: Unforgeable distributed transaction logs
-These data structures get really interesting when utilized to associate the transaction set involved in one distributed transaction. A distributed transaction occurs when, initiated by the triggering transaction, a VM exercises an object capability of remote VM with a distinct state, starting another transaction on such VM. To create a non forgeable record of all state-changes for a distributed transaction, we simply associate each transaction object with the remote triggering VM transaction object, and make such objects verifiably immutable. This data structure allow us to trace and audit all the state changes across a distributed transaction.
+The initiating transaction will contain the hash of all dependent transaction objects.  The VM hosting one of the dependent transactions will reference the globally unique ID of the triggering transaction object, and include the hash of all dependent transaction objects, and so on down the graph of all transactions that are triggered.  This data structure allows us to trace and audit all the state changes across a distributed transaction.
 
-This process implies a protocol, where the remote VM, at the end of the transaction, must send a reference to its proposed transaction object, but why stop there if we can implement distributed atomic commits. Gravity shines when implementing protocols, so let’s describe an example by implementing Distributed Acid transactions.
 
 
 
@@ -121,7 +116,6 @@ This process implies a protocol, where the remote VM, at the end of the transact
 A VM has a data structure that can be partially or wholly encrypted, allowing for copies to be decrypted partially or wholly, when signed by the number of parties required.  Therefore, when distributed, the VM can be partially unlocked for participants.  The VM data structure is self-referential - it contains its history and ownership - which cannot be modified without its parent's signature.
 
 ## Protocol
-
 Any software interface can be viewed as a contract.  Software provides and communicates an interface, optionally guaranteeing its behavior when used.  When that interface is used, both sides can expect a result based on the information available.  A smart contract is typically well-defined and source-available.  It can usually be forked and changed to meet future needs.
 
 Gravity places what would be considered core functionality in most other blockchain systems into contracts.  This makes Gravity easier to understand, modify, and extend than previous blockchain systems.
@@ -162,7 +156,7 @@ Any contract, running on a VM, that offers a service to a network, is an agent. 
 
 Agencies are groups of agents that appear as one to some other entity.  It is expected that private networks of Agents will exist as an Agency, offering a single representative interface to other networks (such as the Gravity Public Network).  A staking pool could form an Agency to stake tokens in a Proof of Stake consensus network, for instance.
 
-### Protocol Communication
+## Smart Contracts and Beyond: Smart Protocols
 
 Protocols in Gravity are transmittable. The ability to communicate all of the information necessary to interact with a remote contract API automatically in a well-defined format is key.  What this allows in distributed systems programming is similar to the innovation of interchangeable parts in the industrial revolution.  Anyone who has hand-crafted a set of service objects to interface with a particular company’s public API may well appreciate this metaphor.  With this coordination mechanism, the built-in transmittable authorization of object capabilities and the ability to transmit API types and specifications, not only is the manual work of interoperation eliminated, but we are able to create higher-order abstractions that make interoperating with multiple remote heterogeneous contracts nearly as straightforward as programming to a local library.
 
