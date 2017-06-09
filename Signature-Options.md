@@ -21,11 +21,31 @@ see
 for a list of public-key cryptographic systems, most of which can be
 used for a single signer use case.
 
+### Schnorr signatures
+The [basic case](https://en.wikipedia.org/wiki/Schnorr_signature) is a one-signer method, where the signer has a known public key and anyone can thus verify a signed message. The main advantage is simplicity (implementation, runtime, and size).
+
+
 ## 1 of N signatures
 This is where one person signs, with the authority of a group of N
 people.
+
+### [Ring signatures](https://en.wikipedia.org/wiki/Ring_signature)
+
+### [Group signatures](https://en.wikipedia.org/wiki/Group_signature)
+* Anonymous unless/until the revocation manager revokes anonymity
+* Impossible to tell whether two different signed messages were signed by the same signature
+* Implementations:
+  * [Ballare, Micciancio, Warinschi, 2003](http://cseweb.ucsd.edu/~daniele/papers/BMW.html)
+  * [Boneh, Boyen, Shacham, 2004](https://crypto.stanford.edu/~dabo/papers/groupsigs.pdf)
+  * [Practical Group Signatures without Random Oracles](https://eprint.iacr.org/2005/385)
+  * [Direct Anonymous Attestation](https://www.zurich.ibm.com/security/daa/)
 
 ## M of N signatures
 This is where at least M people must sign to bear the authority of the
 group of N people. This is the obvious generalization of `1 of N`
 schemes.
+
+
+## Further reading
+* [Group Signature Schemes and Payment Systems Based on the Discrete Logarithm Problem](ftp://ftp.inf.ethz.ch/pub/crypto/publications/Cameni98.pdf) (Schnorr signatures and many others)
+*
