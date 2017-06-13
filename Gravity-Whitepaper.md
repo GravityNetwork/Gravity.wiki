@@ -3,16 +3,16 @@
 
 # Table of Contents
 1. [Introduction](#introduction)
-2. [Design Principles](#design-principles)
-3. [Computation](#computation)
-4. [State](#state)
-5. [Protocol](#protocol)
-6. [Concepts](#concepts)
-7. [Gravity Core](#gravity-core)
-8. [The Gravity Network](#the-gravity-network)
-9. [The Gravity Public Contract](#the-gravity-public-contract)
-11. [References](#references)
-12. [Contact](#contact)
+1. [Design Principles](#design-principles)
+1. [Computation](#computation)
+1. [State](#state)
+1. [Protocol](#protocol)
+1. [Concepts](#concepts)
+1. [Gravity Core](#gravity-core)
+1. [The Gravity Network](#the-gravity-network)
+1. [The Gravity Public Contract](#the-gravity-public-contract)
+1. [References](#references)
+1. [Contact](#contact)
 
 ## Introduction
 
