@@ -113,7 +113,7 @@ Following the principle of having the least amount of “manual” decision maki
 
 The decision making through vote is calculated by counting the votes in the following way:
 
-- 50% of the decision making power is made through one developer from Lead developer committee, one vote.
+- 50% of the decision making power is made through one **developer from Lead developer committee**, one vote.
 - The 50% remaining, is made through one token, one vote.
 
 ## Lead developer committee
