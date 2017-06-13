@@ -48,7 +48,7 @@ Any individual or organization that brings in material contributions to the proj
 - Testing
 - Security Audits
 
-Developers earn Gravity tokens for their contributions. New contributions, represent new issuance of tokens. Contribution rewarding is done according to the Gravity *token issuance*.
+Developers earn Gravity tokens for their contributions. New contributions, represent new issuance of tokens. Contribution rewarding is done according to the **Gravity token issuance**.
 
 ### Operators
 
