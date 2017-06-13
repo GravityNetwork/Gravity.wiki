@@ -224,8 +224,6 @@ Gravity VMs that run the Gravity Public Contract can participate in the Gravity 
 
 [Economic Space Agency Website](http://ecsa.io)
 
-[Gravity VM API](https://quip.com/lntQAAb1OPlh)
-
 ### Capabilities
 
 [What are Capabilities?](http://habitatchronicles.com/2017/05/what-are-capabilities/)
@@ -239,11 +237,10 @@ Gravity VMs that run the Gravity Public Contract can participate in the Gravity 
 
 [Ethereum Frontier Guide](https://ethereum.gitbooks.io/frontier-guide/content/ethereum.html)
 
-[Bitcoin Whitepaper](https://bitcoin.org/bitcoin.pdf)
+[Bitcoin White Paper](https://bitcoin.org/bitcoin.pdf)
 
 [Smart Contracts](http://www.erights.org/smart-contracts/index.html)
 
 ## Contact
 
 Please contact the [Economic Space Agency](http://ecsa.io) to get involved.
-
