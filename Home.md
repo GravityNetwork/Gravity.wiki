@@ -15,9 +15,9 @@ Consider all the documentation and code to be alpha or pre-alpha.
 
 # Getting Started
 
-Read the [whitepaper](https://github.com/Mindonaut/Agoric/wiki/Gravity-Whitepaper)
+Read the [whitepaper](https://github.com/GravityNetwork/Gravity/wiki/Gravity-Whitepaper)
 
-Get the [code](https://github.com/Mindonaut/Agoric)
+Get the [code](https://github.com/GravityNetwork/Gravity)
 
 Check out the tech specs in progress on [gitbook](https://www.gitbook.com/book/agoric/agoric-spec-and-documentation/details) and [quip](https://quip.com/lntQAAb1OPlh) - Somewhat out of date as of this writing - these are changing like everything else as we go.
 

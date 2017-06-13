@@ -50,8 +50,8 @@ By way of background, I'm following the object capabilities rabit-hole all the w
 
 Breach in an ACL oriented system:
 
-[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/acl_example1.png|alt="ACL Breach Example 1"]]
+[[https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/acl_example1.png|alt="ACL Breach Example 1"]]
 
 Breach in a Capabilities Oriented system:
 
-[[https://raw.githubusercontent.com/wiki/Mindonaut/Agoric/images/capabilties_example1.png|alt="Capabilities Breach Example 1"]]
+[[https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/capabilties_example1.png|alt="Capabilities Breach Example 1"]]
