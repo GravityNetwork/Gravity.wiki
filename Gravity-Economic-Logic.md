@@ -1,33 +1,33 @@
 ## Goals/Purpose/Intention
 
-  - To create, maintain and evolve an open Smart Contracts platform based on Gravity.
-    - Strong privacy assurances.
-    - Resilient and interoperable.
-    - With a modular architecture.
-    - Building on top of and expanding the web platform.
-    - Allowing novel consensus, persistence backends.
-    - Allowing novel and specialized language front-ends.
-    - Allowing a vibrant ecosystem of applications.
-  -  As a Publicly accessible, owned and controlled Common. (e.g. bitcoin)
-    - Accessible to everyone.
-    - Governed by all stakeholders on the platform.
-    - Making sure it stays true to its vision.
-    - Where stakeholders participate as a free choice, out of the alignment of their individual and collective best interest.
-  - That relies as little as possible on synchronous, central decision making mechanisms.
-    - Favors collective emergent decision making over central body decision making.
-    - As automated as possible.
-  - With high quality of code
-    - High performing
-    - Highly efficient
-    - Reliable
-    - Tested
-  - While making it sustainable, and lucrative for developers to work full time on it.
-    - Permissionless
-    - Low barrier to entry (Participation / Collaboration).
-    - Incentivizing early adopters and contributors while promoting usage amount subsequent adopters and contributors.
-    - Rewarding contributions. Creating a liquid, exchangeable on demand token designed to slowly but gradually appreciate.
-    - That does not require negotiation as a mechanism to valuate a contribution
-  - That works across jurisdictions. (e.g. bitcoin)
+- To create, maintain and evolve an open Smart Contracts platform based on Gravity.
+  * Strong privacy assurances.
+  * Resilient and interoperable.
+  * With a modular architecture.
+  * Building on top of and expanding the web platform.
+  * Allowing novel consensus, persistence backends.
+  * Allowing novel and specialized language front-ends.
+  * Allowing a vibrant ecosystem of applications.
+-  As a Publicly accessible, owned and controlled Common. (e.g. bitcoin)
+  * Accessible to everyone.
+  * Governed by all stakeholders on the platform.
+  * Making sure it stays true to its vision.
+  * Where stakeholders participate as a free choice, out of the alignment of their individual and collective best interest.
+- That relies as little as possible on synchronous, central decision making mechanisms.
+  * Favors collective emergent decision making over central body decision making.
+  * As automated as possible.
+- With high quality of code
+  * High performing
+  * Highly efficient
+  * Reliable
+  * Tested
+- While making it sustainable, and lucrative for developers to work full time on it.
+  * Permissionless
+  * Low barrier to entry (Participation / Collaboration).
+  * Incentivizing early adopters and contributors while promoting usage amount subsequent adopters and contributors.
+  * Rewarding contributions. Creating a liquid, exchangeable on demand token designed to slowly but gradually appreciate.
+  * That does not require negotiation as a mechanism to valuate a contribution
+- That works across jurisdictions. (e.g. bitcoin)
 
 ## Operative financial instrument
 
