@@ -41,9 +41,9 @@ Any individual or organization that brings in material contributions to the proj
 
 - Architecture / Design documents.
 - Source Code
-  - New user stories
-  - New modules
-  - Bug Fixes
+    - New user stories
+    - New modules
+    - Bug Fixes
 - Documentation
 - Testing
 - Security Audits
@@ -80,7 +80,7 @@ There are three kind of contributions:
 
 - The Gravity Contract (Gravity Assembly)
 - The Gravity Distributed Exchange
-  - The Trading Agent
+    - The Trading Agent
 - The Gravity Court
 - The Gravity Library
 - The Gravity Market
@@ -103,11 +103,11 @@ Following the principle of having the least amount of “manual” decision maki
 - The cost of the contribution value metric / hour, per units of account
 - The quorum required to reach a decision.
 - The change, through a **functional proposal**, of the following:
-  - The contract execution pricing logic.
-  - The **User Story valuation logic** and rewarding algorithm.
-  - The unit of execution definition.
-  - The decision making mechanism (**Governance**) itself.
-  - The change of any of the other parts of the **Gravity contract**.
+    - The contract execution pricing logic.
+    - The **User Story valuation logic** and rewarding algorithm.
+    - The unit of execution definition.
+    - The decision making mechanism (**Governance**) itself.
+    - The change of any of the other parts of the **Gravity contract**.
 
 ## Dual voting counting mechanism
 
