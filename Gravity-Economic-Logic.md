@@ -1,5 +1,3 @@
-# Gravity Economic Logic
-
 ## Goals/Purpose/Intention
 
 - To create, maintain and evolve an open Smart Contracts platform based on Gravity.

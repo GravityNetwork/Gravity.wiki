@@ -20,7 +20,7 @@ Learn from our educational site: [Agoric.info](http://agoric.info)
 
 Check out the [Economic Space Agency White Paper](https://ecsa_team.gitbooks.io/ecsa-whitepaper-1st-draft-internal-only/content/4-description-of-ecsa-platform.html)
 
-Read about the [[Economic Logic]] - we are inventing to build a strong and stable community around ECSA and Gravity.
+Read about the [[Gravity Economic Logic]] - we are inventing to build a strong and stable community around ECSA and Gravity.
 
 Explore the [[Reading List]] to brush up on key concepts.
 
