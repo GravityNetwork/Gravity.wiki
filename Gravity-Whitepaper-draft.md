@@ -1,1 +1,0 @@
-## [[Gravity-Whitepaper|Gravity Whitepaper]]
