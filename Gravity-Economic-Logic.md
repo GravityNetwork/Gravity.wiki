@@ -35,7 +35,7 @@ The Gravity token serves as a form of liquid equity where the tokens issued form
 
 ## Players
 
-***Developers:***
+### Developers
 
 Any individual or organization that brings in material contributions to the project in the form of:
 
@@ -50,7 +50,7 @@ Any individual or organization that brings in material contributions to the proj
 
 Developers earn Gravity tokens for their contributions. New contributions, represent new issuance of tokens. Contribution rewarding is done according to the Gravity *token issuance*.
 
-***Operators:***
+### Operators
 
 Any individual or organization that operates the physical infrastructure required for Gravity to operate, including but not limited to:
 
@@ -62,7 +62,7 @@ Any individual or organization that operates the physical infrastructure require
 
 Operators offer computing services, in exchange for Gravity tokens. Together with the developers output (The software), the Operators (The hardware) create the **Gravity token backing**.
 
-***Users:***
+### Users
 
 Any individual or organization that desires to launch and run an Gravity application on the platform. Users buy/trade Gravity tokens to run their contracts.
 
