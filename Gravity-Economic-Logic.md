@@ -89,17 +89,17 @@ There are three kind of contributions:
 
 The Gravity token is exchangeable for smart contracts execution power made available through the network of Operators. Each Operator will set a rate in Gravity tokens, depending on the value of the Gravity Token on the open market.
 
-The second form of backing is functional. The Gravity token must be used as a “proof of stake”, associated to each operator. This will allow a user to decide the level of trust they’ll put onto an Operator, to run their smart contract, depending on the costs associated with byzantine behaviour. Operators holding onto the most tokens would be deemed the most trustworthy, because they would be the ones that could lose the most if they were detected engaging in byzantine behaviour (Facilitated by a determination of the Gravity Court when a “dispute” arises). This creates a second additional but natural demand source for the token.
+The second form of backing is functional. The Gravity token must be used as a “proof of stake”, associated to each operator. This will allow a user to decide the level of trust they’ll put onto an Operator, to run their smart contract, depending on the costs associated with byzantine behavior. Operators holding onto the most tokens would be deemed the most trustworthy, because they would be the ones that could lose the most if they were detected engaging in byzantine behavior (Facilitated by a determination of the Gravity Court when a “dispute” arises). This creates a second additional but natural demand source for the token.
 
 ## Redeemability / Un-issuance
 
-There is a possibility of “burning” tokens, that a hosts has put forth as a guarantee of non-byzantine behaviour, whenever this hosts is proven to have engaged in such behaviour (Detected through the Gravity courts or a commonly agreed upon arbitrator).
+There is a possibility of “burning” tokens, that a hosts has put forth as a guarantee of non-byzantine behavior, whenever this hosts is proven to have engaged in such behavior (Detected through the Gravity courts or a commonly agreed upon arbitrator).
 
 ## Governance
 
 Following the principle of having the least amount of “manual” decision making, and attempting to automatize most decisions in well defined processes, the following decisions are subject to a **dual voting counting mechanism**.
 
-- The maximum number of developers on the **lead developer commitee** (top X)
+- The maximum number of developers on the **lead developer committee** (top X)
 - The cost of the contribution value metric / hour, per units of account
 - The quorum required to reach a decision.
 - The change, through a **functional proposal**, of the following:
@@ -145,7 +145,7 @@ The average of all the Developer’s contributed tasks, will be the Developer’
 
 ### Initial token allocation
 
-Prior to agoric launch, token allocation will occur manually following the same logic above. This means allocation will be proportional to the amount of value and effort contributed to the project. The total number of tokens allocated will depend on the initial token pricing.
+Prior to Gravity launch, token allocation will occur manually following the same logic above. This means allocation will be proportional to the amount of value and effort contributed to the project. The total number of tokens allocated will depend on the initial token pricing.
 
 ### Initial token pricing
 
@@ -160,7 +160,7 @@ The pricing to execute a contract must follow the following goals:
 - It covers the cost of development more than fairly, while encouraging early participation and engagement.
 - It encourages operators to hold on their tokens as a form of investment. (Like most “miners” would)
 - It encourages operators, and makes it profitable to continually expand operating infrastructure.
-- Encourages early adopters to build as many applications and uses on top of this infrastructure, to maximise its utilization.
+- Encourages early adopters to build as many applications and uses on top of this infrastructure, to maximize its utilization.
 - It assures the long term maintenance and evolution of the platform.
 
-To fulfill what is outlined above, the contract pricing can’t be entirely connected with the cost of execution. The cost of execution, should be set by the operator, allowing for free competition and market based pricing. The cost of execution may be calculated with the metrics provided by the platform. In addition to the execution cost,
+To fulfill what is outlined above, the contract pricing can’t be entirely connected with the cost of execution. The cost of execution, should be set by the operator, allowing for free competition and market based pricing. The cost of execution may be calculated with the metrics provided by the platform.
