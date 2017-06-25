@@ -16,7 +16,7 @@
 
 ## Introduction
 
-This White Paper presents Gravity, a distributed computing architecture for blockchains that emphasizes both resilience and interoperability.
+This White Paper presents Gravity, a distributed computing architecture that emphasizes both resilience and interoperability.
 
 
 ## Design Principles
