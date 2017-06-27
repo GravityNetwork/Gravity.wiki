@@ -18,7 +18,6 @@
 
 This White Paper presents Gravity, a distributed computing architecture that emphasizes both resilience and interoperability.
 
-
 ## Design Principles
 
 There are a number of design principles that guide the design and development of Gravity.
@@ -67,7 +66,6 @@ VMs in Gravity can be distributed.  When a parent Gravity VM spawns a child VM, 
 
 ## State
 
-
 ### ACID Transactions
 
 We leverage the concept of software transactional memory to create a non-locking, concurrent transactional model.  This allows both remote and local objects to be treated equally, relieving the developer from many of the risks and difficulties of asynchronous and distributed application development, such as race conditions.
@@ -81,7 +79,6 @@ Isolation: The transaction manager uses Software Transactional Memory to allow m
 Durability: When a transaction completes, the transaction manager notifies the orthogonal persistence module (required to store object capabilities across VM restarts) to commit the new state of the VM to permanent storage.
 
 By default, if a transaction fails to complete as a whole, it will rollback, automatically returning the network of contracts back to the pre-transaction state.
-
 
 ### Cryptographic Built-ins
 
@@ -107,7 +104,6 @@ This technique can be expanded to verify a distributed transaction set. A distri
 The initiating transaction will contain the hash of all dependent transaction objects.  The VM hosting one of the dependent transactions will reference the globally unique ID of the triggering transaction object, and include the hash of all dependent transaction objects, and so on down the graph of all transactions that are triggered.  This data structure allows us to trace and audit all the state changes across a distributed transaction.
 
 [[https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/ACID-3.png|alt="ACID: Distributed Transaction"]]
-
 
 ### Privacy
 
@@ -210,7 +206,6 @@ Rather than run Gravity VMs on bare hardware, we will build Gravity Host Fabric 
 
 [[https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/host_fabric.png|alt="Host Fabric"]]
 
-
 ## The Gravity Public Contract
 
 The Gravity Public Contract is a framework for building Gravity networks.  The essence of a functioning blockchain is defined in it, including all governance mechanisms.
@@ -218,7 +213,6 @@ The Gravity Public Contract is a framework for building Gravity networks.  The e
 The Gravity Public Contract can be extended and modified, or used out of the box with the default VM language layer.
 
 Gravity VMs that run the Gravity Public Contract can participate in the Gravity Public Network.
-
 
 ## References
 
