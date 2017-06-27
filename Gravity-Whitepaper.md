@@ -20,15 +20,15 @@ This White Paper presents Gravity, a distributed computing architecture that emp
 
 ## Design Principles
 
-There are a number of design principles that guide the design and development of Gravity.
+The design principles that guide the architecture and development of Gravity are as follows:
 
-* Resilience - Mechanisms exist to enable recovery from attacks and faults.
-* Interoperability - VMs can support many contract languages, blockchain protocols.
-* Modularity - VM modules are pluggable - choose contract languages, protocols, consensus mechanisms, and more.
-* Adaptability - VMs can be upgraded via a consensus mechanism, and most modules can be configured at a high level.
-* Contract-centric - As much logic as possible can be controlled via smart contract.
-* Rights-centric - Security is based on access rights through a capability-oriented fabric.
-* Least necessary participation - Not everyone needs to verify each transaction, or participate in every decision, or run every contract.  It is possible in Gravity to make trade-offs between scalability, benefit, and cost at many levels.
+* **Resilience** — Mechanisms exist to enable recovery from attacks and faults.
+* **Interoperability** — VMs can support many contract languages and blockchain protocols.
+* **Modularity** — VM modules are pluggable — choose contract languages, protocols, consensus mechanisms, and more.
+* **Adaptability** — VMs can be upgraded via a consensus mechanism, and most modules can be configured at a high level.
+* **Contract-centric** — As much logic as possible can be controlled via smart contracts.
+* **Rights-centric** — Security is based on access rights through a capability-oriented fabric.
+* **Least necessary participation** — Not everyone needs to verify each transaction, or participate in every decision, or run every contract.  It is possible in Gravity to make trade-offs between scalability, benefit, and cost at many levels.
 
 ## Computation
 
@@ -36,31 +36,31 @@ There are a number of design principles that guide the design and development of
 
 Bitcoin introduced blockchain technology and cryptocurrency to the world.  It created a decentralized network of trust, optimized for resiliency, verifiability, and anonymity.  Ethereum then built upon the consensus-based decentralized architecture of Bitcoin, adding a Turing complete scripting language with which to build applications.  Both of those models are fundamentally based on the same computing platform, a "World Computer", run by every node on the network, processing every line of application code run by every application in the system.  This replication has tremendous benefits in terms of transparency and fault tolerance.
 
-However, the World Computer architecture introduces redundancies and limitations that can be inconvenient and inefficient for many applications.  Smart contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.  Smart contract authors often go to great lengths to deal with transaction characteristics such as high cost, low consensus speed, and two way pegging to other blockchains or private systems.
+However, the World Computer architecture introduces redundancies and limitations that are inconvenient and inefficient for many applications.  Smart-contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.  Smart contract authors often go to great lengths to deal with transaction characteristics such as high cost, low consensus speed, and two way pegging to other blockchains or private systems.
 
-### World Computer - meet World Computing Fabric
+### World Computer — meet World Computing Fabric
 
-Instead of a World Computer implementation, Gravity offers a platform for building interoperating networks of decentralized computers - a World Computing Fabric architecture.  A World Computing Fabric, as we will describe, is a modular, object capability-oriented architecture for building resilient, verifiable networks of virtual machines.
+Instead of a World Computer implementation, Gravity offers a platform for building interoperating networks of decentralized computers — a World Computing Fabric architecture.  A World Computing Fabric, as we will describe, is a modular, object-capability-oriented architecture for building resilient, verifiable networks of virtual machines.
 
 The modularity of the Gravity platform will offer more flexibility to developers and users than existing blockchain based platforms, and will enable the application domain of smart contracts to grow into spaces it cannot today.  The fine-grained capabilities-oriented architecture of the Gravity platform will encourage developers to reason explicitly about authority, rather than accounts, identity, or other less tractable security concepts.
 
-Lets take an example to illustrate a few differences between the World Computer and the World Computing Fabric architectures.
+Let us take an example to illustrate a few differences between the World Computer and the World Computing Fabric architectures.
 
-In a public decentralized crypto-ledger contract implementing a currency, we may understand the wallets as private agents that are part of the network. Implementing this wallet in a public platform, would be impossible due to the inability to store unencrypted secrets, such as the private keys required to interact with public ledger contract.  So we see users either running a client locally with the private key, or trusting a centralized web application to manage private keys on their behalf.
+In a public decentralized cryptographic ledger implementing a currency, we may understand the wallets as private agents that are part of the network. Implementing this wallet in a public platform would be impossible due to the inability to store unencrypted secrets, such as the private keys required to interact with public ledger contracts.  So users must either run a client locally with the private key, or trust a centralized web application to manage private keys on their behalf.
 
-However, implemented in Gravity script, a wallet application, can run on a private VM, and store secrets (such as a private key), and keep an unforgeable, verifiable record of its transactions, and even be replicated to a certain degree to retain high availability properties. For the wallet application to gain access (and authority) to the public ledger resources, it must first be granted a capability. To participate in the network, the wallet may open an empty account (i.e. a purse) on this ledger, and receive a capability allowing it to receive and send tokens. Notably, you *don't* tell the Gravity Host Fabric that your wallet application may assume an account identity or a user identity.
+By contrast, a wallet application implemented in Gravity can run on a private VM, and store secrets (such as a private key), and keep an unforgeable, verifiable record of its transactions, and even be replicated to a certain degree to retain high availability properties. For the wallet application to gain access (and authority) to the public ledger resources, it must first be granted a capability. To participate in the network, the wallet may open an empty account (i.e. a purse) on this ledger, and be granted a capability allowing it to send and receive tokens. Notably, you *do not* tell the Gravity Host Fabric that your wallet application may assume an account identity or a user identity.
 
 In this private agents to public contract network, the creation and distribution of the wallets may also be part of a fully verifiable lifecycle.
 
-Continuing with this example, to send money to a vendor from your wallet, will most likely communicate with that vendor over a public network.  A script called the Gravity Public Contract defines the operation of a Gravity VM that participates in the Gravity Public Network.  The Gravity Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Gravity as a public common.  To send money to the vendor, you would authorize your wallet to create and transmit a transaction to the Gravity Public Network through a VM that is running the Gravity Public Contract.
+Continuing with this example, sending money to a vendor from your wallet will involve communicating with that vendor over a public network.  A script called the Gravity Public Contract defines the operation of a Gravity VM that participates in the Gravity Public Network.  The Gravity Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Gravity as a public commons.  To send money to the vendor, you would authorize your wallet to create and transmit a transaction to the Gravity Public Network through a VM that is running the Gravity Public Contract.
 
 ### Gravity VMs
 
-VMs in Gravity are modular.  When a VM is instantiated on a host, it loads modules according to its configuration.  If the need arises for modules that enable a Gravity VM to participate in a different, pre-existing blockchain system, then that module could be written and used.  The host running the VM would install the module, injecting a specific capability to interact outside the VM.
+VMs in Gravity are modular.  When a VM is instantiated on a host, it loads modules according to its configuration.  One class of modules will allow a Gravity VM to interact with alternative blockchain systems.  The host running the VM would install the module, injecting a specific capability to interact outside the VM.
 
 [[https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/vmstack.png|alt="Gravity VM Stack"]]
 
-VMs in Gravity can be distributed.  When a parent Gravity VM spawns a child VM, that parent can specify a way for other nodes in the network to participate in running its child VM (a "distribution contract").  The parent VM can define the network topology, consensus mechanism for transactions, and the payment mechanism for nodes who provide value by contributing resources by running the child VM.
+VMs in Gravity can be distributed.  When a parent Gravity VM spawns a child VM, that parent can specify a _distribution contract_: how other nodes in the network may participate in running its child VM.  The parent VM can define the network topology, consensus mechanism for transactions, and the payment mechanism for nodes who provide value by contributing resources by running the child VM.
 
 [[https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/distribute_vms.png|alt="VM Distribution"]]
 
@@ -70,7 +70,7 @@ VMs in Gravity can be distributed.  When a parent Gravity VM spawns a child VM, 
 
 We leverage the concept of software transactional memory to create a non-locking, concurrent transactional model.  This allows both remote and local objects to be treated equally, relieving the developer from many of the risks and difficulties of asynchronous and distributed application development, such as race conditions.
 
-Atomicity: Contract execution often involves mutually dependent state changes across several remote contracts.  If any transaction is committed, all transactions must be committed.  Gravity groups all state changes of a contract’s execution under one distributed transaction, enabling transactional atomicity.
+Atomicity: Contract execution often involves mutually dependent state changes across several remote contracts.  If any dependent transaction fails, all related transactions must be rolled back.  Gravity groups all state changes of a contract's execution under one distributed transaction, enabling transactional atomicity.
 
 Consistency: The underlying VM guarantees that all transactions complete correctly and deterministically.
 
@@ -78,16 +78,16 @@ Isolation: The transaction manager uses Software Transactional Memory to allow m
 
 Durability: When a transaction completes, the transaction manager notifies the orthogonal persistence module (required to store object capabilities across VM restarts) to commit the new state of the VM to permanent storage.
 
-By default, if a transaction fails to complete as a whole, it will rollback, automatically returning the network of contracts back to the pre-transaction state.
+By default, if a transaction fails to complete as a whole, it will roll back, automatically returning the network of contracts back to the pre-transaction state.
 
 ### Cryptographic Built-ins
 
 Gravity includes several cryptographic operations, where objects may be hashed, signed, or encrypted. This is persisted by adding the outputs of the cryptographic operation to the metadata of the object. These operations are:
 
-Object Signing: Allows us to verify the author of an object.
-Object Hashing: Makes objects verifiably immutable -- unforgeable.
-Object Reference Blinding: Allows verification of an object’s identity, without revealing its contents.
-Object Encryption: Allows only the desired parties to be able to access the contents of an object.
+- **Object Signing**: Allows verification of an object's author.
+- **Object Hashing**: Makes objects verifiably immutable — unforgeable.
+- **Object Reference** Blinding: Allows verification of an object's identity, without revealing its contents.
+- **Object Encryption**: Allows only the desired parties to be able to access the contents of an object.
 
 ### Blockchains and Beyond: Distributed Verifiable Data Structures
 
@@ -107,7 +107,7 @@ The initiating transaction will contain the hash of all dependent transaction ob
 
 ### Privacy
 
-A VM has a data structure that can be partially or wholly encrypted, allowing for copies to be decrypted partially or wholly, when signed by the number of parties required.  Therefore, when distributed, the VM can be partially unlocked for participants.  The VM data structure is self-referential - it contains its history and ownership - which cannot be modified without its parent's signature.
+A VM has a data structure that can be partially or wholly encrypted, allowing for copies to be decrypted partially or wholly, when signed by the number of parties required.  Therefore, when distributed, the VM can be partially unlocked for participants.  The VM data structure is self-referential — it contains its history and ownership — which cannot be modified without its parent's signature.
 
 ## Protocol
 Any software interface can be viewed as a contract.  Software provides and communicates an interface, optionally guaranteeing its behavior when used.  When that interface is used, both sides can expect a result based on the information available.  A smart contract is typically well-defined and source-available.  It can usually be forked and changed to meet future needs.
@@ -116,7 +116,7 @@ Gravity places what would be considered core functionality in most other blockch
 
 ### Distribution Contracts
 
-Sometimes, a VM is distributed so that it can be run in a decentralized manner.  A VM is distributed to those nodes that agree to abide by the terms of distribution - the network, consensus, and payment policies.  The participants in this new network sign their consent, and receive the VM.  Future transactions must be signed and are verified via the consensus mechanism agreed upon.
+Sometimes, a VM is distributed so that it can be run in a decentralized manner.  A VM is distributed to those nodes that agree to abide by the terms of distribution — the network, consensus, and payment policies.  The participants in this new network sign their consent, and receive the VM.  Future transactions must be signed and are verified via the consensus mechanism agreed upon.
 
 The contract may be fully replicated across nodes or, for instance, the data in the contract may be sharded across participating nodes for optimized storage and retrieval of larger amounts of data. For full verifiability, the entire state and history of a contract may be replicated by a network of participating agents. The history is Merkle hash secured to ensure it is consistent and unforgeable.
 
@@ -130,7 +130,7 @@ The consensus layer is implemented as a contract, and interpreted by the VM.  A 
 
 A Proof of Stake algorithm module will be included by default for use on the Gravity Public Network.  A Proof of Authority algorithm will be included as well, as that is simpler and more efficient for use in private networks.
 
-In Gravity, contracts can be private - only the parties to a contract need take part in the verification and replication process.
+In Gravity, contracts can be private — only the parties to a contract need take part in the verification and replication process.
 
 ### Verification Contracts
 
@@ -152,7 +152,7 @@ Agencies are groups of agents that appear as one to some other entity.  It is ex
 
 ### Smart Contracts and Beyond: Smart Protocols
 
-Protocols in Gravity are transmittable. The ability to communicate all of the information necessary to interact with a remote contract API automatically in a well-defined format is key.  What this allows in distributed systems programming is similar to the innovation of interchangeable parts in the industrial revolution.  Anyone who has hand-crafted a set of service objects to interface with a particular company’s public API may well appreciate this metaphor.  With this coordination mechanism, the built-in transmittable authorization of object capabilities and the ability to transmit API types and specifications, not only is the manual work of interoperation eliminated, but we are able to create higher-order abstractions that make interoperating with multiple remote heterogeneous contracts nearly as straightforward as programming to a local library.
+Protocols in Gravity are transmittable. The ability to communicate all of the information necessary to interact with a remote contract API automatically in a well-defined format is key.  What this allows in distributed systems programming is similar to the innovation of interchangeable parts in the industrial revolution.  Anyone who has hand-crafted a set of service objects to interface with a particular company's public API may well appreciate this metaphor.  With this coordination mechanism, the built-in transmittable authorization of object capabilities and the ability to transmit API types and specifications, not only is the manual work of interoperation eliminated, but we are able to create higher-order abstractions that make interoperating with multiple remote heterogeneous contracts nearly as straightforward as programming to a local library.
 
 ### Remote Access Objects
 
@@ -166,7 +166,7 @@ In the World Computer model, every node in the network participates in the same 
 
 VMs can also be spawned, that is: a VM can create child VMs.  Depending on how its parent configured it, any VM can offer communications capabilities to any other nodes in its network(s).  This allows for very flexible network architectures.  VMs can also be distributed, that is: a child VM can be distributed, in whole or in parts, to any number of network nodes, in order that they may participate in the consensus, network, and payment policies the parent defined for that node.
 
-Through VM spawning, private networks of VMs can be constructed and represented on other networks of Gravity VMs by their ultimate parent, forming an “Agency”.
+Through VM spawning, private networks of VMs can be constructed and represented on other networks of Gravity VMs by their ultimate parent, forming an "Agency".
 
 ## Gravity Core
 
@@ -182,7 +182,7 @@ To support in the functionality of the Persistence module, Gravity Core will inc
 
 Although certain functionality is required to participate in the Gravity Public Net, any VM module can be replaced prior to runtime, allowing developers to build their own network that plays by their rules.
 
-Developers are encouraged to write their own protocol bridges - http will be available at launch.  Smart Contracts are not restricted from communicating with external systems, as with Ethereum and Bitcoin.  A developer could write their own Ethereum or Bitcoin protocol bridge, for instance - or a bridge from their own blockchain to the Gravity Public Net.  This is the main vector for non-local side effects in the execution of a contract, so caution must be exercised about which protocol bridges to provide to the local Gravity node.
+Developers are encouraged to write their own protocol bridges — http will be available at launch.  Smart Contracts are not restricted from communicating with external systems, as with Ethereum and Bitcoin.  A developer could write their own Ethereum or Bitcoin protocol bridge, for instance — or a bridge from their own blockchain to the Gravity Public Net.  This is the main vector for non-local side effects in the execution of a contract, so caution must be exercised about which protocol bridges to provide to the local Gravity node.
 
 ## The Gravity Network
 
@@ -224,7 +224,7 @@ Gravity VMs that run the Gravity Public Contract can participate in the Gravity 
 
 [Capability Myths Demolished](https://blog.acolyer.org/2016/02/16/capability-myths-demolished/)
 
-[Robust Composition - Towards a Unified Approach to Access Control and Concurrency Control
+[Robust Composition — Towards a Unified Approach to Access Control and Concurrency Control
 ](http://www.erights.org/talks/thesis/markm-thesis.pdf)
 
 ### History
