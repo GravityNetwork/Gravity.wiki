@@ -1,18 +1,45 @@
+***A resilient, interoperable, distributed computing platform.***
 
-**A resilient, interoperable, distributed computing platform.**
+<!-- installation: `yarn global add doctoc` -->
+<!-- usage: `doctoc --title '**Table of Contents**' Gravity-Whitepaper.md` -->
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**
 
-# Table of Contents
-1. [Introduction](#introduction)
-1. [Design Principles](#design-principles)
-1. [Computation](#computation)
-1. [State](#state)
-1. [Protocol](#protocol)
-1. [Concepts](#concepts)
-1. [Gravity Core](#gravity-core)
-1. [The Gravity Network](#the-gravity-network)
-1. [The Gravity Public Contract](#the-gravity-public-contract)
-1. [References](#references)
-1. [Contact](#contact)
+- [Introduction](#introduction)
+- [Design Principles](#design-principles)
+- [Computation](#computation)
+  - [History of the World Computer](#history-of-the-world-computer)
+  - [World Computer — meet World Computing Fabric](#world-computer--meet-world-computing-fabric)
+  - [Gravity VMs](#gravity-vms)
+- [State](#state)
+  - [ACID Transactions](#acid-transactions)
+  - [Cryptographic Built-ins](#cryptographic-built-ins)
+  - [Blockchains and Beyond: Distributed Verifiable Data Structures](#blockchains-and-beyond-distributed-verifiable-data-structures)
+  - [Privacy](#privacy)
+- [Protocol](#protocol)
+  - [Distribution Contracts](#distribution-contracts)
+    - [Replication Contract](#replication-contract)
+  - [Consensus Contracts](#consensus-contracts)
+  - [Verification Contracts](#verification-contracts)
+    - [Dispute Resolution](#dispute-resolution)
+  - [Agents, Agencies, and Capabilities](#agents-agencies-and-capabilities)
+  - [Smart Contracts and Beyond: Smart Protocols](#smart-contracts-and-beyond-smart-protocols)
+  - [Remote Access Objects](#remote-access-objects)
+- [Concepts](#concepts)
+  - [Shared, Spawned, and Distributed VMs](#shared-spawned-and-distributed-vms)
+- [Gravity Core](#gravity-core)
+  - [Extending Gravity Core](#extending-gravity-core)
+- [The Gravity Network](#the-gravity-network)
+  - [Privacy in Gravity Networks](#privacy-in-gravity-networks)
+  - [Gravity Host Fabric](#gravity-host-fabric)
+- [The Gravity Public Contract](#the-gravity-public-contract)
+- [References](#references)
+  - [Capabilities](#capabilities)
+  - [History](#history)
+- [Contact](#contact)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## Introduction
 
