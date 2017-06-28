@@ -1,9 +1,11 @@
 ***A resilient, interoperable, distributed computing platform.***
 
+<!-- *** WE MUST REGENERATE THE TOC ANY TIME A HEADING CHANGES IN ANY WAY *** -->
 <!-- To regenerate TOC: -->
-<!-- clone wiki locally and navigate there in terminal -->
+<!-- clone wiki locally and navigate to that directory in terminal -->
 <!-- `npm install -g doctoc` -->
 <!-- `doctoc --gitlab --title '## Table of Contents' --entryprefix '1.' Gravity-Whitepaper.md` -->
+<!-- note that the --gitlab flag is needed for proper indentation :( -->
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 ## Table of Contents
