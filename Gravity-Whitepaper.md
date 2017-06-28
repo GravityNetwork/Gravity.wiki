@@ -89,11 +89,11 @@ Continuing with this example, sending money to a vendor from your wallet will in
 
 VMs in Gravity are modular.  When a VM is instantiated on a host, it loads modules according to its configuration.  One class of modules will allow a Gravity VM to interact with alternative blockchain systems.  The host running the VM would install the module, injecting a specific capability to interact outside the VM.
 
-[[https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/vmstack.png|alt="Gravity VM Stack"]]
+![Gravity VM Stack"](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/vmstack.png)
 
 VMs in Gravity can be distributed.  When a parent Gravity VM spawns a child VM, that parent can specify a _distribution contract_: how other nodes in the network may participate in running its child VM.  The parent VM can define the network topology, consensus mechanism for transactions, and the payment mechanism for nodes who provide value by contributing resources by running the child VM.
 
-[[https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/distribute_vms.png|alt="VM Distribution"]]
+![VM Distribution](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/distribute_vms.png)
 
 ## State
 
@@ -124,17 +124,17 @@ Gravity includes several cryptographic operations, where objects may be hashed, 
 
 The blockchain data structure can be described as an append-only linked list, where each element of the list consists of a batch of transaction records and an unforgeable reference to the previous element.
 
-[[https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/ACID-1.png|alt="ACID: Blockchain"]]
+![ACID: Blockchain](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/ACID-1.png)
 
 With these primitives we can easily make a verifiably immutable (unforgeable) transaction log. Each new transaction object holds a reference to the previous transaction object in an linked list.
 
-[[https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/ACID-2.png|alt="ACID: Transaction Log"]]
+![ACID: Transaction Log](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/ACID-2.png)
 
 This technique can be expanded to verify a distributed transaction set. A distributed transaction occurs when, initiated by the triggering transaction, a VM exercises an object capability to a remote VM with a distinct state, starting a new remote transaction. The triggering transaction is dependent on this second transaction's success for its own successful commit, and vice-versa.
 
 The initiating transaction will contain the hash of all dependent transaction objects.  The VM hosting one of the dependent transactions will reference the globally unique ID of the triggering transaction object, and include the hash of all dependent transaction objects, and so on down the graph of all transactions that are triggered.  This data structure allows us to trace and audit all the state changes across a distributed transaction.
 
-[[https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/ACID-3.png|alt="ACID: Distributed Transaction"]]
+![ACID: Distributed Transaction"](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/ACID-3.png)
 
 ### Privacy
 
@@ -235,7 +235,7 @@ The ability to create private networks with capabilities on the Gravity Public N
 
 Rather than run Gravity VMs on bare hardware, we will build Gravity Host Fabric to run them.  The Host Fabric abstracts away the base operating system, allocates resources, and implements a capabilities-oriented infrastructure in which Gravity VMs may run.
 
-[[https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/host_fabric.png|alt="Host Fabric"]]
+![Host Fabric](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/host_fabric.png)
 
 ## The Gravity Public Contract
 
