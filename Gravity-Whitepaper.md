@@ -1,7 +1,9 @@
 ***A resilient, interoperable, distributed computing platform.***
 
-<!-- installation: `yarn global add doctoc` -->
-<!-- usage: `doctoc --gitlab --title '## Table of Contents' --entryprefix '1.' Gravity-Whitepaper.md` -->
+<!-- To regenerate TOC: -->
+<!-- clone wiki locally and navigate there in terminal -->
+<!-- `npm install -g doctoc` -->
+<!-- `doctoc --gitlab --title '## Table of Contents' --entryprefix '1.' Gravity-Whitepaper.md` -->
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 ## Table of Contents
