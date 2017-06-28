@@ -69,7 +69,7 @@ Bitcoin introduced blockchain technology and cryptocurrency to the world.  It cr
 
 However, the World Computer architecture introduces redundancies and limitations that are inconvenient and inefficient for many applications.  Smart-contract-based applications have become varied enough so as to benefit from more flexibility than the World Computer architecture typically offers.  Smart contract authors often go to great lengths to deal with transaction characteristics such as high cost, low consensus speed, and two way pegging to other blockchains or private systems.
 
-### World Computer — meet World Computing Fabric
+### World Computer, Meet World Computing Fabric
 
 Instead of a World Computer implementation, Gravity offers a platform for building interoperating networks of decentralized computers — a World Computing Fabric architecture.  A World Computing Fabric, as we will describe, is a modular, object-capability-oriented architecture for building resilient, verifiable networks of virtual machines.
 
