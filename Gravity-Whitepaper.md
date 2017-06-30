@@ -113,7 +113,7 @@ By default, if a transaction fails to complete as a whole, it will roll back, au
 
 ### Cryptographic Built-ins
 
-Gravity includes several cryptographic operations, where objects may be hashed, signed, or encrypted. This is persisted by adding the outputs of the cryptographic operation to the metadata of the object. These operations are:
+Gravity includes several cryptographic operations, where objects may be hashed, signed, or encrypted. The outputs of the cryptographic operation are added to the metadata of the object. These operations are:
 
 - **Object Signing**: Allows verification of an object's author.
 - **Object Hashing**: Makes objects verifiably immutable — unforgeable.
@@ -154,7 +154,7 @@ The contract may be fully replicated across nodes or, for instance, the data in 
 
 #### Replication Contract
 
-One of the simplest and most useful distribution contract is the replication contract.  Consistency between agents is achieved by using DACID style transactions with a 2-phase commit.  Any level of rollback is possible since the entire history of the contract is available on each node, although in practice it is limited to uncommitted transactions.
+One of the simplest and most useful distribution contracts is the replication contract.  Consistency between agents is achieved by using atomic transactions.  Any level of rollback is possible since the entire history of the contract is available on each node, although practically it is limited to uncommitted transactions.
 
 ### Consensus Contracts
 
