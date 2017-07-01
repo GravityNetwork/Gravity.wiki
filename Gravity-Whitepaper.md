@@ -59,7 +59,7 @@ The design principles that guide the architecture and development of Gravity are
 * **Adaptability** — VMs can be upgraded via a consensus mechanism, and most modules can be configured at a high level.
 * **Contract-centric** — As much logic as possible can be controlled via smart contracts.
 * **Rights-centric** — Security is based on access rights through a capability-oriented fabric.
-* **Least necessary participation** — Not everyone needs to verify each transaction, or participate in every decision, or run every contract.  It is possible in Gravity to make trade-offs between scalability, benefit, and cost at many levels.
+* **Participation** — Not everyone needs to verify each transaction, or participate in every decision, or run every contract.  It is possible in Gravity to make trade-offs between scalability, benefit, and cost at many levels.
 
 ## Computation
 
@@ -73,15 +73,13 @@ However, the World Computer architecture introduces redundancies and limitations
 
 Instead of a World Computer implementation, Gravity offers a platform for building interoperating networks of decentralized computers — a World Computing Fabric architecture.  A World Computing Fabric, as we will describe, is a modular, object-capability-oriented architecture for building resilient, verifiable networks of virtual machines.
 
-The modularity of the Gravity platform will offer more flexibility to developers and users than existing blockchain based platforms, and will enable the application domain of smart contracts to grow into spaces it cannot today.  The fine-grained capabilities-oriented architecture of the Gravity platform will encourage developers to reason explicitly about authority, rather than accounts, identity, or other less tractable security concepts.
+The modularity of the Gravity platform will offer more flexibility to developers and users than existing blockchain based platforms, and will enable the application domain of smart contracts to grow into spaces it cannot today.  The fine-grained capabilities-oriented architecture of the Gravity platform will encourage developers to reason explicitly about authority, rather than less tractable security concepts such as account or identity permissions.
 
 Let us take an example to illustrate a few differences between the World Computer and the World Computing Fabric architectures.
 
 In a public decentralized cryptographic ledger implementing a currency, we may understand the wallets as private agents that are part of the network. Implementing this wallet in a public platform would be impossible due to the inability to store unencrypted secrets, such as the private keys required to interact with public ledger contracts.  So users must either run a client locally with the private key, or trust a centralized web application to manage private keys on their behalf.
 
-By contrast, a wallet application implemented in Gravity can run on a private VM, and store secrets (such as a private key), and keep an unforgeable, verifiable record of its transactions, and even be replicated to retain high availability properties. For the wallet application to gain access (and authority) to the public ledger resources, it must first be granted a capability. To participate in the network, the wallet may open an empty account (i.e. a purse) on this ledger, and be granted a capability allowing it to send and receive tokens. Notably, you *do not* tell the Gravity Host Fabric that your wallet application may assume an account identity or a user identity.
-
-In this private agents to public contract network, the creation and distribution of the wallets may also be part of a fully verifiable lifecycle.
+By contrast, a wallet application implemented in Gravity can run on a private VM, and store secrets (such as a private key), and keep an unforgeable, verifiable record of its transactions, and even be replicated to retain high availability properties. For the wallet application to gain access (and authority) to the public ledger resources, it must first be granted a capability. To participate in the network, the wallet may open an empty account on this ledger, and be granted a capability allowing it to send and receive tokens. Notably, you *do not* tell the Gravity Host Fabric that your wallet application may assume an account identity or a user identity.
 
 Continuing with this example, sending money to a vendor from your wallet will involve communicating with that vendor over a public network.  A script called the Gravity Public Contract defines the operation of a Gravity VM that participates in the Gravity Public Network.  The Gravity Public Contract contains the economic and governance logic required for collaboratively bootstrapping, maintaining, and evolving Gravity as a public commons.  To send money to the vendor, you would authorize your wallet to create and transmit a transaction to the Gravity Public Network through a VM that is running the Gravity Public Contract.
 
@@ -128,13 +126,13 @@ The blockchain data structure is as an append-only linked list, where each eleme
 
 With these primitives we can easily make a verifiably immutable (unforgeable) transaction log. Each new transaction object holds a reference to the previous transaction object.
 
-![ACID: Transaction Log](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/ACID-2.png)
+![ACID: Transaction Log](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/TransactionLog.png)
 
 This technique can be expanded to verify a distributed transaction set. A distributed transaction occurs when, initiated by the triggering transaction, a VM exercises an object capability to a remote VM with a distinct state, starting a new remote transaction. The triggering transaction is dependent on this second transaction's success for its own successful commit, and vice-versa.
 
-The initiating transaction will contain the hash of all dependent transaction objects.  The VM hosting one of the dependent transactions will reference the globally unique ID of the triggering transaction object, and include the hash of all dependent transaction objects, and so on down the graph of all transactions that are triggered.  This data structure allows us to trace and audit all the state changes across a distributed transaction.
+The initiating transaction will contain the hash of all dependent transaction objects.  The VM hosting one of the dependent transactions will reference the globally unique ID of the triggering transaction object, and include the hash of all dependent transaction objects, and so on down the graph of all transactions that are triggered.  This merkle tree of transactions allows us to trace and audit all the state changes across a distributed transaction.
 
-![ACID: Distributed Transaction"](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/ACID-3.png)
+![ACID: Distributed Transaction"](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/TransactionGraph.png)
 
 ### Privacy
 
@@ -144,7 +142,7 @@ A VM has a data structure that can be partially or wholly encrypted, allowing fo
 
 Any software interface can be viewed as a contract.  Software provides and communicates an interface, optionally guaranteeing its behavior when used.  When that interface is used, both sides can expect a result based on the information available.  A smart contract is typically well-defined and source-available.  It can usually be forked and changed to meet future needs.
 
-Gravity places what would be considered core functionality in most other blockchain systems into contracts.  This makes Gravity easier to understand, modify, and extend than previous blockchain systems.
+Gravity places what would be considered hard-coded functionality in most other blockchain systems into contracts.  This makes Gravity easier to understand, modify, and extend than previous blockchain systems.
 
 ### Distribution Contracts
 
@@ -184,7 +182,7 @@ Agencies are groups of agents that appear as one to some other entity.  It is ex
 
 ### Smart Contracts and Beyond: Smart Protocols
 
-Protocols in Gravity are transmittable. The ability to communicate all of the information necessary to interact with a remote contract API automatically in a well-defined format is key.  What this allows in distributed systems programming is similar to the innovation of interchangeable parts in the industrial revolution.  Anyone who has hand-crafted a set of service objects to interface with a particular company's public API may well appreciate this metaphor.  With this coordination mechanism, the built-in transmittable authorization of object capabilities and the ability to transmit API types and specifications, not only is the manual work of interoperation eliminated, but we are able to create higher-order abstractions that make interoperating with multiple remote heterogeneous contracts nearly as straightforward as programming to a local library.
+Protocols in Gravity are transmittable. The ability to communicate all of the information necessary to interact with a remote contract API automatically in a well-defined format is key.  What this allows in distributed systems programming is similar to the innovation of interchangeable parts in the industrial revolution.  Anyone who has hand-crafted a set of service objects to interface with a particular company's public API may well appreciate this metaphor.  With this coordination mechanism, the built-in transmittable authorization of object capabilities and the ability to transmit API types and specifications, not only is the manual work of interoperation eliminated, but we are able to create higher-order abstractions that make interoperating with multiple remote heterogeneous contracts nearly as straightforward as programming to a local library through the use of Remote Access Objects.
 
 ### Remote Access Objects
 
@@ -206,7 +204,7 @@ Contract languages, persistence backends, and consensus algorithms can be config
 
 The default consensus module is included with the VM as well.  The proposed default consensus model for the Public Network is Proof of Stake via secure Byzantine fault tolerance.
 
-Like Bitcoin and Ethereum, Gravity provides a mechanism for persisting the state of a VM across the network.  The Gravity Public Network creates a blockchain using the default Gravity Public Blockchain persistence module.  This persistence module is also responsible for failure recovery.
+Like Ethereum, Gravity provides a mechanism for persisting the state of a VM across the network.  The Gravity Public Network creates a blockchain using the default Gravity Public Blockchain persistence module.  This persistence module is also responsible for failure recovery.
 
 To support in the functionality of the Persistence module, Gravity Core will include a DACID module (Gravity DACID) and serialization codecs.
 
@@ -214,7 +212,7 @@ To support in the functionality of the Persistence module, Gravity Core will inc
 
 Although certain functionality is required to participate in the Gravity Public Network, any VM module can be replaced prior to runtime, allowing developers to build their own network that plays by their rules.
 
- While an http protocol bridge will be available at launch, developers are encouraged to write their own additional protocol bridges.  Gravity smart contracts are not restricted from communicating with external systems, as they are with Ethereum smart contracts.  For example, a developer could write their own Bitcoin protocol bridge, or a bridge from their own blockchain to the Gravity Public Network.  This is the main vector for non-local side effects in the execution of a contract, so caution must be exercised about which protocol bridges to provide to the local Gravity node.
+While an http protocol bridge will be available at launch, developers are encouraged to write their own additional protocol bridges.  Gravity smart contracts are not restricted from communicating with external systems, as they are with Ethereum smart contracts.  For example, a developer could write their own Bitcoin protocol bridge, or a bridge from their own blockchain to the Gravity Public Network.  This is the main vector for non-local side effects in the execution of a contract, so caution must be exercised about which protocol bridges to provide to the local Gravity node.
 
 ## The Gravity Network
 
@@ -235,8 +233,6 @@ The ability to create private networks with capabilities on the Gravity Public N
 ### Gravity Host Fabric
 
 Rather than run Gravity VMs on bare hardware, we will build Gravity Host Fabric to run them.  The Host Fabric abstracts away the base operating system, allocates resources, and implements a capabilities-oriented infrastructure in which Gravity VMs may run.
-
-![Host Fabric](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/host_fabric.png)
 
 ## The Gravity Public Contract
 
