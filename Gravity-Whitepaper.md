@@ -75,7 +75,7 @@ Continuing with this example, sending money to a vendor from your wallet will in
 
 ## Gravity VMs
 
-VMs in Gravity are modular.  When a VM is instantiated on a host, it loads modules according to its configuration.  One class of modules will allow a Gravity VM to interact with alternative blockchain systems.  The host running the VM would install the module, injecting a specific capability to interact outside the VM.
+In the World Computer model, every node in the network participates in the same computations and shares state.  Duplication of work is required to maintain the state of the system.  Gravity allows for the creation of VMs whose execution is shared only between the parties in its distribution contract.  In the simplest case, only one VM needs to run a contract.
 
 ![Gravity VM Stack"](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/vmstack.png)
 
@@ -83,8 +83,19 @@ VMs in Gravity can be distributed.  When a parent Gravity VM spawns a child VM, 
 
 ![VM Distribution](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/distribute_vms.png)
 
+Any VM can give any of its capabilities, authorization to the local or remote objects for which it has authority, to any other nodes in its network.  This enables very flexible network architectures and distributed permissions systems.  A single contract can be distributed, in whole or in part, to any number of network nodes which participate in the consensus, network, and payment policies defined in that contract.
 
+Through VM spawning, private networks of agents can be constructed that can be interacted with from outside of the trust boundary as a logically single entity, forming an "Agency".
 
+## Gravity Core
+
+VMs in Gravity are modular.  When a VM is instantiated on a host, it loads plugins and modules according to its configuration.  Contract languages, persistence backends, and consensus algorithms can be configured as plugins to a VM.  The host running the VM would install the plugin, injecting a capability for interacting outside the VM.
+
+Like Ethereum, Gravity provides a mechanism for persisting the state of a VM across the network.  The Gravity Public Network creates a blockchain using the default Gravity Public Blockchain persistence and consensus modules.  This persistence module is also responsible for failure recovery. The proposed default consensus model for a standard blockchain replication contract within the Gravity Public Network is Delegated Proof of Stake.
+
+Gravity smart contracts are not restricted from communicating with external systems, as they are with Ethereum smart contracts.  One class of modules will allow a Gravity VM to interact with alternative blockchain systems.  Care must be taken, however; if a program is utilizing a plugin with no deterministic guarantee, it cannot also use a distribution contract that requires deterministic execution.  Certain replication contracts will also require idempotency to allow multiple nodes to apply the same state transition and compare results within its trust boundary according to its verification contract.
+
+To support inter-contract operation, Gravity Core will include serialization codecs and a Distributed Transaction module (Gravity DACID).
 
 ## Protocols
 
@@ -167,36 +178,12 @@ The initiating transaction will contain the hash of all dependent transaction ob
 
 ![ACID: Distributed Transaction"](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/TransactionGraph.png)
 
-### Privacy
+
+
+## Privacy
 
 A VM has a data structure that can be partially or wholly encrypted, allowing for copies to be decrypted partially or wholly, when signed by any required number of parties.  Therefore, when distributed, the VM can be partially unlocked for participants.  The VM data structure is self-referential: it contains its history and ownership, which cannot be modified without the signature of its parent.
 
-
-
-
-## Shared, Spawned, and Distributed VMs
-
-In the World Computer model, every node in the network participates in the same computations, and shares state.  Duplication of work is required to maintain the state of the system.  Gravity allows for the creation of VMs that are shared only between the parties to a given contract.  In most cases, this is all that is necessary for the successful execution of a contract.  In the simplest cases, only one VM needs to run a contract.
-
-VMs can also be spawned, that is: a VM can create child VMs.  Any VM can offer communications capabilities to any other nodes in its networks (providing that it has been configured by its parent to allow for this).  This enables very flexible network architectures.  VMs can also be distributed, that is: a child VM can be distributed, in whole or in part, to any number of network nodes, in order that they may participate in the consensus, network, and payment policies the parent defined for that node.
-
-Through VM spawning, private networks of VMs can be constructed and represented on other networks of Gravity VMs by their ultimate parent, forming an "Agency".
-
-## Gravity Core
-
-Contract languages, persistence backends, and consensus algorithms can be configured as plugins to a VM before it is launched.
-
-The default consensus module is included with the VM as well.  The proposed default consensus model for the Public Network is Delegated Proof of Stake.
-
-Like Ethereum, Gravity provides a mechanism for persisting the state of a VM across the network.  The Gravity Public Network creates a blockchain using the default Gravity Public Blockchain persistence module.  This persistence module is also responsible for failure recovery.
-
-To support in the functionality of the Persistence module, Gravity Core will include a DACID module (Gravity DACID) and serialization codecs.
-
-## Extending Gravity Core
-
-Although certain functionality is required to participate in the Gravity Public Network, any VM module can be replaced prior to runtime, allowing developers to build their own network that plays by their rules.
-
-While an http protocol bridge will be available at launch, developers are encouraged to write their own additional protocol bridges.  Gravity smart contracts are not restricted from communicating with external systems, as they are with Ethereum smart contracts.  For example, a developer could write their own Bitcoin protocol bridge, or a bridge from their own blockchain to the Gravity Public Network.  This is the main vector for non-local side effects in the execution of a contract, so caution must be exercised about which protocol bridges to provide to the local Gravity node.
 
 ## The Gravity Network
 
@@ -218,13 +205,6 @@ The ability to create private networks with capabilities on the Gravity Public N
 
 Rather than run Gravity VMs on bare hardware, we will build Gravity Host Fabric to run them.  The Host Fabric abstracts away the base operating system, allocates resources, and implements a capabilities-oriented infrastructure in which Gravity VMs may run.
 
-## The Gravity Public Contract
-
-The Gravity Public Contract is a framework for building Gravity networks.  The essence of a functioning blockchain is defined in it, including all governance mechanisms.
-
-The Gravity Public Contract can be extended and modified, or used out of the box with the default VM language layer.
-
-Gravity VMs that run the Gravity Public Contract can participate in the Gravity Public Network.
 
 ## References
 
