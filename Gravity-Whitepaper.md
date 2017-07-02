@@ -163,8 +163,6 @@ Gravity includes several cryptographic operations, where objects may be hashed, 
 
 The blockchain data structure is as an append-only linked list, where each element of the list consists of a batch of transaction records and a reference to the cryptographic hash of the previous element.
 
-![ACID: Blockchain](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/ACID-1.png)
-
 With these primitives we can easily make a verifiably immutable (unforgeable) transaction log. Each new transaction object holds a reference to the previous transaction object.
 
 ![ACID: Transaction Log](https://raw.githubusercontent.com/wiki/GravityNetwork/Gravity/images/TransactionLog.png)
