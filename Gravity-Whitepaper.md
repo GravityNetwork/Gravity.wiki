@@ -1,2 +1,2 @@
 White paper coming soon.  
-For early access, please sign up at https://gravitynetwork.io
+For early access, please sign up at http://gravitynetwork.io
